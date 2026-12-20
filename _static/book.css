@@ -7,7 +7,8 @@
 
 html { scroll-padding-top: 1.5rem; }
 body { --radius: 12px; line-height: 1.65; }
-.content { width: 49rem; padding-inline: 2.2rem; }
+.main { min-width: 0; }
+.content { box-sizing: border-box; width: 53.4rem; max-width: 100%; min-width: 0; padding-inline: 2.2rem; }
 article { font-size: 1.06rem; }
 article p, article li { text-wrap: pretty; }
 article h1, article h2, article h3 { text-wrap: balance; letter-spacing: -0.012em; line-height: 1.2; }
