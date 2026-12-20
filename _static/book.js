@@ -310,9 +310,15 @@ def _run(code, typed, check, expect, files):
     box.append(tail);
   };
 
+  // ------------------------------------------------------------ commands for the Prompt or the Terminal
+  const setupCommand = box => {
+    const copy = button("Copy", "btn", async () => { await navigator.clipboard?.writeText($("pre", box).textContent.trim()); copy.textContent = "Copied"; setTimeout(() => { copy.textContent = "Copy"; }, 1500); });
+    box.append(copy);
+  };
+
   const start = () => {
     $$(".cell[data-run]").forEach(setupCell); $$(".trace").forEach(setupTrace); $$(".explore").forEach(setupExplore);
-    $$(".fitline").forEach(setupFit); $$(".quiz").forEach(setupQuiz); $$(".parsons").forEach(setupParsons);
+    $$(".fitline").forEach(setupFit); $$(".quiz").forEach(setupQuiz); $$(".parsons").forEach(setupParsons); $$(".command").forEach(setupCommand);
   };
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", start) : start();
 })();

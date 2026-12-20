@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="_static/book.css?v=0e2f7d90" />
+    <link rel="stylesheet" type="text/css" href="_static/book.css?v=cbbe239b" />
     
     
 
@@ -325,6 +325,7 @@
 <div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
   <p class="caption" role="heading"><span class="caption-text">Read</span></p>
 <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch00_set-up.html">0. Set up your laptop</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ch01_first-program.html">1. Your first program</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ch02_values-and-variables.html">2. Values and variables</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ch03_program-flow.html">3. Program flow</a></li>
@@ -558,13 +559,14 @@ savings(first_s, second_s)
 
 <span class="t-b">print</span>(mean_correct([<span class="t-n">500</span>, <span class="t-n">700</span>], [<span class="t-s">"correct"</span>, <span class="t-s">"wrong"</span>]))
 </code></pre></div><div class="out"><span class="out-label">Output</span><pre>0.0
-</pre></div></div><p><strong>Step 2.</strong> Say what you expect. <strong><code class="docutils literal notranslate"><span class="pre">assert</span></code></strong> checks a claim. If it is true, nothing happens. If it is false, your program stops.</p>
+</pre></div></div><p><strong>Step 2.</strong> Say what you expect, with <strong><code class="docutils literal notranslate"><span class="pre">assert</span></code></strong>. It checks a claim. If the claim is true, nothing happens. If it is false, your program stops.</p>
+<p>Look at the last line of this program. It claims: for these two trials, the answer must be 500.</p>
 <div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> mean_correct(rts, answers):
     <span class="t-s">"""Return the mean RT of the trials with answer "correct"."""</span>
     <span class="t-k">return</span> <span class="t-n">0.0</span>
 
 <span class="t-k">assert</span> mean_correct([<span class="t-n">500</span>, <span class="t-n">700</span>], [<span class="t-s">"correct"</span>, <span class="t-s">"wrong"</span>]) == <span class="t-n">500</span>
-</code></pre></div><div class="out"><span class="out-label">Output</span><pre><span class="out-error">AssertionError</span></pre></div></div><p>Good: the test fails, because the function is not ready.</p>
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre><span class="out-error">AssertionError</span></pre></div></div><p>The function still gives back 0.0, so the claim is false, and you get an <code class="docutils literal notranslate"><span class="pre">AssertionError</span></code>. A line like this is called a <strong>test</strong>. It is good that this test fails: the function is not ready yet.</p>
 <p><strong>Step 3.</strong> Write the body, until all tests pass. Also test the strange cases.</p>
 <div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> mean_correct(rts, answers):
     <span class="t-s">"""Return the mean RT of the trials with answer "correct".
@@ -989,6 +991,6 @@ assert make_observer(10, 2)(12) &gt; make_observer(10, 1)(12), &quot;With a stee
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
-    <script src="_static/book.js?v=785dfff1"></script>
+    <script src="_static/book.js?v=4ba9baf1"></script>
     </body>
 </html>

@@ -1,0 +1,718 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="author" title="About these documents" href="about.html"><link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="1. Your first program" href="ch01_first-program.html"><link rel="prev" title="Programming for Psychologists" href="index.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>0. Set up your laptop - Programming for Psychologists</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/book.css?v=cbbe239b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --ink: #17202e;
+  --ink-2: #55617a;
+  --paper: #ffffff;
+  --panel: #f3f6fb;
+  --line: #dbe2ee;
+  --line-2: #b9c4d8;
+  --rep: #2a62c9;
+  --rep-text: #1f51b0;
+  --rep-solid: #2459bd;
+  --rep-soft: #e8f0fe;
+  --cho: #d9600f;
+  --cho-text: #a94400;
+  --cho-solid: #b84d06;
+  --cho-soft: #fdeee2;
+  --hero: #f3f6fb;
+  --lab: #eef3ee;
+  --now: #d9e6fd;
+  --select: #bcd2fb;
+  --focus: #7aa5f2;
+  --good: #1f7a45;
+  --good-text: #17613a;
+  --good-soft: #e4f4ea;
+  --bad: #c0303d;
+  --bad-text: #a8232f;
+  --bad-soft: #fdeaec;
+  --code-str: #17613a;
+  --code-num: #7a3aa0;
+  --code-fn: #3c4a63;
+  --ink-red: #cf2436;
+  --ink-green: #1a7f37;
+  --ink-blue: #1c5fd0;
+  --font-stack: "Atkinson Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-stack--monospace: "Atkinson Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --color-brand-primary: #1f51b0;
+  --color-brand-content: #1f51b0;
+  --color-brand-visited: #1f51b0;
+  --color-foreground-primary: #17202e;
+  --color-foreground-secondary: #55617a;
+  --color-foreground-muted: #55617a;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f3f6fb;
+  --color-background-border: #dbe2ee;
+  --color-sidebar-background: #f3f6fb;
+  --color-sidebar-background-border: #dbe2ee;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --ink: #e8ecf4;
+  --ink-2: #a4b0c6;
+  --paper: #10151f;
+  --panel: #171e2b;
+  --line: #283245;
+  --line-2: #42506a;
+  --rep: #4a86ec;
+  --rep-text: #8ab4ff;
+  --rep-solid: #2f66cc;
+  --rep-soft: #18263f;
+  --cho: #d9701f;
+  --cho-text: #ffa868;
+  --cho-solid: #b2530f;
+  --cho-soft: #33210f;
+  --hero: #131a27;
+  --lab: #16241d;
+  --now: #22365b;
+  --select: #34528a;
+  --focus: #6d9cf5;
+  --good: #46b877;
+  --good-text: #7ad7a0;
+  --good-soft: #12291d;
+  --bad: #ef6a76;
+  --bad-text: #ff9aa3;
+  --bad-soft: #331a1f;
+  --code-str: #8fd6a8;
+  --code-num: #d0a5ee;
+  --code-fn: #c3cde0;
+  --ink-red: #ff7b86;
+  --ink-green: #5fd08a;
+  --ink-blue: #7fb0ff;
+  --font-stack: "Atkinson Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-stack--monospace: "Atkinson Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --color-brand-primary: #8ab4ff;
+  --color-brand-content: #8ab4ff;
+  --color-brand-visited: #8ab4ff;
+  --color-foreground-primary: #e8ecf4;
+  --color-foreground-secondary: #a4b0c6;
+  --color-foreground-muted: #a4b0c6;
+  --color-background-primary: #10151f;
+  --color-background-secondary: #171e2b;
+  --color-background-border: #283245;
+  --color-sidebar-background: #171e2b;
+  --color-sidebar-background-border: #283245;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --ink: #e8ecf4;
+  --ink-2: #a4b0c6;
+  --paper: #10151f;
+  --panel: #171e2b;
+  --line: #283245;
+  --line-2: #42506a;
+  --rep: #4a86ec;
+  --rep-text: #8ab4ff;
+  --rep-solid: #2f66cc;
+  --rep-soft: #18263f;
+  --cho: #d9701f;
+  --cho-text: #ffa868;
+  --cho-solid: #b2530f;
+  --cho-soft: #33210f;
+  --hero: #131a27;
+  --lab: #16241d;
+  --now: #22365b;
+  --select: #34528a;
+  --focus: #6d9cf5;
+  --good: #46b877;
+  --good-text: #7ad7a0;
+  --good-soft: #12291d;
+  --bad: #ef6a76;
+  --bad-text: #ff9aa3;
+  --bad-soft: #331a1f;
+  --code-str: #8fd6a8;
+  --code-num: #d0a5ee;
+  --code-fn: #c3cde0;
+  --ink-red: #ff7b86;
+  --ink-green: #5fd08a;
+  --ink-blue: #7fb0ff;
+  --font-stack: "Atkinson Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-stack--monospace: "Atkinson Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --color-brand-primary: #8ab4ff;
+  --color-brand-content: #8ab4ff;
+  --color-brand-visited: #8ab4ff;
+  --color-foreground-primary: #e8ecf4;
+  --color-foreground-secondary: #a4b0c6;
+  --color-foreground-muted: #a4b0c6;
+  --color-background-primary: #10151f;
+  --color-background-secondary: #171e2b;
+  --color-background-border: #283245;
+  --color-sidebar-background: #171e2b;
+  --color-sidebar-background-border: #283245;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">Programming for Psychologists</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  
+  <span class="sidebar-brand-text">Programming for Psychologists</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Read</span></p>
+<ul class="current">
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">0. Set up your laptop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch01_first-program.html">1. Your first program</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_values-and-variables.html">2. Values and variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_program-flow.html">3. Program flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_functions.html">4. Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_recursion.html">5. Recursion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_collections.html">6. Text, lists, dictionaries and sets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_plotting.html">7. Plotting with matplotlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_numpy.html">8. NumPy: whole tables at once</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_fitting.html">9. Fitting a model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_files.html">10. Files</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Work with the data</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="work01_first-numbers.html">Meeting 1: first numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="work02_all-rows.html">Meeting 2: all rows at once</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Look up</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="reference.html">Quick reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="next.html">After this course</a></li>
+<li class="toctree-l1"><a class="reference internal" href="about.html">About this book</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contrib.html">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gfdl.html">GNU Free Documentation License</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="set-up-your-laptop">
+<span id="0-set-up-your-laptop"></span><h1>0. Set up your laptop<a class="headerlink" href="#set-up-your-laptop" title="Link to this heading">¶</a></h1>
+<header class="hero"><div class="hero-art" aria-hidden="true"><svg preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420"><defs><marker id="hero_00-i" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--ink-2)"/></marker><marker id="hero_00-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--rep)"/></marker><marker id="hero_00-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--cho)"/></marker></defs><circle cx="80" cy="410" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="188" cy="237" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="121" cy="168" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="127" cy="149" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="-80" cy="61" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="-144" cy="281" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="124" cy="534" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="117" cy="368" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="141" cy="365" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="-246" cy="567" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="15" cy="77" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="42" cy="495" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="241" cy="184" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="-81" cy="291" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="-47" cy="369" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="-136" cy="233" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="212" cy="164" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="96" cy="349" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="215" cy="297" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="179" cy="702" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="-75" cy="-67" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="180" cy="-0" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="-56" cy="312" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="246" cy="311" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="262" cy="301" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="13" cy="-64" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="187" cy="146" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="127" cy="378" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="-44" cy="323" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="349" cy="508" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="-33" cy="22" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="160" cy="154" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="249" cy="118" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="131" cy="269" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="-11" cy="341" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="199" cy="185" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="89" cy="312" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="-17" cy="45" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="202" cy="536" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="138" cy="408" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="192" cy="-64" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="237" cy="167" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="196" cy="215" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="83" cy="186" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="112" cy="145" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="220" cy="254" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="282" cy="348" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="65" cy="454" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="22" cy="345" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="221" cy="385" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="274" cy="35" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="133" cy="149" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="221" cy="24" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="231" cy="148" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="256" cy="136" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="241" cy="213" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="376" cy="236" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="345" cy="303" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="331" cy="569" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="188" cy="404" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="189" cy="-29" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="217" cy="78" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="341" cy="185" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="223" cy="162" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="142" cy="239" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="244" cy="140" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="203" cy="318" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="272" cy="363" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="227" cy="363" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="244" cy="264" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="292" cy="20" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="254" cy="127" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="460" cy="214" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="307" cy="66" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="291" cy="144" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="315" cy="316" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="300" cy="167" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="402" cy="314" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="403" cy="286" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="485" cy="301" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="353" cy="81" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="182" cy="20" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="244" cy="217" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="388" cy="90" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="235" cy="81" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="355" cy="180" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="367" cy="236" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="238" cy="423" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="374" cy="306" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="323" cy="472" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="428" cy="-36" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="462" cy="37" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="415" cy="46" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="348" cy="192" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="320" cy="194" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="406" cy="195" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="461" cy="305" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="377" cy="364" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="457" cy="416" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="378" cy="433" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="441" cy="-18" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="409" cy="159" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="389" cy="132" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="499" cy="134" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="423" cy="157" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="447" cy="176" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="444" cy="234" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="439" cy="235" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="376" cy="391" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="450" cy="256" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="518" cy="1" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="495" cy="106" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="458" cy="96" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="396" cy="166" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="530" cy="145" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="504" cy="256" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="498" cy="232" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="460" cy="319" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="525" cy="317" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="445" cy="363" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="527" cy="-14" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="498" cy="34" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="494" cy="131" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="489" cy="169" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="491" cy="188" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="500" cy="205" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="515" cy="287" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="482" cy="328" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="506" cy="338" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="508" cy="412" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="559" cy="59" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="549" cy="74" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="514" cy="99" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="556" cy="127" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="525" cy="226" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="542" cy="207" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="501" cy="252" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="590" cy="309" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="556" cy="363" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="534" cy="397" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="584" cy="25" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="597" cy="59" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="574" cy="101" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="600" cy="143" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="608" cy="172" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="571" cy="195" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="571" cy="271" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="593" cy="297" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="577" cy="369" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="577" cy="391" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="629" cy="22" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="633" cy="68" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="630" cy="108" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="626" cy="159" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="625" cy="176" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="622" cy="227" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="622" cy="271" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="612" cy="323" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="617" cy="360" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="621" cy="387" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="664" cy="29" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="665" cy="73" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="669" cy="115" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="660" cy="152" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="665" cy="190" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="665" cy="230" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="661" cy="268" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="667" cy="310" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="668" cy="349" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="662" cy="390" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="704" cy="30" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="704" cy="70" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="704" cy="110" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="704" cy="150" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="704" cy="190" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="704" cy="230" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="704" cy="270" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="704" cy="310" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="704" cy="350" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="704" cy="390" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="744" cy="30" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="744" cy="70" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="744" cy="110" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="744" cy="150" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="744" cy="190" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="744" cy="230" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="744" cy="270" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="744" cy="310" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="744" cy="350" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="744" cy="390" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="784" cy="30" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="784" cy="70" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="784" cy="110" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="784" cy="150" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="784" cy="190" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="784" cy="230" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="784" cy="270" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="784" cy="310" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="784" cy="350" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="784" cy="390" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="824" cy="30" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="824" cy="70" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="824" cy="110" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="824" cy="150" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="824" cy="190" r="13" fill="var(--cho)" opacity="1"/><circle cx="824" cy="230" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="824" cy="270" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="824" cy="310" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="824" cy="350" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="824" cy="390" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="864" cy="30" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="864" cy="70" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="864" cy="110" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="864" cy="150" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="864" cy="190" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="864" cy="230" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="864" cy="270" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="864" cy="310" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="864" cy="350" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="864" cy="390" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="904" cy="30" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="904" cy="70" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="904" cy="110" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="904" cy="150" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="904" cy="190" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="904" cy="230" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="904" cy="270" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="904" cy="310" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="904" cy="350" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="904" cy="390" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="944" cy="30" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="944" cy="70" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="944" cy="110" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="944" cy="150" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="944" cy="190" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="944" cy="230" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="944" cy="270" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="944" cy="310" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="944" cy="350" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="944" cy="390" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="984" cy="30" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="984" cy="70" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="984" cy="110" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="984" cy="150" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="984" cy="190" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="984" cy="230" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="984" cy="270" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="984" cy="310" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="984" cy="350" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="984" cy="390" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1024" cy="30" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1024" cy="70" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1024" cy="110" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1024" cy="150" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1024" cy="190" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1024" cy="230" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1024" cy="270" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1024" cy="310" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1024" cy="350" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1024" cy="390" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1064" cy="30" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1064" cy="70" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1064" cy="110" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1064" cy="150" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1064" cy="190" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1064" cy="230" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1064" cy="270" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1064" cy="310" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1064" cy="350" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1064" cy="390" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1104" cy="30" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1104" cy="70" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1104" cy="110" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1104" cy="150" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1104" cy="190" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1104" cy="230" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1104" cy="270" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1104" cy="310" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1104" cy="350" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1104" cy="390" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1144" cy="30" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1144" cy="70" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1144" cy="110" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1144" cy="150" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1144" cy="190" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1144" cy="230" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1144" cy="270" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1144" cy="310" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1144" cy="350" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1144" cy="390" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1184" cy="30" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1184" cy="70" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1184" cy="110" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1184" cy="150" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1184" cy="190" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1184" cy="230" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1184" cy="270" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1184" cy="310" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1184" cy="350" r="8" fill="var(--rep)" opacity="0.75"/><circle cx="1184" cy="390" r="8" fill="var(--rep)" opacity="0.75"/></svg></div><div class="hero-text"><p class="hero-kicker">Chapter 0</p><p class="hero-title">Set up your laptop</p><p class="hero-lead">Install Python and JupyterLab once. After that, you start with two words.</p><ul class="hero-meta"><li>Before meeting 1</li><li>About 45 minutes, most of it waiting</li><li>Needs: your laptop and fast internet</li></ul><a class="hero-button" href="ch00_set-up.ipynb" download>Download as Jupyter notebook</a></div></header><p>On this website you can run Python without installing anything. But in the meetings you work in <strong>JupyterLab</strong>, on your own laptop. In this chapter you install it, step by step.</p>
+<p>Do this <strong>at home, before the first meeting</strong>. The download is large. And if something goes wrong, there is still time to solve it.</p>
+<div class="box box-goals docutils container">
+<p class="box-title">After this chapter you can</p><ul class="simple">
+<li><p>choose the right installer for your laptop</p></li>
+<li><p>start JupyterLab, and stop it again</p></li>
+<li><p>open a notebook from your course folder, and run it</p></li>
+<li><p>solve the most common problems yourself</p></li>
+</ul>
+</div>
+<section id="what-you-will-install">
+<span id="01-what-you-will-install"></span><h2>0.1 What you will install<a class="headerlink" href="#what-you-will-install" title="Link to this heading">¶</a></h2>
+<p>You need three things:</p>
+<ul class="simple">
+<li><p><strong>Python</strong>: the language in which you write your programs.</p></li>
+<li><p><strong>Packages</strong>: extra tools for Python. For example for figures (matplotlib) and for tables (pandas).</p></li>
+<li><p><strong>JupyterLab</strong>: the program in which you write and run your notebooks.</p></li>
+</ul>
+<p><strong>Anaconda</strong> installs all three at once. For students it is free. Its maker <a class="reference external" href="https://www.anaconda.com/industries/education">asks you to register</a> with the email address of your university. Do you not want that? Then choose <strong>Miniforge</strong>. It gives you the same Python and the same JupyterLab, it is free for everybody, and you need no account.</p>
+<figure class="drawing"><div class="drawing-in"><svg role="img" aria-label="Three parts on your laptop, with arrows between them. 1: the Prompt or Terminal, with the command jupyter lab. It starts JupyterLab, so keep it open. 2: the browser with JupyterLab. Here you work. It looks like a website. 3: the folder p4p with your notebooks. Here your files stay." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 246" width="800" height="246"><defs><marker id="jupyter_parts-i" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--ink-2)"/></marker><marker id="jupyter_parts-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--rep)"/></marker><marker id="jupyter_parts-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--cho)"/></marker></defs><rect x="10" y="10" width="780" height="226" rx="18" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/><text x="34" y="40" font-size="17" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--font-stack)" xml:space="preserve" >your laptop</text><rect x="34" y="60" width="196" height="96" rx="10" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/><path d="M34 90 H230" stroke="var(--line)" stroke-width="2"/><text x="48" y="81" font-size="14.5" fill="var(--ink-2)" text-anchor="start" font-weight="650" font-family="var(--font-stack)" xml:space="preserve" >Prompt or Terminal</text><text x="50" y="122" font-size="17" fill="var(--rep)" text-anchor="start" font-weight="700" font-family="var(--font-stack--monospace)" xml:space="preserve" >jupyter lab</text><rect x="302" y="60" width="196" height="96" rx="10" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/><path d="M302 90 H498" stroke="var(--line)" stroke-width="2"/><text x="316" y="81" font-size="14.5" fill="var(--ink-2)" text-anchor="start" font-weight="650" font-family="var(--font-stack)" xml:space="preserve" >Browser: JupyterLab</text><text x="318" y="112" font-size="13.5" fill="var(--ink-2)" text-anchor="start" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >[1]:</text><text x="356" y="112" font-size="14.5" fill="var(--ink)" text-anchor="start" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >print(6 * 7)</text><text x="356" y="137" font-size="14.5" fill="var(--ink)" text-anchor="start" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >42</text><path d="M578 76 h8 l3 4 h14 v15 h-25 z" fill="var(--cho-soft)" stroke="var(--cho)" stroke-width="1.8" stroke-linejoin="round"/><text x="612" y="92" font-size="17" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--font-stack--monospace)" xml:space="preserve" >p4p</text><path d="M600 106 h11 l5 5 v14 h-16 z" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="1.6" stroke-linejoin="round"/><text x="626" y="121" font-size="15" fill="var(--ink)" text-anchor="start" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >ch01.ipynb</text><path d="M600 134 h11 l5 5 v14 h-16 z" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="1.6" stroke-linejoin="round"/><text x="626" y="149" font-size="15" fill="var(--ink)" text-anchor="start" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >ch02.ipynb</text><path d="M236 108 H294" fill="none" stroke="var(--ink-2)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#jupyter_parts-i)"/><path d="M506 108 H566" fill="none" stroke="var(--ink-2)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#jupyter_parts-i)"/><path d="M566 108 H508" fill="none" stroke="var(--ink-2)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#jupyter_parts-i)"/><text x="132" y="188" font-size="15.5" fill="var(--ink)" text-anchor="middle" font-weight="650" font-family="var(--font-stack)" xml:space="preserve" >1. Starts JupyterLab.</text><text x="132" y="211" font-size="15" fill="var(--ink-2)" text-anchor="middle" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >Keep it open.</text><text x="400" y="188" font-size="15.5" fill="var(--ink)" text-anchor="middle" font-weight="650" font-family="var(--font-stack)" xml:space="preserve" >2. Here you work.</text><text x="400" y="211" font-size="15" fill="var(--ink-2)" text-anchor="middle" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >It looks like a website.</text><text x="664" y="188" font-size="15.5" fill="var(--ink)" text-anchor="middle" font-weight="650" font-family="var(--font-stack)" xml:space="preserve" >3. Here your files stay.</text><text x="664" y="211" font-size="15" fill="var(--ink-2)" text-anchor="middle" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" ></text></svg></div><figcaption>JupyterLab uses your browser, but it is not a website. Everything happens on your own laptop, also without internet.</figcaption></figure><div class="box box-note docutils container">
+<p class="box-title">Do you already have Anaconda, Miniconda or Miniforge?</p><p>Go to section <a class="reference internal" href="#start-jupyterlab">0.6</a> and start JupyterLab. The check in section <a class="reference internal" href="#does-everything-work">0.8</a> tells you whether your version is new enough. If it is too old, <a class="reference external" href="https://www.anaconda.com/docs/getting-started/anaconda/uninstall">remove it</a> first, and then install the newest one.</p>
+</div>
+</section>
+<section id="which-installer-do-you-need">
+<span id="02-which-installer-do-you-need"></span><h2>0.2 Which installer do you need?<a class="headerlink" href="#which-installer-do-you-need" title="Link to this heading">¶</a></h2>
+<p>First look what kind of laptop you have:</p>
+<ul class="simple">
+<li><p><strong>Windows:</strong> open <em>Settings</em>, then <em>System</em>, then <em>About</em>. Look at <em>System type</em> and at <em>Version</em>.</p></li>
+<li><p><strong>Mac:</strong> click the Apple menu in the corner of the screen, then <em>About This Mac</em>. Do you see <em>Chip</em>, with the name Apple M1 or higher? Or do you see <em>Processor</em>, with the name Intel?</p></li>
+</ul>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Your laptop</p></th>
+<th class="head"><p>You install</p></th>
+<th class="head"><p>Section</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Windows 11, version 24H2 or newer, with an <em>x64-based processor</em></p></td>
+<td><p>Anaconda</p></td>
+<td><p><a class="reference internal" href="#windows-install-anaconda">0.3</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Mac with an <em>Apple</em> chip, macOS 12.1 or newer</p></td>
+<td><p>Anaconda</p></td>
+<td><p><a class="reference internal" href="#mac-install-anaconda">0.4</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Mac with an <em>Intel</em> processor</p></td>
+<td><p>Miniforge</p></td>
+<td><p><a class="reference internal" href="#the-small-installation-miniforge">0.5</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>An older Windows or macOS, or Windows with an <em>ARM-based processor</em></p></td>
+<td><p>Miniforge</p></td>
+<td><p><a class="reference internal" href="#the-small-installation-miniforge">0.5</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Less than 5 GB of free space, or you want no account</p></td>
+<td><p>Miniforge</p></td>
+<td><p><a class="reference internal" href="#the-small-installation-miniforge">0.5</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="windows-install-anaconda">
+<span id="03-windows-install-anaconda"></span><h2>0.3 Windows: install Anaconda<a class="headerlink" href="#windows-install-anaconda" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Go to <a class="reference external" href="https://www.anaconda.com/download">anaconda.com/download</a>. Click <em>Sign Up to Get Started</em>, and make a free account with your university email address. Then you come to the page with the downloads.</p></li>
+<li><p>Look under <em>Anaconda Distribution</em>. Click <em>Windows 64-bit (x86_64) graphical installer</em>. The file is more than 1 GB.</p></li>
+<li><p>Open the file from your <em>Downloads</em> folder. Click <em>Next</em>. Read the terms, and click <em>I Agree</em>.</p></li>
+<li><p>Choose <em>Just Me</em>. Click <em>Next</em>.</p></li>
+<li><p>Now you see the folder for Anaconda. Is there a space in it, or a letter such as é? For example <code class="docutils literal notranslate"><span class="pre">C:\Users\mila</span> <span class="pre">de</span> <span class="pre">wit\anaconda3</span></code>. Then change it to <code class="docutils literal notranslate"><span class="pre">C:\anaconda3</span></code>. Otherwise leave it as it is. Click <em>Next</em>.</p></li>
+<li><p>Do not change the options. Click <em>Install</em>, and wait.</p></li>
+<li><p>Click <em>Next</em> until you see <em>Finish</em>. Does <em>Anaconda Navigator</em> open? You can close it: you do not need it.</p></li>
+</ol>
+<p>Go on with section <a class="reference internal" href="#start-jupyterlab">0.6</a>.</p>
+</section>
+<section id="mac-install-anaconda">
+<span id="04-mac-install-anaconda"></span><h2>0.4 Mac: install Anaconda<a class="headerlink" href="#mac-install-anaconda" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Go to <a class="reference external" href="https://www.anaconda.com/download">anaconda.com/download</a>. Click <em>Sign Up to Get Started</em>, and make a free account with your university email address. Then you come to the page with the downloads.</p></li>
+<li><p>Choose <em>Mac</em>, and look under <em>Anaconda Distribution</em>. Click <em>64-bit (Apple silicon) graphical installer</em>. The file is almost 1 GB.</p></li>
+<li><p>Open the file from your <em>Downloads</em> folder. Click <em>Continue</em> until you see the licence. Read it, click <em>Continue</em>, and then <em>Agree</em>.</p></li>
+<li><p>Click <em>Continue</em> and <em>Install</em>. Your Mac may ask for your password. Wait until it is finished.</p></li>
+<li><p>Does <em>Anaconda Navigator</em> open? You can close it: you do not need it.</p></li>
+</ol>
+<p>Go on with section <a class="reference internal" href="#start-jupyterlab">0.6</a>.</p>
+</section>
+<section id="the-small-installation-miniforge">
+<span id="05-the-small-installation-miniforge"></span><h2>0.5 The small installation: Miniforge<a class="headerlink" href="#the-small-installation-miniforge" title="Link to this heading">¶</a></h2>
+<p>Miniforge is small: it starts with only Python. You add the packages with one command. Together you need about 3 GB.</p>
+<p><strong>Step 1. Download the right file.</strong></p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Your laptop</p></th>
+<th class="head"><p>File</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Windows 10 or newer</p></td>
+<td><p><a class="reference external" href="https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Windows-x86_64.exe">Miniforge for Windows</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Mac with an <em>Intel</em> processor, macOS 11 or newer</p></td>
+<td><p><a class="reference external" href="https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-MacOSX-x86_64.pkg">Miniforge for Intel Macs</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Mac with an <em>Apple</em> chip, macOS 11 or newer</p></td>
+<td><p><a class="reference external" href="https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-MacOSX-arm64.pkg">Miniforge for Apple chips</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Do you have Linux? Then follow the <a class="reference external" href="https://github.com/conda-forge/miniforge#install">instructions of Miniforge</a>.</p>
+<p><strong>Step 2. Install it.</strong> Open the file, and follow the steps on the screen. On Windows, choose <em>Just Me</em>, and make sure that <em>Create start menu shortcuts</em> is on. Is there a space in the name of the folder, or a letter such as é? Then change the folder to <code class="docutils literal notranslate"><span class="pre">C:\miniforge3</span></code>.</p>
+<p><strong>Step 3. Open the window for commands.</strong></p>
+<ul class="simple">
+<li><p><strong>Windows:</strong> open the Start menu, type <code class="docutils literal notranslate"><span class="pre">miniforge</span> <span class="pre">prompt</span></code>, and choose <strong>Miniforge Prompt</strong>.</p></li>
+<li><p><strong>Mac:</strong> press Cmd+Space, type <code class="docutils literal notranslate"><span class="pre">terminal</span></code>, and press Enter. Type the command below once. Then close the Terminal, and open it again.</p></li>
+</ul>
+<div class="command"><p class="command-where">Only on a Mac</p><pre><code>~/miniforge3/bin/conda init zsh</code></pre></div><p><strong>Step 4. Install the packages.</strong> Copy this line, paste it in the window, and press Enter:</p>
+<div class="command"><p class="command-where">In the Prompt (Windows) or the Terminal (Mac)</p><pre><code>conda install jupyterlab numpy scipy pandas matplotlib openpyxl ipywidgets</code></pre></div><p>You see a long list, and then <code class="docutils literal notranslate"><span class="pre">Proceed</span> <span class="pre">([y]/n)?</span></code>. Type <code class="docutils literal notranslate"><span class="pre">y</span></code> and press Enter. Now wait until the last line starts with <code class="docutils literal notranslate"><span class="pre">(base)</span></code> again.</p>
+</section>
+<section id="start-jupyterlab">
+<span id="06-start-jupyterlab"></span><h2>0.6 Start JupyterLab<a class="headerlink" href="#start-jupyterlab" title="Link to this heading">¶</a></h2>
+<p>You do this every time you want to work.</p>
+<p><strong>Step 1. Open the window for commands.</strong></p>
+<ul class="simple">
+<li><p><strong>Windows:</strong> open the Start menu, type <code class="docutils literal notranslate"><span class="pre">anaconda</span> <span class="pre">prompt</span></code>, and choose <strong>Anaconda Prompt</strong>. (With Miniforge it is called <strong>Miniforge Prompt</strong>.)</p></li>
+<li><p><strong>Mac:</strong> press Cmd+Space, type <code class="docutils literal notranslate"><span class="pre">terminal</span></code>, and press Enter.</p></li>
+</ul>
+<p>You see a window with one line of text. The line starts with <code class="docutils literal notranslate"><span class="pre">(base)</span></code>, for example <code class="docutils literal notranslate"><span class="pre">(base)</span> <span class="pre">C:\Users\mila&gt;</span></code>. That means: Python is ready.</p>
+<p><strong>Step 2. Type two words, and press Enter:</strong></p>
+<div class="command"><p class="command-where">In the Prompt (Windows) or the Terminal (Mac)</p><pre><code>jupyter lab</code></pre></div><p>A lot of text appears. Then your browser opens, with JupyterLab in it. The first time this can take a minute. JupyterLab may ask if you want news about Jupyter, or tell you that there is a newer version. You can close those messages.</p>
+<div class="box box-watchout docutils container">
+<p class="box-title">Keep the window open</p><p>The window with all the text is the engine of JupyterLab. If you close it, JupyterLab stops. You can make the window small, but leave it open while you work.</p>
+</div>
+</section>
+<section id="make-a-folder-for-this-course">
+<span id="07-make-a-folder-for-this-course"></span><h2>0.7 Make a folder for this course<a class="headerlink" href="#make-a-folder-for-this-course" title="Link to this heading">¶</a></h2>
+<figure class="drawing"><div class="drawing-in"><svg role="img" aria-label="A sketch of JupyterLab. On the left a list with files, and above it a blue button with a plus, a button with a folder and a button with an arrow up. On the right an open notebook, with a button to run a cell above it. The numbers 1 to 5 point to the parts." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 364" width="800" height="364"><defs><marker id="lab_screen-i" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--ink-2)"/></marker><marker id="lab_screen-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--rep)"/></marker><marker id="lab_screen-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--cho)"/></marker></defs><rect x="10" y="44" width="780" height="310" rx="12" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/><text x="34" y="68" font-size="14.5" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >File</text><text x="93" y="68" font-size="14.5" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >Edit</text><text x="149" y="68" font-size="14.5" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >View</text><text x="199" y="68" font-size="14.5" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >Run</text><text x="250" y="68" font-size="14.5" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >Kernel</text><path d="M10 80 H790 M262 80 V354 M262 116 H790 M262 152 H790" stroke="var(--line)" stroke-width="2"/><rect x="28" y="94" width="66" height="26" rx="4" fill="var(--rep)"/><path d="M61 100 V114 M54 107 H68" fill="none" stroke="var(--paper)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M114 98 h8 l3 4 h14 v14 h-25 z" fill="none" stroke="var(--ink-2)" stroke-width="2" stroke-linejoin="round"/><path d="M127 105 V113 M123 109 H131" fill="none" stroke="var(--ink-2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M172 112 V98 M165 105 L172 98 L179 105 M163 117 H181" fill="none" stroke="var(--ink-2)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 138 h8 l3 4 h14 v15 h-25 z" fill="var(--cho-soft)" stroke="var(--cho)" stroke-width="1.8" stroke-linejoin="round"/><text x="62" y="154" font-size="15" fill="var(--ink)" text-anchor="start" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >/ p4p /</text><rect x="20" y="172" width="234" height="30" rx="5" fill="var(--rep-soft)"/><path d="M30 177 h11 l5 5 v14 h-16 z" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="1.6" stroke-linejoin="round"/><text x="54" y="193" font-size="13" fill="var(--ink)" text-anchor="start" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >ch00_set-up.ipynb</text><path d="M30 211 h11 l5 5 v14 h-16 z" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="1.6" stroke-linejoin="round"/><text x="54" y="227" font-size="13" fill="var(--ink)" text-anchor="start" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >ch01_first-program.ipynb</text><path d="M278 89 h11 l5 5 v14 h-16 z" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="1.6" stroke-linejoin="round"/><text x="304" y="104" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="650" font-family="var(--font-stack--monospace)" xml:space="preserve" >ch00_set-up.ipynb</text><path d="M350 126 L363 134 L350 142 z" fill="var(--ink-2)" stroke="var(--ink-2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="282" y="127" width="14" height="14" fill="none" stroke="var(--ink-2)" stroke-width="2"/><path d="M323 127 V141 M316 134 H330" fill="none" stroke="var(--ink-2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="334" y="172" width="436" height="42" rx="6" fill="var(--panel)" stroke="var(--rep)" stroke-width="2"/><text x="282" y="198" font-size="15" fill="var(--ink-2)" text-anchor="start" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >[1]:</text><text x="350" y="198" font-size="16" fill="var(--ink)" text-anchor="start" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >print("Hello")</text><text x="350" y="242" font-size="16" fill="var(--ink)" text-anchor="start" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >Hello</text><path d="M61 36 V88" fill="none" stroke="var(--cho)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#lab_screen-c)"/><circle cx="61" cy="22" r="13" fill="var(--cho)"/><text x="61" y="27.5" font-size="15.5" fill="var(--paper)" text-anchor="middle" font-weight="750" font-family="var(--font-stack)" xml:space="preserve" >1</text><path d="M126 36 V90" fill="none" stroke="var(--cho)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#lab_screen-c)"/><circle cx="126" cy="22" r="13" fill="var(--cho)"/><text x="126" y="27.5" font-size="15.5" fill="var(--paper)" text-anchor="middle" font-weight="750" font-family="var(--font-stack)" xml:space="preserve" >2</text><path d="M172 36 V90" fill="none" stroke="var(--cho)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#lab_screen-c)"/><circle cx="172" cy="22" r="13" fill="var(--cho)"/><text x="172" y="27.5" font-size="15.5" fill="var(--paper)" text-anchor="middle" font-weight="750" font-family="var(--font-stack)" xml:space="preserve" >3</text><path d="M390 134 H370" fill="none" stroke="var(--cho)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#lab_screen-c)"/><circle cx="404" cy="134" r="13" fill="var(--cho)"/><text x="404" y="139.5" font-size="15.5" fill="var(--paper)" text-anchor="middle" font-weight="750" font-family="var(--font-stack)" xml:space="preserve" >5</text><path d="M136 280 V246" fill="none" stroke="var(--cho)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#lab_screen-c)"/><circle cx="136" cy="294" r="13" fill="var(--cho)"/><text x="136" y="299.5" font-size="15.5" fill="var(--paper)" text-anchor="middle" font-weight="750" font-family="var(--font-stack)" xml:space="preserve" >4</text></svg></div><figcaption>1: make something new. 2: new folder. 3: upload files. 4: your files. 5: run a cell.</figcaption></figure><ol class="arabic simple">
+<li><p>Click on the button <em>New Folder</em> (2). Type <code class="docutils literal notranslate"><span class="pre">p4p</span></code> as the name, and press Enter.</p></li>
+<li><p>Click twice on the folder to open it. Keep all your work for this course here.</p></li>
+<li><p>Download the notebook of this chapter, with the blue button at the top of this page.</p></li>
+<li><p>Drag the file from your <em>Downloads</em> folder to the list of files in JupyterLab (4). Or click on <em>Upload Files</em> (3) and choose the file.</p></li>
+<li><p>Click twice on the notebook. It opens on the right.</p></li>
+</ol>
+<div class="box box-watchout docutils container">
+<p class="box-title">Open notebooks from JupyterLab</p><p>If you double-click a notebook in your <em>Downloads</em> folder, your laptop does not know what to do with it. Always put it in your course folder first, and open it in JupyterLab.</p>
+</div>
+<p>You can also make an empty notebook. Click on the blue button with the plus (1), and then on <em>Python 3</em> under <em>Notebook</em>. To give it a good name, choose <em>File</em>, then <em>Rename Notebook</em>.</p>
+</section>
+<section id="does-everything-work">
+<span id="08-does-everything-work"></span><h2>0.8 Does everything work?<a class="headerlink" href="#does-everything-work" title="Link to this heading">¶</a></h2>
+<p>In the notebook of this chapter, click on the first grey cell and press <strong>Shift+Enter</strong>. After a few seconds you should read <em>Ready for the course</em>.</p>
+<p>Then run the second cell. You do not have to understand the program yet. If your laptop is happy, you see this:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt
+<span class="t-k">import</span> numpy <span class="t-k">as</span> np
+
+around = np.linspace(<span class="t-n">0</span>, <span class="t-n">2</span> * np.pi, <span class="t-n">200</span>)
+smile = np.linspace(-<span class="t-n">2.6</span>, -<span class="t-n">0.55</span>, <span class="t-n">100</span>)
+
+fig, ax = plt.subplots(figsize=(<span class="t-n">3</span>, <span class="t-n">3</span>))
+ax.plot(np.cos(around), np.sin(around), linewidth=<span class="t-n">5</span>)
+ax.plot([-<span class="t-n">0.35</span>, <span class="t-n">0.35</span>], [<span class="t-n">0.3</span>, <span class="t-n">0.3</span>], <span class="t-s">"o"</span>, markersize=<span class="t-n">14</span>)
+ax.plot(<span class="t-n">0.6</span> * np.cos(smile), <span class="t-n">0.6</span> * np.sin(smile), linewidth=<span class="t-n">5</span>)
+ax.set_aspect(<span class="t-s">"equal"</span>)
+ax.axis(<span class="t-s">"off"</span>)
+plt.show()
+</code></pre></div><div class="plots"><img src="_images/plot-f0d645891baab6a8.png" alt="A simple drawing of a smiling face" loading="lazy"></div></div></section>
+<section id="stop-and-start-again">
+<span id="09-stop-and-start-again"></span><h2>0.9 Stop, and start again<a class="headerlink" href="#stop-and-start-again" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Save.</strong> Press Ctrl+S (Windows) or Cmd+S (Mac).</p></li>
+<li><p><strong>Stop.</strong> Choose <em>File</em>, then <em>Shut Down</em>, and click <em>Shut Down</em> again to confirm. Now you can close the browser tab and the window with the text.</p></li>
+</ol>
+<p>Next time you only need section <a class="reference internal" href="#start-jupyterlab">0.6</a>: open the window, and type <code class="docutils literal notranslate"><span class="pre">jupyter</span> <span class="pre">lab</span></code>. Try it now. You never have to install again.</p>
+</section>
+<section id="when-it-goes-wrong">
+<span id="010-when-it-goes-wrong"></span><h2>0.10 When it goes wrong<a class="headerlink" href="#when-it-goes-wrong" title="Link to this heading">¶</a></h2>
+<p>Nearly everybody has a problem with an installation once. That says nothing about how good you will be at programming. Look for your problem in this table:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>What you do</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Windows:</strong> <code class="docutils literal notranslate"><span class="pre">'jupyter'</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">recognized</span></code></p></td>
+<td><p>You are in the wrong window. Open <strong>Anaconda Prompt</strong> (or <strong>Miniforge Prompt</strong>), not <em>Command Prompt</em> or <em>PowerShell</em>. Is it the right window? Then do step 4 of section <a class="reference internal" href="#the-small-installation-miniforge">0.5</a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Mac:</strong> <code class="docutils literal notranslate"><span class="pre">command</span> <span class="pre">not</span> <span class="pre">found:</span> <span class="pre">jupyter</span></code>, and the line starts with <code class="docutils literal notranslate"><span class="pre">(base)</span></code></p></td>
+<td><p>The packages are missing. Do step 4 of section <a class="reference internal" href="#the-small-installation-miniforge">0.5</a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Mac:</strong> <code class="docutils literal notranslate"><span class="pre">command</span> <span class="pre">not</span> <span class="pre">found:</span> <span class="pre">jupyter</span></code>, and there is no <code class="docutils literal notranslate"><span class="pre">(base)</span></code></p></td>
+<td><p>Close the Terminal, and open it again. Still no <code class="docutils literal notranslate"><span class="pre">(base)</span></code>? Use the command below this table.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Mac:</strong> the installer stops with an error about <em>Intel</em></p></td>
+<td><p>Your Mac has an Intel processor. Use Miniforge: section <a class="reference internal" href="#the-small-installation-miniforge">0.5</a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Windows:</strong> there is no <em>Anaconda Prompt</em> or <em>Miniforge Prompt</em> in the Start menu</p></td>
+<td><p>Restart your laptop, and look again.</p></td>
+</tr>
+<tr class="row-odd"><td><p>The browser does not open</p></td>
+<td><p>In the window with the text, look for a line that starts with <code class="docutils literal notranslate"><span class="pre">http://localhost:8888/lab?token=</span></code>. Copy the whole line to your browser.</p></td>
+</tr>
+<tr class="row-even"><td><p>You cannot find your course folder</p></td>
+<td><p>JupyterLab only shows the folder in which it started. Stop it, open a <em>new</em> window, and start again.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ModuleNotFoundError</span></code>, or a warning from the check</p></td>
+<td><p>Open the Prompt or the Terminal. Do step 4 of section <a class="reference internal" href="#the-small-installation-miniforge">0.5</a>. Then choose <em>Kernel</em>, and <em>Restart Kernel</em>.</p></td>
+</tr>
+<tr class="row-even"><td><p>The name of a notebook ends in <code class="docutils literal notranslate"><span class="pre">.ipynb.txt</span></code> or <code class="docutils literal notranslate"><span class="pre">.ipynb.json</span></code></p></td>
+<td><p>Click on it in JupyterLab with the right mouse button. Choose <em>Rename</em>, and remove the last part.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>On a Mac without <code class="docutils literal notranslate"><span class="pre">(base)</span></code>, type the line that belongs to your installation. Then close the Terminal, and open it again.</p>
+<div class="command"><p class="command-where">Mac with Anaconda</p><pre><code>/opt/anaconda3/bin/conda init zsh</code></pre></div><div class="command"><p class="command-where">Mac with Miniforge</p><pre><code>~/miniforge3/bin/conda init zsh</code></pre></div></section>
+<section id="still-no-luck-use-the-jupyterhub-of-the-university">
+<span id="011-still-no-luck-use-the-jupyterhub-of-the-university"></span><h2>0.11 Still no luck? Use the JupyterHub of the university<a class="headerlink" href="#still-no-luck-use-the-jupyterhub-of-the-university" title="Link to this heading">¶</a></h2>
+<p>You can always start with the course, also when your own laptop does not cooperate. The university has a <strong>JupyterHub</strong>: JupyterLab on a computer of the university. You only need a browser and internet.</p>
+<ol class="arabic simple">
+<li><p>Go to <a class="reference external" href="https://jupyterhub.app.rug.nl/">jupyterhub.app.rug.nl</a>, and click <em>Sign in with RUG</em>. Use your university account.</p></li>
+<li><p>Choose the <strong>datascience</strong> environment, and start it.</p></li>
+<li><p>Follow sections <a class="reference internal" href="#make-a-folder-for-this-course">0.7</a> and <a class="reference internal" href="#does-everything-work">0.8</a>: make a folder, upload the notebook of this chapter, and run the check.</p></li>
+</ol>
+<p>Your files are now on the computer of the university, not on your laptop. To get a notebook back, for example to hand it in, choose <em>File</em>, then <em>Download</em>.</p>
+<div class="box box-tip docutils container">
+<p class="box-title">See it as a plan B</p><p>Bring your laptop to the first meeting, so that we can look at it together. Write down which installer you used, and the last line of the error message. That helps us a lot.</p>
+</div>
+</section>
+<section id="are-you-ready">
+<span id="012-are-you-ready"></span><h2>0.12 Are you ready?<a class="headerlink" href="#are-you-ready" title="Link to this heading">¶</a></h2>
+<p>You are ready for the first meeting if you can say yes four times:</p>
+<ul class="simple">
+<li><p>I can start JupyterLab without this page.</p></li>
+<li><p>I have a folder <code class="docutils literal notranslate"><span class="pre">p4p</span></code>, and the notebook of this chapter is in it.</p></li>
+<li><p>The check says <em>Ready for the course</em>, and I have seen the face.</p></li>
+<li><p>I can stop JupyterLab, and start it again.</p></li>
+</ul>
+<p>Now you can begin: go to <a class="reference internal" href="ch01_first-program.html"><span class="std std-doc">Chapter 1</span></a>.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="ch01_first-program.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">1. Your first program</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="index.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Home</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; Peter Wentworth, Jeffrey Elkner, Allen B. Downey and Chris Meyers; edition 2026-2027: Mark Span
+            </div>
+            Made with 
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">0. Set up your laptop</a><ul>
+<li><a class="reference internal" href="#what-you-will-install">0.1 What you will install</a></li>
+<li><a class="reference internal" href="#which-installer-do-you-need">0.2 Which installer do you need?</a></li>
+<li><a class="reference internal" href="#windows-install-anaconda">0.3 Windows: install Anaconda</a></li>
+<li><a class="reference internal" href="#mac-install-anaconda">0.4 Mac: install Anaconda</a></li>
+<li><a class="reference internal" href="#the-small-installation-miniforge">0.5 The small installation: Miniforge</a></li>
+<li><a class="reference internal" href="#start-jupyterlab">0.6 Start JupyterLab</a></li>
+<li><a class="reference internal" href="#make-a-folder-for-this-course">0.7 Make a folder for this course</a></li>
+<li><a class="reference internal" href="#does-everything-work">0.8 Does everything work?</a></li>
+<li><a class="reference internal" href="#stop-and-start-again">0.9 Stop, and start again</a></li>
+<li><a class="reference internal" href="#when-it-goes-wrong">0.10 When it goes wrong</a></li>
+<li><a class="reference internal" href="#still-no-luck-use-the-jupyterhub-of-the-university">0.11 Still no luck? Use the JupyterHub of the university</a></li>
+<li><a class="reference internal" href="#are-you-ready">0.12 Are you ready?</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script>window.P4P = {"flow": {"for": "rep", "while": "rep", "in": "rep", "break": "rep", "continue": "rep", "if": "cho", "elif": "cho", "else": "cho"}, "key": ["False", "None", "True", "and", "as", "assert", "class", "def", "del", "except", "finally", "from", "global", "import", "is", "lambda", "nonlocal", "not", "or", "pass", "raise", "return", "try", "with", "yield"], "fn": ["abs", "all", "any", "bool", "dict", "enumerate", "float", "help", "input", "int", "isinstance", "len", "list", "max", "min", "open", "print", "range", "repr", "reversed", "round", "set", "sorted", "str", "sum", "tuple", "type", "zip"]};</script>
+    <script src="_static/documentation_options.js?v=7f41d439"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/book.js?v=4ba9baf1"></script>
+    </body>
+</html>

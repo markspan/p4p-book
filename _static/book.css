@@ -143,6 +143,12 @@ pre.hl.trace-code { padding-inline: 0; border-radius: 0; background: var(--panel
 article .fitline .fit-sum { margin: .4rem 1.1rem 1rem; }
 .fit-sum b { font-family: var(--font-stack--monospace); font-size: 1.15em; }
 
+/* ---------------------------------------------------------------- commands for the Prompt or the Terminal */
+.command { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .2rem 1rem; margin: 1.1rem 0 1.4rem; padding: .7rem .8rem .8rem 1.1rem; border-radius: var(--radius); border: 1px solid var(--line-2); border-left: 5px solid var(--rep); background: var(--panel); }
+.command .command-where { grid-column: 1 / -1; margin: 0; font-size: .88rem; color: var(--ink-2); }
+.command pre { margin: 0; padding: 0; background: none; font-family: var(--font-stack--monospace); font-size: 1rem; line-height: 1.6; font-variant-ligatures: none; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); }
+.command pre code { font: inherit; padding: 0; background: none; border: 0; }
+
 /* ---------------------------------------------------------------- figures and tables */
 .drawing-in { overflow-x: auto; }
 .drawing svg { display: block; width: 100%; height: auto; min-width: 34rem; margin-inline: auto; }
