@@ -474,7 +474,7 @@ ax.plot(blocks, hard, marker=<span class="t-s">"s"</span>, label=<span class="t-
 ax.set_xlabel(<span class="t-s">"block"</span>)
 ax.set_ylabel(<span class="t-s">"reaction time (ms)"</span>)
 ax.legend()
-plt.show()</code></pre></div><div class="pattern p-any"><div><h4>Histogram, points, box plot</h4><p>The same five lines, another third one.</p></div><pre class="hl"><code>ax.hist(rts, bins=<span class="t-n">20</span>, edgecolor=<span class="t-s">"white"</span>)
+plt.show()</code></pre></div><div class="pattern p-any"><div><h4>Histogram, points, box plot</h4><p>The same steps, another kind of plot.</p></div><pre class="hl"><code>ax.hist(rts, bins=<span class="t-n">20</span>, edgecolor=<span class="t-s">"white"</span>)
 ax.scatter(sleep, stress, alpha=<span class="t-n">0.6</span>)
 ax.boxplot([control, breathing])</code></pre></div><div class="pattern p-any"><div><h4>Error bars</h4><p>Say in the label what they are.</p></div><pre class="hl"><code>ax.errorbar(minutes, means, yerr=sems,
             marker=<span class="t-s">"o"</span>, capsize=<span class="t-n">3</span>)</code></pre></div><div class="pattern p-any"><div><h4>Names on the x axis</h4><p>Places, then names.</p></div><pre class="hl"><code>ax.set_xticks([<span class="t-n">0</span>, <span class="t-n">1</span>], [<span class="t-s">"control"</span>, <span class="t-s">"breathing"</span>])</code></pre></div><div class="pattern p-any"><div><h4>Two plots</h4><p>With the same y axis.</p></div><pre class="hl"><code>fig, axes = plt.subplots(<span class="t-n">1</span>, <span class="t-n">2</span>, sharey=<span class="t-k">True</span>,
@@ -503,13 +503,16 @@ errors = np.sqrt(np.diag(cov))</code></pre></div></div></section>
 <section id="files">
 <h2>Files<a class="headerlink" href="#files" title="Link to this heading">¶</a></h2>
 <p>More in <a class="reference internal" href="ch10_files.html"><span class="std std-doc">Chapter 10</span></a>.</p>
-<div class="patterns wide"><div class="pattern p-any"><div><h4>Read a csv file</h4><p>A list of dictionaries. All values are text.</p></div><pre class="hl"><code><span class="t-k">import</span> csv
+<div class="patterns wide"><div class="pattern p-any"><div><h4>Read a csv file</h4><p>Look at the first rows.</p></div><pre class="hl"><code><span class="t-k">import</span> pandas <span class="t-k">as</span> pd
 
-<span class="t-k">with</span> <span class="t-b">open</span>(<span class="t-s">"data.csv"</span>, encoding=<span class="t-s">"utf-8"</span>, newline=<span class="t-s">""</span>) <span class="t-k">as</span> file:
-    rows = <span class="t-b">list</span>(csv.DictReader(file))</code></pre></div><div class="pattern p-rep"><div><h4>Write a csv file</h4><p><code class="literal">"w"</code> empties an existing file!</p></div><pre class="hl"><code><span class="t-k">with</span> <span class="t-b">open</span>(<span class="t-s">"summary.csv"</span>, <span class="t-s">"w"</span>, encoding=<span class="t-s">"utf-8"</span>) <span class="t-k">as</span> file:
-    file.write(<span class="t-s">"participant,mean\n"</span>)
-    <span class="t-rep">for</span> code, mean <span class="t-rep">in</span> results:
-        file.write(<span class="t-s">f"{code},{mean}\n"</span>)</code></pre></div><div class="pattern p-rep"><div><h4>All files in a folder</h4><p>Sorted, so the order is always the same.</p></div><pre class="hl"><code><span class="t-k">from</span> pathlib <span class="t-k">import</span> Path
+data = pd.read_csv(<span class="t-s">"data.csv"</span>)
+<span class="t-b">print</span>(data.head())</code></pre></div><div class="pattern p-cho"><div><h4>Choose rows</h4><p>Brackets around every question.</p></div><pre class="hl"><code>good = data[(data[<span class="t-s">"rt"</span>] &gt;= <span class="t-n">150</span>) &amp; (data[<span class="t-s">"correct"</span>] == <span class="t-s">"yes"</span>)]
+missing = data[<span class="t-s">"rt"</span>].isna().<span class="t-b">sum</span>()</code></pre></div><div class="pattern p-rep"><div><h4>A mean per group</h4><p>Groups, column, mean.</p></div><pre class="hl"><code>means = data.groupby(<span class="t-s">"condition"</span>)[<span class="t-s">"rt"</span>].mean()</code></pre></div><div class="pattern p-any"><div><h4>Write a csv file</h4><p>It replaces an existing file!</p></div><pre class="hl"><code><span class="t-k">import</span> pandas <span class="t-k">as</span> pd
+
+table = pd.DataFrame({<span class="t-s">"participant"</span>: [<span class="t-s">"P01"</span>, <span class="t-s">"P02"</span>],
+                      <span class="t-s">"mean"</span>: [<span class="t-n">512</span>, <span class="t-n">498</span>]})
+table.to_csv(<span class="t-s">"summary.csv"</span>, index=<span class="t-k">False</span>)</code></pre></div><div class="pattern p-rep"><div><h4>Write text</h4><p>Line by line, with <code class="literal">\n</code>.</p></div><pre class="hl"><code><span class="t-k">with</span> <span class="t-b">open</span>(<span class="t-s">"notes.txt"</span>, <span class="t-s">"w"</span>, encoding=<span class="t-s">"utf-8"</span>) <span class="t-k">as</span> file:
+    file.write(<span class="t-s">"Checked: 24 rows\n"</span>)</code></pre></div><div class="pattern p-rep"><div><h4>All files in a folder</h4><p>Sorted, so the order is always the same.</p></div><pre class="hl"><code><span class="t-k">from</span> pathlib <span class="t-k">import</span> Path
 
 <span class="t-rep">for</span> path <span class="t-rep">in</span> <span class="t-b">sorted</span>(Path(<span class="t-s">"data"</span>).glob(<span class="t-s">"*.csv"</span>)):
     <span class="t-b">print</span>(path.stem)</code></pre></div><div class="pattern p-any"><div><h4>Where am I?</h4><p>When a file is not found.</p></div><pre class="hl"><code><span class="t-k">from</span> pathlib <span class="t-k">import</span> Path
@@ -673,6 +676,6 @@ errors = np.sqrt(np.diag(cov))</code></pre></div></div></section>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
-    <script src="_static/book.js?v=4ba9baf1"></script>
+    <script src="_static/book.js?v=9b8439f1"></script>
     </body>
 </html>

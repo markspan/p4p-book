@@ -526,7 +526,8 @@ True
 <span class="t-b">print</span>(mean([<span class="t-k">None</span>, <span class="t-k">None</span>]))
 </code></pre></div><div class="out"><span class="out-label">Output</span><pre>7.75
 None
-</pre></div></div><p><code class="docutils literal notranslate"><span class="pre">present</span></code> starts as an empty list. <code class="docutils literal notranslate"><span class="pre">append</span></code> adds one value at the end. You will use this a lot: start with an empty list, and add what you want to keep. (Chapter 6 tells you more about lists.)</p>
+</pre></div></div><p><code class="docutils literal notranslate"><span class="pre">is</span> <span class="pre">not</span> <span class="pre">None</span></code> asks: is there really a value? With <code class="docutils literal notranslate"><span class="pre">None</span></code> you always use <code class="docutils literal notranslate"><span class="pre">is</span></code> and <code class="docutils literal notranslate"><span class="pre">is</span> <span class="pre">not</span></code>, not <code class="docutils literal notranslate"><span class="pre">==</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">present</span></code> starts as an empty list. <code class="docutils literal notranslate"><span class="pre">append</span></code> adds one value at the end. You will use this a lot: start with an empty list, and add what you want to keep. (Chapter 6 tells you more about lists.)</p>
 <p>The question <code class="docutils literal notranslate"><span class="pre">len(present)</span> <span class="pre">==</span> <span class="pre">0</span></code> comes <em>before</em> the division. Without it, an empty list would give an error: you cannot divide by zero. Such a check at the start is called a <strong>guard</strong>.</p>
 </section>
 <section id="say-what-it-does-the-docstring">
@@ -552,7 +553,7 @@ savings(first_s, second_s)
 <section id="build-in-small-steps-and-test">
 <span id="48-build-in-small-steps-and-test"></span><h2>4.8 Build in small steps, and test<a class="headerlink" href="#build-in-small-steps-and-test" title="Link to this heading">¶</a></h2>
 <p>How do you write a longer function? Not in one go. Suppose you want the mean reaction time of the correct trials only.</p>
-<p><strong>Step 1.</strong> Write an empty function that gives back a wrong answer of the right type. Check that you can call it.</p>
+<p><strong>Step 1.</strong> Write a function that does nothing yet. It only gives back an answer of the right type, even if the answer is wrong. Check that you can call it.</p>
 <div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> mean_correct(rts, answers):
     <span class="t-s">"""Return the mean RT of the trials with answer "correct"."""</span>
     <span class="t-k">return</span> <span class="t-n">0.0</span>
@@ -595,7 +596,7 @@ savings(first_s, second_s)
 <li><p><strong>Missing or strange values.</strong></p></li>
 </ol>
 <div class="box box-watchout docutils container">
-<p class="box-title">Do not compare floats with <code class="literal">==</code></p><p><code class="docutils literal notranslate"><span class="pre">0.1</span> <span class="pre">+</span> <span class="pre">0.2</span> <span class="pre">==</span> <span class="pre">0.3</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>, as you saw in Chapter 2. For numbers with decimals, write <code class="docutils literal notranslate"><span class="pre">assert</span> <span class="pre">math.isclose(result,</span> <span class="pre">0.3)</span></code>.</p>
+<p class="box-title">Do not compare floats with <code class="literal">==</code></p><p>In Python <code class="docutils literal notranslate"><span class="pre">0.1</span> <span class="pre">+</span> <span class="pre">0.2</span> <span class="pre">==</span> <span class="pre">0.3</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>. (Section 2.11 explains why.) So for numbers with decimals, write <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">math</span></code>, and then <code class="docutils literal notranslate"><span class="pre">assert</span> <span class="pre">math.isclose(result,</span> <span class="pre">0.3)</span></code>.</p>
 </div>
 </section>
 <section id="what-happens-inside-stays-inside">
@@ -633,11 +634,17 @@ savings(first_s, second_s)
 
 <span class="t-k">def</span> clean(rts):
     <span class="t-s">"""Return a list with only the valid RTs."""</span>
-    <span class="t-k">return</span> [rt <span class="t-rep">for</span> rt <span class="t-rep">in</span> rts <span class="t-cho">if</span> is_valid(rt)]
+    good = []
+    <span class="t-rep">for</span> rt <span class="t-rep">in</span> rts:
+        <span class="t-cho">if</span> is_valid(rt):
+            good.append(rt)
+    <span class="t-k">return</span> good
 
 <span class="t-k">def</span> mean(values):
     <span class="t-s">"""Return the mean, or None if there are no values."""</span>
-    <span class="t-k">return</span> <span class="t-b">sum</span>(values) / <span class="t-b">len</span>(values) <span class="t-cho">if</span> values <span class="t-cho">else</span> <span class="t-k">None</span>
+    <span class="t-cho">if</span> <span class="t-b">len</span>(values) == <span class="t-n">0</span>:
+        <span class="t-k">return</span> <span class="t-k">None</span>
+    <span class="t-k">return</span> <span class="t-b">sum</span>(values) / <span class="t-b">len</span>(values)
 
 <span class="t-k">def</span> report(name, rts):
     <span class="t-s">"""Return one line about one participant."""</span>
@@ -649,7 +656,7 @@ savings(first_s, second_s)
 <span class="t-b">print</span>(report(<span class="t-s">"Noor"</span>, [<span class="t-n">601</span>, <span class="t-n">588</span>, <span class="t-n">640</span>, <span class="t-n">612</span>, <span class="t-n">595</span>]))
 </code></pre></div><div class="out"><span class="out-label">Output</span><pre>Mila: 482 ms (3 of 5 trials)
 Noor: 607 ms (5 of 5 trials)
-</pre></div></div><p>Two lines are written in a short form: the loop in <code class="docutils literal notranslate"><span class="pre">clean</span></code> and the choice in <code class="docutils literal notranslate"><span class="pre">mean</span></code>. You learn about the first one in Chapter 6. Both do the same as the longer versions you know.</p>
+</pre></div></div><p>Read <code class="docutils literal notranslate"><span class="pre">report</span></code> first. You understand what it does, also without looking at the three other functions.</p>
 <p>A good rule: <strong>one function, one job</strong>. If you need the word “and” to say what it does, make two functions.</p>
 </section>
 <section id="when-it-goes-wrong">
@@ -682,7 +689,7 @@ low, high = lowest_highest([<span class="t-n">512</span>, <span class="t-n">478<
 </pre></div></div></section>
 <section id="docstrings-for-science">
 <span id="413--docstrings-for-science"></span><h2>4.13 <span class="badge badge-star" title="Intermediate and Advanced">★</span> Docstrings for science<a class="headerlink" href="#docstrings-for-science" title="Link to this heading">¶</a></h2>
-<p>In scientific Python, docstrings have a fixed form. It is called <em>numpydoc</em>. You see it in the help of every function of NumPy and SciPy. Use it for functions that others will use:</p>
+<p>In scientific Python, docstrings have a fixed form. It is called <em>numpydoc</em>. You see it in the help of almost every function of NumPy and SciPy. Use it for functions that others will use:</p>
 <div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> cohens_d(group_1, group_2, sd):
     <span class="t-s">"""Return the standardised difference between two means.
 
@@ -702,8 +709,9 @@ low, high = lowest_highest([<span class="t-n">512</span>, <span class="t-n">478<
     mean_2 = <span class="t-b">sum</span>(group_2) / <span class="t-b">len</span>(group_2)
     <span class="t-k">return</span> (mean_1 - mean_2) / sd
 
-<span class="t-b">print</span>(cohens_d([<span class="t-n">14</span>, <span class="t-n">18</span>, <span class="t-n">16</span>], [<span class="t-n">12</span>, <span class="t-n">13</span>, <span class="t-n">11</span>], sd=<span class="t-n">5</span>))
-</code></pre></div><div class="out"><span class="out-label">Output</span><pre>0.8
+d = cohens_d([<span class="t-n">14</span>, <span class="t-n">18</span>, <span class="t-n">16</span>], [<span class="t-n">12</span>, <span class="t-n">13</span>, <span class="t-n">11</span>], sd=<span class="t-n">1.58</span>)
+<span class="t-b">print</span>(<span class="t-b">round</span>(d, <span class="t-n">2</span>))
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>2.53
 </pre></div></div><div class="video"><a href="https://www.youtube.com/watch?v=ej3S30nC8Io" target="_blank" rel="noopener"><svg viewBox="0 0 48 34" aria-hidden="true"><rect width="48" height="34" rx="9"/><path d="M19 9.5 L32 17 L19 24.5 z"/></svg><span><span class="video-title">Documenting Python code (docstrings) [PythonLiveLessons #5]</span><span class="video-about">Video · Sebastiaan Mathôt · 29 minutes · YouTube</span></span></a><p><span class="badge badge-star" title="Intermediate and Advanced">★</span> A live lesson in which Sebastiaan adds docstrings to a real project, in the same form as above.</p></div></section>
 <section id="can-you-see-it-or-do-you-guess">
 <span id="414--can-you-see-it-or-do-you-guess"></span><h2>4.14 <span class="badge badge-star2" title="Advanced">★★</span> Can you see it, or do you guess?<a class="headerlink" href="#can-you-see-it-or-do-you-guess" title="Link to this heading">¶</a></h2>
@@ -734,7 +742,7 @@ eager    d' = 1.70   criterion = -0.62
 </section>
 <section id="tools-for-larger-programs">
 <span id="415--tools-for-larger-programs"></span><h2>4.15 <span class="badge badge-star2" title="Advanced">★★</span> Tools for larger programs<a class="headerlink" href="#tools-for-larger-programs" title="Link to this heading">¶</a></h2>
-<p><strong>Type hints</strong> say which types a function expects. Python does not check them, but your editor does, and they are good documentation:</p>
+<p><strong>Type hints</strong> say which types a function expects. Python does not check them, but some editors do, and they are good documentation:</p>
 <div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> d_prime_label(value: <span class="t-b">float</span>, limit: <span class="t-b">float</span> = <span class="t-n">1.0</span>) -&gt; <span class="t-b">str</span>:
     <span class="t-s">"""Say in words how well someone can see the difference."""</span>
     <span class="t-k">return</span> <span class="t-s">"clear"</span> <span class="t-cho">if</span> value &gt;= limit <span class="t-cho">else</span> <span class="t-s">"weak"</span>
@@ -991,6 +999,6 @@ assert make_observer(10, 2)(12) &gt; make_observer(10, 1)(12), &quot;With a stee
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
-    <script src="_static/book.js?v=4ba9baf1"></script>
+    <script src="_static/book.js?v=9b8439f1"></script>
     </body>
 </html>

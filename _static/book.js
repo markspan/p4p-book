@@ -89,11 +89,20 @@ def _run(code, typed, check, expect, files):
     onmessage = async e => {
       const py = await ready, d = e.data, run = py.globals.get("_run");
       if (/openpyxl|read_excel/.test(d.code)) try { await py.loadPackage("micropip"); await py.pyimport("micropip").install("openpyxl"); } catch {}
-      const own = Object.entries(d.files || {}).filter(([name]) => name.endsWith(".py") && (d.code + d.check).includes(name.slice(0, -3))).map(([, text]) => text);  // modules of the page can need packages too
-      try { await py.loadPackagesFromImports([d.code, d.check || "", ...own].join("\\n"), { messageCallback() {}, errorCallback() {} }); } catch {}
+      try { await py.loadPackagesFromImports(d.imports, { messageCallback() {}, errorCallback() {} }); } catch {}
       const r = run(d.code, d.typed, d.check, d.expect, d.files);
       postMessage({ id: d.id, result: r.toJs() }); r.destroy(); run.destroy();
     };`;
+  // The program, its check, and the helper files that they use, directly or through another helper file: all may need packages.
+  const everything = ({ code, check, files }) => {
+    let text = `${code}\n${check || ""}`;
+    const left = new Map(Object.entries(files || {}).filter(([name]) => name.endsWith(".py")));
+    for (let found = true; found;) {
+      found = false;
+      for (const [name, source] of left) if (text.includes(name.slice(0, -3))) { text += `\n${source}`; left.delete(name); found = true; }
+    }
+    return text;
+  };
   const python = {
     worker: null, isReady: false, waiting: new Map(), next: 1,
     start() {
@@ -173,9 +182,10 @@ def _run(code, typed, check, expect, files):
     const go = async checking => {
       if (running) { python.stop(); return; }
       running = true; verdict(""); run.textContent = "Stop"; run.className = "btn stop"; if (test) test.disabled = true;
-      const heavy = /^\s*(import|from)\s+(numpy|matplotlib|scipy|pandas)/m.test(area.value);
       status.textContent = python.isReady ? "Running…" : "Loading Python. The first time takes a few seconds…";
       const job = { code: area.value, files, typed: typed ? typed.value : undefined, check: checking && check ? check.dataset.check : undefined, expect: checking && expect && !check ? expect.dataset.expect : undefined };
+      job.imports = everything(job);
+      const heavy = /^\s*(import|from)\s+(numpy|matplotlib|scipy|pandas)/m.test(job.imports);
       const r = await python.run(job, () => { status.textContent = heavy ? "Running. The first time, Python also loads its packages…" : "Running…"; });
       running = false; run.textContent = "Run"; run.className = "btn go"; if (test) test.disabled = false;
       if (r === "stopped") { status.textContent = "Stopped."; return; }

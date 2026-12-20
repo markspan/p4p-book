@@ -397,7 +397,7 @@
 </ul>
 </div>
 <div class="box box-tip docutils container">
-<p class="box-title">How to use this chapter</p><p><strong>Predict, then run.</strong> Before you run an example, say what you think it will do. You know the <em>testing effect</em>: trying to remember something helps you more than reading it again [1]. Predicting code works in a similar way, and it is how many teachers now teach programming [2].</p>
+<p class="box-title">How to use this chapter</p><p><strong>Predict, then run.</strong> Before you run an example, say what you think it will do. You may know the <em>testing effect</em>: a week later, you remember more of a text if you tested yourself than if you read it again [1]. Predicting code is a similar idea. In a study at 13 schools, students who learned to program in lessons that start with a prediction did better than students in other lessons [2].</p>
 <p><strong>Change things.</strong> You can edit every example on this page and press <em>Run</em>. Or download the notebook at the top and work in Jupyter, as you will in the meetings.</p>
 <p><strong>Follow the colours.</strong> Everything that <span class="word-rep">repeats</span> is blue. Everything that <span class="word-cho">chooses</span> is orange. In the pictures and in the code.</p>
 <p><strong>Know your level.</strong> Sections without a badge are for everyone. <span class="badge badge-star" title="Intermediate and Advanced">★</span> is for Intermediate and Advanced, <span class="badge badge-star2" title="Advanced">★★</span> for Advanced. You may always read on.</p>
@@ -420,7 +420,7 @@
 455 ms: thank you
 End of the block
 </pre></div></details></div><p>A <em>reaction time</em> (RT) is the time between the moment something appears on the screen and the moment the participant presses a key. It is measured in milliseconds: 1000 ms is one second.</p>
-<p>The first line makes a <strong>list</strong>: a row of values between square brackets. Chapter 6 is all about lists. For now this is enough.</p>
+<p>The first line makes a <strong>list</strong>: a row of values between square brackets. Chapter 6 tells you much more about lists. For now this is enough.</p>
 </section>
 <section id="repeat-the-for-loop">
 <span id="32-repeat-the-for-loop"></span><h2>3.2 Repeat: the <code class="docutils literal notranslate"><span class="pre">for</span></code> loop<a class="headerlink" href="#repeat-the-for-loop" title="Link to this heading">¶</a></h2>
@@ -626,7 +626,7 @@ False
 <p>You can leave parts out. An <code class="docutils literal notranslate"><span class="pre">if</span></code> may stand alone, and you can have as many <code class="docutils literal notranslate"><span class="pre">elif</span></code> lines as you need. But there is always one <code class="docutils literal notranslate"><span class="pre">if</span></code>, and it comes first.</p>
 <section id="the-order-matters">
 <h3>The order matters<a class="headerlink" href="#the-order-matters" title="Link to this heading">¶</a></h3>
-<p>The Perceived Stress Scale (PSS-10) gives a score from 0 to 40 [3]. People often call 14 to 26 <em>moderate</em> and 27 or more <em>high</em>, although the scale has no official limits. A student wrote this program. What does it print for a score of 34?</p>
+<p>The Perceived Stress Scale [3] measures how stressful people find their life. The version with ten questions, the PSS-10, gives a score from 0 to 40. People often call 14 to 26 <em>moderate</em> and 27 or more <em>high</em>, although the scale has no official limits. A student wrote this program. What does it print for a score of 34?</p>
 <div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>score = <span class="t-n">34</span>
 
 <span class="t-cho">if</span> score &gt;= <span class="t-n">14</span>:
@@ -776,7 +776,7 @@ threshold = <span class="t-n">22</span>     <span class="t-c"># this participant
 </tbody>
 </table>
 </div>
-<p>If both are possible, take <code class="docutils literal notranslate"><span class="pre">for</span></code>. It cannot run for ever.</p>
+<p>If both are possible, take <code class="docutils literal notranslate"><span class="pre">for</span></code>. It stops by itself when all values are used.</p>
 <div class="box box-lab docutils container">
 <p class="box-title">The computer does not know the threshold</p><p>In our example we wrote the threshold in the program. In a real hearing test you do not know it: it is what you want to find out. There, the <em>answers of the participant</em> decide when the loop stops. Many tests go down until the tone is not heard, then up until it is heard, and so on. This is called a <em>staircase</em> [4]. You can build one in exercise 3.13.</p>
 </div>
@@ -839,7 +839,7 @@ Thank you. You chose: left
 </code></pre></div><p class="err-msg">NameError: name 'total' is not defined</p><p><strong>What it means.</strong> Python wants to add to <code class="literal">total</code>, but <code class="literal">total</code> does not exist yet.</p><p><strong>What to do.</strong> Give it a start value before the loop: <code class="literal">total = 0</code>.</p></div><div class="err"><div class="ed"><pre class="hl" tabindex="0"><code>rt = <span class="t-s">"512"</span>
 <span class="t-cho">if</span> rt &gt; <span class="t-n">1500</span>:
     <span class="t-b">print</span>(<span class="t-s">"too slow"</span>)
-</code></pre></div><p class="err-msg">TypeError: '&gt;' not supported between instances of 'str' and 'int'</p><p><strong>What it means.</strong> You compare a text with a number. Values from a file or from <code class="literal">input</code> are always text.</p><p><strong>What to do.</strong> Convert first: <code class="literal">rt = int("512")</code>.</p></div></div><section id="no-error-but-a-wrong-answer">
+</code></pre></div><p class="err-msg">TypeError: '&gt;' not supported between instances of 'str' and 'int'</p><p><strong>What it means.</strong> You compare a text with a number. What somebody types after <code class="literal">input</code> is always text, and values from a file often are too.</p><p><strong>What to do.</strong> Convert first: <code class="literal">rt = int("512")</code>.</p></div></div><section id="no-error-but-a-wrong-answer">
 <h3>No error, but a wrong answer<a class="headerlink" href="#no-error-but-a-wrong-answer" title="Link to this heading">¶</a></h3>
 <p>This is the harder kind. Python does what you <em>wrote</em>, not what you <em>meant</em>. Three things help:</p>
 <ul class="simple">
@@ -995,7 +995,7 @@ steps = <span class="t-n">0</span>
     <span class="t-b">print</span>(<span class="t-s">"non-word, after"</span>, steps, <span class="t-s">"steps"</span>)
 </code></pre></div><div class="out"><span class="out-label">Output</span><pre>word, after 52 steps
 </pre></div></div><p><code class="docutils literal notranslate"><span class="pre">random.gauss(0.2,</span> <span class="pre">1)</span></code> gives a random number from a normal distribution with mean 0.2 and standard deviation 1. The mean says how clear the word is. The standard deviation is the noise.</p>
-<p>One decision tells you little. So let the computer do what participants never would: 2000 trials, at three levels of caution. That takes three loops inside each other. The last line uses an <em>f-string</em>: put an <code class="docutils literal notranslate"><span class="pre">f</span></code> before the quotes, and Python fills in every variable between <code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">}</span></code>.</p>
+<p>One decision tells you little. So let the computer do what participants never would: 2000 trials, at three levels of caution. That takes three loops inside each other. The last line is an f-string, as in section 2.6.</p>
 <div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> random
 random.seed(<span class="t-n">4</span>)
 
@@ -1144,7 +1144,7 @@ Trial 20: take a short break"><span class="out-label">Your output should be</spa
 Trial 10: take a short break
 Trial 15: take a short break
 Trial 20: take a short break</pre></div><details class="hint"><summary>Hint 1</summary><p>Chapter 2 has an operator that gives the remainder of a division: <code class="docutils literal notranslate"><span class="pre">10</span> <span class="pre">%</span> <span class="pre">5</span></code> is 0, and <code class="docutils literal notranslate"><span class="pre">11</span> <span class="pre">%</span> <span class="pre">5</span></code> is 1.</p>
-</details><details class="hint"><summary>Hint 2</summary><p>Comma or plus? <code class="docutils literal notranslate"><span class="pre">print(&quot;Trial&quot;,</span> <span class="pre">trial,</span> <span class="pre">&quot;:</span> <span class="pre">take&quot;)</span></code> puts a space before the colon. Use <code class="docutils literal notranslate"><span class="pre">print(&quot;Trial&quot;,</span> <span class="pre">str(trial)</span> <span class="pre">+</span> <span class="pre">&quot;:</span> <span class="pre">take</span> <span class="pre">a</span> <span class="pre">short</span> <span class="pre">break&quot;)</span></code>, or an f-string: <code class="docutils literal notranslate"><span class="pre">print(f&quot;Trial</span> <span class="pre">{trial}:</span> <span class="pre">take</span> <span class="pre">a</span> <span class="pre">short</span> <span class="pre">break&quot;)</span></code>.</p>
+</details><details class="hint"><summary>Hint 2</summary><p>Commas in <code class="docutils literal notranslate"><span class="pre">print</span></code> put a space before the colon. An f-string does not: <code class="docutils literal notranslate"><span class="pre">print(f&quot;Trial</span> <span class="pre">{trial}:</span> <span class="pre">take</span> <span class="pre">a</span> <span class="pre">short</span> <span class="pre">break&quot;)</span></code>.</p>
 </details></div>
 <div class="exercise lv-core docutils container" id="ex-repair">
 <p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 3.6</span> <strong>Repair it</strong></p><p>This program should count how many answers are correct. It contains three mistakes. Repair them one at a time. Let the error messages help you: the last mistake has no message.</p>
@@ -1363,6 +1363,6 @@ assert start == 871, &quot;The number of steps is right. Did you keep the start 
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
-    <script src="_static/book.js?v=4ba9baf1"></script>
+    <script src="_static/book.js?v=9b8439f1"></script>
     </body>
 </html>

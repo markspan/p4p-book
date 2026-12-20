@@ -494,7 +494,7 @@ dream
 <td><p><code class="docutils literal notranslate"><span class="pre">&quot;yes&quot;</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">.strip()</span></code></p></td>
-<td><p>removes spaces at both ends</p></td>
+<td><p>removes spaces and new lines at both ends</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">&quot;</span> <span class="pre">P01</span> <span class="pre">&quot;.strip()</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">&quot;P01&quot;</span></code></p></td>
 </tr>
@@ -533,7 +533,8 @@ dream
 'Yes' becomes 'yes'
 ' YES' becomes 'yes'
 'yes ' becomes 'yes'
-</pre></div></div><p>You can put methods after each other. Python works from left to right: first <code class="docutils literal notranslate"><span class="pre">strip</span></code>, then <code class="docutils literal notranslate"><span class="pre">lower</span></code>.</p>
+</pre></div></div><p><code class="docutils literal notranslate"><span class="pre">repr</span></code> shows a text with its quotes, so that you can see the spaces.</p>
+<p>You can put methods after each other. Python works from left to right: first <code class="docutils literal notranslate"><span class="pre">strip</span></code>, then <code class="docutils literal notranslate"><span class="pre">lower</span></code>.</p>
 <div class="box box-watchout docutils container">
 <p class="box-title">A string never changes</p><p><code class="docutils literal notranslate"><span class="pre">answer.lower()</span></code> does not change <code class="docutils literal notranslate"><span class="pre">answer</span></code>. It gives you a <em>new</em> string. Keep it: <code class="docutils literal notranslate"><span class="pre">answer</span> <span class="pre">=</span> <span class="pre">answer.lower()</span></code>.</p>
 </div>
@@ -611,7 +612,7 @@ blue is congruent: 498 ms
 </section>
 <section id="dictionaries-look-it-up">
 <span id="67-dictionaries-look-it-up"></span><h2>6.7 Dictionaries: look it up<a class="headerlink" href="#dictionaries-look-it-up" title="Link to this heading">¶</a></h2>
-<p>Which score did Noor have? With two lists you have to search for her position first. A <strong>dictionary</strong> finds it directly.</p>
+<p>Which score did Noor have? With two lists you first have to search for the position of that name. A <strong>dictionary</strong> finds it directly.</p>
 <div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>scores = {<span class="t-s">"Mila"</span>: <span class="t-n">18</span>, <span class="t-s">"Noor"</span>: <span class="t-n">27</span>, <span class="t-s">"Daan"</span>: <span class="t-n">9</span>}
 <span class="t-b">print</span>(scores[<span class="t-s">"Noor"</span>])
 
@@ -656,7 +657,7 @@ Daan    9
 </section>
 <section id="real-data-containers-in-containers">
 <span id="68-real-data-containers-in-containers"></span><h2>6.8 Real data: containers in containers<a class="headerlink" href="#real-data-containers-in-containers" title="Link to this heading">¶</a></h2>
-<p>A data file becomes a <em>list of dictionaries</em>: one dictionary for every line. The keys are the names of the columns. The data in the meetings of this course have exactly this form.</p>
+<p>You can keep a whole data file in a <em>list of dictionaries</em>: one dictionary for every line. The keys are the names of the columns. The data in the first meetings have exactly this form. (In Chapter 10 you learn another form: a table.)</p>
 <div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>rows = [
     {<span class="t-s">"id"</span>: <span class="t-s">"P01"</span>, <span class="t-s">"group"</span>: <span class="t-s">"control"</span>, <span class="t-s">"stress"</span>: <span class="t-s">"62"</span>},
     {<span class="t-s">"id"</span>: <span class="t-s">"P02"</span>, <span class="t-s">"group"</span>: <span class="t-s">"breathing"</span>, <span class="t-s">"stress"</span>: <span class="t-s">"48"</span>},
@@ -1108,6 +1109,6 @@ assert add_trial(455, [512]) == [512, 455], &quot;With a list, the trial is adde
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
-    <script src="_static/book.js?v=4ba9baf1"></script>
+    <script src="_static/book.js?v=9b8439f1"></script>
     </body>
 </html>

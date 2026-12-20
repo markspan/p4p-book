@@ -498,8 +498,8 @@ mystery(<span class="t-n">3</span>)</code></pre><ul><li><button type="button" da
 
 <span class="t-b">print</span>(count_trials(session))
 </code></pre></div><div class="out"><span class="out-label">Output</span><pre>7
-</pre></div></div><p><code class="docutils literal notranslate"><span class="pre">isinstance(item,</span> <span class="pre">list)</span></code> asks: is this item a list? If it is, the function calls itself on that inner list. If it is not, it is a number: the base case. With loops only, you would need one loop for every level, and you would have to know how many levels there are.</p>
-<div class="parsons" data-answer="{&quot;indent&quot;: [0, 1, 1, 2, 3, 2, 3, 1], &quot;free&quot;: [], &quot;out&quot;: &quot;&quot;, &quot;done&quot;: &quot;Right. This finds the highest number in lists inside lists.&quot;}"><span class="kicker">Put the lines in order</span><p>Drag the lines, or use the arrows. Indent a line with <span class="key">⇥</span>.</p><ol><li data-i="6" draggable="true"><code>best = item</code></li><li data-i="7" draggable="true"><code><span class="t-k">return</span> best</code></li><li data-i="2" draggable="true"><code><span class="t-rep">for</span> item <span class="t-rep">in</span> data:</code></li><li data-i="4" draggable="true"><code>item = highest(item)</code></li><li data-i="0" draggable="true"><code><span class="t-k">def</span> highest(data):</code></li><li data-i="3" draggable="true"><code><span class="t-cho">if</span> <span class="t-b">isinstance</span>(item, <span class="t-b">list</span>):</code></li><li data-i="1" draggable="true"><code>best = <span class="t-n">0</span></code></li><li data-i="5" draggable="true"><code><span class="t-cho">if</span> item &gt; best:</code></li></ol><p class="sr result" role="status"></p></div></section>
+</pre></div></div><p><code class="docutils literal notranslate"><span class="pre">isinstance(item,</span> <span class="pre">list)</span></code> asks: is this item a list? If it is, the function calls itself on that inner list. If it is not, it is a number: the base case. With loops inside loops, you would need one loop for every level, and you would have to know how many levels there are.</p>
+<div class="parsons" data-answer="{&quot;indent&quot;: [0, 1, 1, 2, 3, 2, 3, 1], &quot;free&quot;: [], &quot;out&quot;: &quot;&quot;, &quot;done&quot;: &quot;Right. This finds the highest reaction time in lists inside lists.&quot;}"><span class="kicker">Put the lines in order</span><p>Drag the lines, or use the arrows. Indent a line with <span class="key">⇥</span>.</p><ol><li data-i="6" draggable="true"><code>best = item</code></li><li data-i="7" draggable="true"><code><span class="t-k">return</span> best</code></li><li data-i="2" draggable="true"><code><span class="t-rep">for</span> item <span class="t-rep">in</span> data:</code></li><li data-i="4" draggable="true"><code>item = highest(item)</code></li><li data-i="0" draggable="true"><code><span class="t-k">def</span> highest(data):</code></li><li data-i="3" draggable="true"><code><span class="t-cho">if</span> <span class="t-b">isinstance</span>(item, <span class="t-b">list</span>):</code></li><li data-i="1" draggable="true"><code>best = <span class="t-n">0</span></code></li><li data-i="5" draggable="true"><code><span class="t-cho">if</span> item &gt; best:</code></li></ol><p class="sr result" role="status"></p></div></section>
 <section id="draw-a-tree">
 <span id="55--draw-a-tree"></span><h2>5.5 <span class="badge badge-star" title="Intermediate and Advanced">★</span> Draw a tree<a class="headerlink" href="#draw-a-tree" title="Link to this heading">¶</a></h2>
 <p>Now the forest at the top of the chapter. To draw <code class="docutils literal notranslate"><span class="pre">tree(5)</span></code>, draw a branch and then two times <code class="docutils literal notranslate"><span class="pre">tree(4)</span></code>, each turned a little.</p>
@@ -518,18 +518,18 @@ mystery(<span class="t-n">3</span>)</code></pre><ul><li><button type="button" da
     tree(ax, x2, y2, length * <span class="t-n">0.75</span>, angle + <span class="t-n">0.4</span>, depth - <span class="t-n">1</span>)
 
 fig, ax = plt.subplots(figsize=(<span class="t-n">6</span>, <span class="t-n">4</span>))
-tree(ax, <span class="t-n">0</span>, <span class="t-n">0</span>, <span class="t-n">1</span>, math.pi / <span class="t-n">2</span>, <span class="t-n">8</span>)
+tree(ax, <span class="t-n">0</span>, <span class="t-n">0</span>, <span class="t-n">1</span>, math.pi / <span class="t-n">2</span>, <span class="t-n">8</span>)     <span class="t-c"># pi / 2 is straight up</span>
 ax.set_aspect(<span class="t-s">"equal"</span>)
 ax.axis(<span class="t-s">"off"</span>)
 plt.show()
-</code></pre></div><div class="plots"><img src="_images/plot-d7330cee84241313.png" alt="A symmetric tree with eight levels of branches, in blue" loading="lazy"></div></div><p>Play with it. What does 0.75 do? What happens if the two angles are different? Make one angle <code class="docutils literal notranslate"><span class="pre">random.uniform(0.2,</span> <span class="pre">0.6)</span></code>, and no two trees are the same. Nerve cells branch in this way too: with the right numbers you get something that looks like the dendrites of a neuron.</p>
+</code></pre></div><div class="plots"><img src="_images/plot-d7330cee84241313.png" alt="A symmetric tree with eight levels of branches, in blue" loading="lazy"></div></div><p>Play with it. What does 0.75 do? What happens if the two angles are different? Write <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">random</span></code> at the top and make one angle <code class="docutils literal notranslate"><span class="pre">random.uniform(0.2,</span> <span class="pre">0.6)</span></code>, and no two trees are the same. Nerve cells branch in this way too: with the right numbers you get something that looks like the dendrites of a neuron.</p>
 <div class="box box-note docutils container">
 <p class="box-title">How deep can you go?</p><p>Every level doubles the number of branches. With 8 levels you draw 255 lines. With 20 levels it would be more than a million. Start small.</p>
 </div>
 </section>
 <section id="do-not-do-the-same-work-twice">
 <span id="56--do-not-do-the-same-work-twice"></span><h2>5.6 <span class="badge badge-star2" title="Advanced">★★</span> Do not do the same work twice<a class="headerlink" href="#do-not-do-the-same-work-twice" title="Link to this heading">¶</a></h2>
-<p>Elegant recursion can be very slow. The numbers of Fibonacci are a famous example: every number is the sum of the two before it. This version counts its own calls:</p>
+<p>Elegant recursion can be very slow. The numbers of Fibonacci are a famous example: every number is the sum of the two before it. This version counts its own calls. (With <code class="docutils literal notranslate"><span class="pre">global</span> <span class="pre">calls</span></code>, the function may change a variable that lives outside it. You almost never need that. Here it is only for counting.)</p>
 <div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>calls = <span class="t-n">0</span>
 
 <span class="t-k">def</span> fib(n):
@@ -577,13 +577,14 @@ hanoi(<span class="t-n">3</span>, <span class="t-s">"left"</span>, <span class="
 <div class="patterns wide"><div class="pattern p-cho"><div><h4>Recursive function</h4><p>First the smallest case, then one step.</p></div><pre class="hl"><code><span class="t-k">def</span> total(values):
     <span class="t-cho">if</span> values == []:
         <span class="t-k">return</span> <span class="t-n">0</span>
-    <span class="t-k">return</span> values[<span class="t-n">0</span>] + total(values[<span class="t-n">1</span>:])</code></pre></div><div class="pattern p-rep"><div><h4>Nested data</h4><p>A list in a list? Call yourself.</p></div><pre class="hl"><code><span class="t-k">def</span> add_all(data):
-    result = <span class="t-n">0</span>
+    <span class="t-k">return</span> values[<span class="t-n">0</span>] + total(values[<span class="t-n">1</span>:])</code></pre></div><div class="pattern p-rep"><div><h4>Nested data</h4><p>A list in a list? Call yourself.</p></div><pre class="hl"><code><span class="t-k">def</span> count_all(data):
+    count = <span class="t-n">0</span>
     <span class="t-rep">for</span> item <span class="t-rep">in</span> data:
         <span class="t-cho">if</span> <span class="t-b">isinstance</span>(item, <span class="t-b">list</span>):
-            item = add_all(item)
-        result += item
-    <span class="t-k">return</span> result</code></pre></div></div><p><strong>Words to know</strong></p>
+            count += count_all(item)
+        <span class="t-cho">else</span>:
+            count += <span class="t-n">1</span>
+    <span class="t-k">return</span> count</code></pre></div></div><p><strong>Words to know</strong></p>
 <dl class="simple myst">
 <dt>Recursion</dt><dd><p>A function that calls itself.</p>
 </dd>
@@ -773,6 +774,6 @@ assert discs == 20, &quot;Let a `while` loop search for the number of discs.&quo
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
-    <script src="_static/book.js?v=4ba9baf1"></script>
+    <script src="_static/book.js?v=9b8439f1"></script>
     </body>
 </html>

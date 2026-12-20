@@ -646,7 +646,7 @@ p = 0.004
 </section>
 <section id="from-text-to-number-and-back">
 <span id="27-from-text-to-number-and-back"></span><h2>2.7 From text to number, and back<a class="headerlink" href="#from-text-to-number-and-back" title="Link to this heading">¶</a></h2>
-<p>Data from a file, from a questionnaire or from the keyboard are always text. You have to turn them into numbers before you can calculate.</p>
+<p>What somebody types on the keyboard is always text. In a file, everything is text too, until a program makes numbers of it. And you need numbers before you can calculate.</p>
 <div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>answer = <span class="t-s">"20"</span>
 <span class="t-b">print</span>(answer * <span class="t-n">2</span>)
 <span class="t-b">print</span>(<span class="t-b">int</span>(answer) * <span class="t-n">2</span>)
@@ -743,12 +743,12 @@ savings = saved_s / first_s * <span class="t-n">100</span>
     <span class="t-b">print</span>(participant, participant % <span class="t-n">2</span>, end=<span class="t-s">"   "</span>)
 </code></pre></div><div class="out"><span class="out-label">Output</span><pre>1 1   2 0   3 1   4 0   5 1   6 0   </pre></div></div><p>(You learn the <code class="docutils literal notranslate"><span class="pre">for</span></code> line in Chapter 3. Here it repeats the second line for every number.)</p>
 <p><strong>Hours and minutes.</strong> Use <code class="docutils literal notranslate"><span class="pre">//</span></code> for the whole part and <code class="docutils literal notranslate"><span class="pre">%</span></code> for the rest:</p>
-<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>total_s = <span class="t-n">1080</span>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>total_s = <span class="t-n">1100</span>
 
 minutes = total_s // <span class="t-n">60</span>
 seconds = total_s % <span class="t-n">60</span>
 <span class="t-b">print</span>(<span class="t-s">f"{minutes} minutes and {seconds} seconds"</span>)
-</code></pre></div><div class="out"><span class="out-label">Output</span><pre>18 minutes and 0 seconds
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>18 minutes and 20 seconds
 </pre></div></div><p><strong>Around the clock.</strong> The experiment starts at 22:00 and lasts 5 hours. <code class="docutils literal notranslate"><span class="pre">(22</span> <span class="pre">+</span> <span class="pre">5)</span> <span class="pre">%</span> <span class="pre">24</span></code> is 3: it ends at 3:00.</p>
 </section>
 <section id="floats-are-not-exact">
@@ -853,7 +853,7 @@ c = a * b / <span class="t-n">60</span>
 </code></pre></div></div><div class="check" hidden data-check="assert trials == 240 and seconds_per_trial == 2.5, &quot;240 is the number of trials, 2.5 is the number of seconds per trial.&quot;
 assert minutes == 10, &quot;`minutes` should be 10.&quot;"></div></div>
 <div class="exercise lv-core docutils container" id="ex-repair2">
-<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 2.6</span> <strong>Repair it</strong></p><p>This program has four mistakes. Repair them.</p>
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 2.6</span> <strong>Repair it</strong></p><p>This program has five mistakes. Repair them.</p>
 <div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code>1st_score = <span class="t-s">"7.5"</span>
 second_score = <span class="t-s">"8,5"</span>
 mean = 1st_score + second_score / <span class="t-n">2</span>
@@ -888,7 +888,7 @@ time_3, cortisol_3 = <span class="t-n">50</span>, <span class="t-n">9.0</span>
 medium    561.2
 hard     1023.9"><span class="out-label">Your output should be</span><pre>easy      498.3
 medium    561.2
-hard     1023.9</pre></div><details class="hint"><summary>Hint 1</summary><p>For text you write only the width: <code class="docutils literal notranslate"><span class="pre">{'easy':8}</span></code>. For the number: width, point, decimals, <code class="docutils literal notranslate"><span class="pre">f</span></code>.</p>
+hard     1023.9</pre></div><details class="hint"><summary>Hint 1</summary><p>For text you write only the width: <code class="docutils literal notranslate"><span class="pre">{'easy':8}</span></code>. For the number: width, point, decimals, <code class="docutils literal notranslate"><span class="pre">f</span></code>. Are you surprised that 561.25 becomes 561.2? Read the end of section 2.11.</p>
 </details></div>
 <div class="exercise lv-star2 docutils container" id="ex-weber">
 <p class="ex-head"><span class="badge badge-star2" title="Advanced">★★</span><span class="ex-no">Exercise 2.11</span> <strong>How strong is the light?</strong></p><p>How much brighter must a lamp be before you see the difference? According to <em>Weber’s law</em>, the smallest difference you notice is a fixed part of the starting value: the Weber fraction.</p>
@@ -1010,6 +1010,6 @@ assert abs(after_48 - 16) &lt; 1e-6, &quot;After 48 hours it should be 16%. Firs
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
-    <script src="_static/book.js?v=4ba9baf1"></script>
+    <script src="_static/book.js?v=9b8439f1"></script>
     </body>
 </html>
