@@ -713,8 +713,29 @@ first = rts[:<span class="t-n">2</span>]
 first[<span class="t-n">0</span>] = <span class="t-n">0</span>
 <span class="t-b">print</span>(rts)
 </code></pre></div><div class="out"><span class="out-label">Output</span><pre>[  0 478 455]
-</pre></div></div><p>Use <code class="docutils literal notranslate"><span class="pre">rts[:2].copy()</span></code> if you want your own piece. With a mask you always get a copy.</p>
-</section>
+</pre></div></div><p>Use <code class="docutils literal notranslate"><span class="pre">rts[:2].copy()</span></code> if you want your own piece.</p>
+<p><strong>With a mask you get a copy.</strong> The values that a mask chooses can be anywhere in the array, so you cannot put one window over them. NumPy has to collect them in a <em>new</em> array. If you change that new array, the original stays as it was:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+
+rts = np.array([<span class="t-n">512</span>, <span class="t-n">1903</span>, <span class="t-n">455</span>])
+slow = rts[rts &gt; <span class="t-n">1500</span>]
+slow[<span class="t-n">0</span>] = <span class="t-n">0</span>
+<span class="t-b">print</span>(slow)
+<span class="t-b">print</span>(rts)
+</code></pre></div><details class="reveal"><summary>Show the output</summary><div class="out"><span class="out-label">Output</span><pre>[0]
+[ 512 1903  455]
+</pre></div></details></div><p>But in section 8.3 you <em>did</em> change the original with a mask. What is the difference? Look at the side of the <code class="docutils literal notranslate"><span class="pre">=</span></code> where the mask stands:</p>
+<ul class="simple">
+<li><p><strong>On the right</strong>, as in <code class="docutils literal notranslate"><span class="pre">slow</span> <span class="pre">=</span> <span class="pre">rts[rts</span> <span class="pre">&gt;</span> <span class="pre">1500]</span></code>, you take values <em>out</em>. You get a copy.</p></li>
+<li><p><strong>On the left</strong>, as in <code class="docutils literal notranslate"><span class="pre">rts[rts</span> <span class="pre">&gt;</span> <span class="pre">1500]</span> <span class="pre">=</span> <span class="pre">0</span></code>, you put values <em>in</em>. That changes <code class="docutils literal notranslate"><span class="pre">rts</span></code> itself:</p></li>
+</ul>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+
+rts = np.array([<span class="t-n">512</span>, <span class="t-n">1903</span>, <span class="t-n">455</span>])
+rts[rts &gt; <span class="t-n">1500</span>] = <span class="t-n">0</span>
+<span class="t-b">print</span>(rts)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>[512   0 455]
+</pre></div></div></section>
 <section id="in-short">
 <span id="812-in-short"></span><h2>8.12 In short<a class="headerlink" href="#in-short" title="Link to this heading">¶</a></h2>
 <div class="patterns"><div class="pattern p-any"><div><h4>Calculate with a column</h4><p>No loop.</p></div><pre class="hl"><code>seconds = rts / <span class="t-n">1000</span></code></pre></div><div class="pattern p-any"><div><h4>Mean per person</h4><p>Rows are people: walk along the row.</p></div><pre class="hl"><code>per_person = table.mean(axis=<span class="t-n">1</span>)</code></pre></div><div class="pattern p-cho"><div><h4>Select</h4><p>A question, then square brackets.</p></div><pre class="hl"><code>ok = (rts &gt;= <span class="t-n">150</span>) &amp; (rts &lt;= <span class="t-n">1500</span>)
