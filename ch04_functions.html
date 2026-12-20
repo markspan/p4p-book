@@ -404,17 +404,19 @@
 </code></pre></div><div class="out"><span class="out-label">Output</span><pre>Mila: 75%
 Noor: 87%
 Daan: 59%
-</pre></div></div><p>It works. But now you want one decimal. You have to change three lines. With thirty lines you will forget one, and nobody will notice. With a function, you change one place:</p>
-<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> percentage(correct, trials):
-    <span class="t-k">return</span> correct / trials * <span class="t-n">100</span>
+</pre></div></div><p>It works. But now you want one decimal. You have to change three lines. With thirty lines you will forget one, and nobody will notice.</p>
+<p>Look at the three lines again. They are almost the same: only the name and the two numbers are different. In a function, you write the part that is the same only once. Each time you use the function, you give it what is different:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> report(name, correct, trials):
+    <span class="t-k">return</span> <span class="t-s">f"{name}: {correct / trials * 100:.1f}%"</span>
 
-<span class="t-b">print</span>(<span class="t-s">f"Mila: {percentage(45, 60):.1f}%"</span>)
-<span class="t-b">print</span>(<span class="t-s">f"Noor: {percentage(52, 60):.1f}%"</span>)
-<span class="t-b">print</span>(<span class="t-s">f"Daan: {percentage(38, 64):.1f}%"</span>)
+<span class="t-b">print</span>(report(<span class="t-s">"Mila"</span>, <span class="t-n">45</span>, <span class="t-n">60</span>))
+<span class="t-b">print</span>(report(<span class="t-s">"Noor"</span>, <span class="t-n">52</span>, <span class="t-n">60</span>))
+<span class="t-b">print</span>(report(<span class="t-s">"Daan"</span>, <span class="t-n">38</span>, <span class="t-n">64</span>))
 </code></pre></div><div class="out"><span class="out-label">Output</span><pre>Mila: 75.0%
 Noor: 86.7%
 Daan: 59.4%
-</pre></div></div></section>
+</pre></div></div><p>Now <code class="docutils literal notranslate"><span class="pre">.1f</span></code> is in one place. Change it to <code class="docutils literal notranslate"><span class="pre">.2f</span></code> and run the program again: all three lines change.</p>
+</section>
 <section id="you-already-use-functions">
 <span id="42-you-already-use-functions"></span><h2>4.2 You already use functions<a class="headerlink" href="#you-already-use-functions" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">print</span></code>, <code class="docutils literal notranslate"><span class="pre">len</span></code>, <code class="docutils literal notranslate"><span class="pre">round</span></code> and <code class="docutils literal notranslate"><span class="pre">int</span></code> are functions. Somebody wrote them, and you use them without knowing what is inside.</p>
