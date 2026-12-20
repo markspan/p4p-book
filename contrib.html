@@ -1,0 +1,629 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="author" title="About these documents" href="about.html"><link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="GNU Free Documentation License" href="gfdl.html"><link rel="prev" title="About this book" href="about.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Contributions - Programming for Psychologists</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/book.css?v=62bbe3ed" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --ink: #17202e;
+  --ink-2: #55617a;
+  --paper: #ffffff;
+  --panel: #f3f6fb;
+  --line: #dbe2ee;
+  --line-2: #b9c4d8;
+  --rep: #2a62c9;
+  --rep-text: #1f51b0;
+  --rep-solid: #2459bd;
+  --rep-soft: #e8f0fe;
+  --cho: #d9600f;
+  --cho-text: #a94400;
+  --cho-solid: #b84d06;
+  --cho-soft: #fdeee2;
+  --hero: #f3f6fb;
+  --lab: #eef3ee;
+  --now: #d9e6fd;
+  --select: #bcd2fb;
+  --focus: #7aa5f2;
+  --good: #1f7a45;
+  --good-text: #17613a;
+  --good-soft: #e4f4ea;
+  --bad: #c0303d;
+  --bad-text: #a8232f;
+  --bad-soft: #fdeaec;
+  --code-str: #17613a;
+  --code-num: #7a3aa0;
+  --code-fn: #3c4a63;
+  --ink-red: #cf2436;
+  --ink-green: #1a7f37;
+  --ink-blue: #1c5fd0;
+  --font-stack: "Atkinson Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-stack--monospace: "Atkinson Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --color-brand-primary: #1f51b0;
+  --color-brand-content: #1f51b0;
+  --color-brand-visited: #1f51b0;
+  --color-foreground-primary: #17202e;
+  --color-foreground-secondary: #55617a;
+  --color-foreground-muted: #55617a;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f3f6fb;
+  --color-background-border: #dbe2ee;
+  --color-sidebar-background: #f3f6fb;
+  --color-sidebar-background-border: #dbe2ee;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --ink: #e8ecf4;
+  --ink-2: #a4b0c6;
+  --paper: #10151f;
+  --panel: #171e2b;
+  --line: #283245;
+  --line-2: #42506a;
+  --rep: #4a86ec;
+  --rep-text: #8ab4ff;
+  --rep-solid: #2f66cc;
+  --rep-soft: #18263f;
+  --cho: #d9701f;
+  --cho-text: #ffa868;
+  --cho-solid: #b2530f;
+  --cho-soft: #33210f;
+  --hero: #131a27;
+  --lab: #16241d;
+  --now: #22365b;
+  --select: #34528a;
+  --focus: #6d9cf5;
+  --good: #46b877;
+  --good-text: #7ad7a0;
+  --good-soft: #12291d;
+  --bad: #ef6a76;
+  --bad-text: #ff9aa3;
+  --bad-soft: #331a1f;
+  --code-str: #8fd6a8;
+  --code-num: #d0a5ee;
+  --code-fn: #c3cde0;
+  --ink-red: #ff7b86;
+  --ink-green: #5fd08a;
+  --ink-blue: #7fb0ff;
+  --font-stack: "Atkinson Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-stack--monospace: "Atkinson Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --color-brand-primary: #8ab4ff;
+  --color-brand-content: #8ab4ff;
+  --color-brand-visited: #8ab4ff;
+  --color-foreground-primary: #e8ecf4;
+  --color-foreground-secondary: #a4b0c6;
+  --color-foreground-muted: #a4b0c6;
+  --color-background-primary: #10151f;
+  --color-background-secondary: #171e2b;
+  --color-background-border: #283245;
+  --color-sidebar-background: #171e2b;
+  --color-sidebar-background-border: #283245;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --ink: #e8ecf4;
+  --ink-2: #a4b0c6;
+  --paper: #10151f;
+  --panel: #171e2b;
+  --line: #283245;
+  --line-2: #42506a;
+  --rep: #4a86ec;
+  --rep-text: #8ab4ff;
+  --rep-solid: #2f66cc;
+  --rep-soft: #18263f;
+  --cho: #d9701f;
+  --cho-text: #ffa868;
+  --cho-solid: #b2530f;
+  --cho-soft: #33210f;
+  --hero: #131a27;
+  --lab: #16241d;
+  --now: #22365b;
+  --select: #34528a;
+  --focus: #6d9cf5;
+  --good: #46b877;
+  --good-text: #7ad7a0;
+  --good-soft: #12291d;
+  --bad: #ef6a76;
+  --bad-text: #ff9aa3;
+  --bad-soft: #331a1f;
+  --code-str: #8fd6a8;
+  --code-num: #d0a5ee;
+  --code-fn: #c3cde0;
+  --ink-red: #ff7b86;
+  --ink-green: #5fd08a;
+  --ink-blue: #7fb0ff;
+  --font-stack: "Atkinson Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-stack--monospace: "Atkinson Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --color-brand-primary: #8ab4ff;
+  --color-brand-content: #8ab4ff;
+  --color-brand-visited: #8ab4ff;
+  --color-foreground-primary: #e8ecf4;
+  --color-foreground-secondary: #a4b0c6;
+  --color-foreground-muted: #a4b0c6;
+  --color-background-primary: #10151f;
+  --color-background-secondary: #171e2b;
+  --color-background-border: #283245;
+  --color-sidebar-background: #171e2b;
+  --color-sidebar-background-border: #283245;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">Programming for Psychologists</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  
+  <span class="sidebar-brand-text">Programming for Psychologists</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Read</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch01_first-program.html">1. Your first program</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_values-and-variables.html">2. Values and variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_program-flow.html">3. Program flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_functions.html">4. Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_recursion.html">5. Recursion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_collections.html">6. Text, lists, dictionaries and sets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_plotting.html">7. Plotting with matplotlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_numpy.html">8. NumPy: whole tables at once</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_fitting.html">9. Fitting a model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_files.html">10. Files</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Work with the data</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="work01_first-numbers.html">Meeting 1: first numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="work02_all-rows.html">Meeting 2: all rows at once</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Look up</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="reference.html">Quick reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="next.html">After this course</a></li>
+<li class="toctree-l1"><a class="reference internal" href="about.html">About this book</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gfdl.html">GNU Free Documentation License</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="contributions">
+<h1>Contributions<a class="headerlink" href="#contributions" title="Link to this heading">¶</a></h1>
+<p>This version is adapted the third edition of the book “How to Think Like
+a Computer Scientist” by Peter Wentworth, Jeffrey Elkner, Allen B. Downey, and
+Chris Meyers; as found on
+<a class="reference external" href="https://code.launchpad.net/~thinkcspy-rle-team/thinkcspy/thinkcspy3-rle">https://code.launchpad.net/~thinkcspy-rle-team/thinkcspy/thinkcspy3-rle</a>.</p>
+<p>This book is used for the course “Programming for Life Scientists” as taught at
+the University of Groningen (RuG). As such, the original book was adapted to
+specifically suit this course. The main point here was to change the goal of
+the book from “how to think like a computer scientist” to “how to think as
+a scientist with a computer”. In other words, the emphasis has been put on
+learning how to use a computer (and Python) to solve everyday scientific
+problems.</p>
+<p>This version of the book is available on <a class="reference external" href="https://github.com/tBuLi/HowToThink">github</a> at
+<a class="reference external" href="https://github.com/tBuLi/HowToThink">https://github.com/tBuLi/HowToThink</a>. There you are welcome to report
+issues and suggest changes.</p>
+<section id="original-contributor-list">
+<h2>Original contributor List<a class="headerlink" href="#original-contributor-list" title="Link to this heading">¶</a></h2>
+<div class="box box-note docutils container">
+<p class="box-title">Good to know</p><p>This is the contributor list from the original book.</p>
+</div>
+<p>To paraphrase the philosophy of the Free Software Foundation, this book is free
+like free speech, but not necessarily free like free pizza. It came about
+because of a collaboration that would not have been possible without the GNU
+Free Documentation License. So we would like to thank the Free Software
+Foundation for developing this license and, of course, making it available to
+us.</p>
+<p>We would also like to thank the more than 100 sharp-eyed and thoughtful readers
+who have sent us suggestions and corrections over the past few years. In the
+spirit of free software, we decided to express our gratitude in the form of a
+contributor list.  Unfortunately, this list is not complete, but we are doing
+our best to keep it up to date. It was also getting too large to include
+everyone who sends in a typo or two. You have our gratitude, and you have the
+personal satisfaction of making a book you found useful better for you and
+everyone else who uses it. New additions to the list for the 2nd edition will
+be those who have made on-going contributions.</p>
+<p>If you have a chance to look through the list, you should realize that each
+person here has spared you and all subsequent readers from the confusion of a
+technical error or a less-than-transparent explanation, just by sending us a
+note.</p>
+<p>Impossible as it may seem after so many corrections, there may still be errors
+in this book. If you should stumble across one, we hope you will take a minute
+to contact us. The email address (for the Python 3 version of the book)
+is <a class="reference external" href="mailto:p&#46;wentworth&#37;&#52;&#48;ru&#46;ac&#46;za">p<span>&#46;</span>wentworth<span>&#64;</span>ru<span>&#46;</span>ac<span>&#46;</span>za</a>
+. Substantial changes made due to your suggestions will add you to the next
+version of the contributor list (unless you ask to be omitted). Thank you!</p>
+<section id="second-edition">
+<h3>Second Edition<a class="headerlink" href="#second-edition" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>An email from Mike MacHenry set me straight on tail recursion. He not only
+pointed out an error in the presentation, but suggested how to correct it.</p></li>
+<li><p>It wasn’t until 5th Grade student Owen Davies came to me in a Saturday
+morning Python enrichment class and said he wanted to write the card game,
+Gin Rummy, in Python that I finally knew what I wanted to use as the case
+study for the object oriented programming chapters.</p></li>
+<li><p>A <em>special</em> thanks to pioneering students in Jeff’s Python Programming class
+at <a class="reference external" href="http://www.arlington.k12.va.us/1540108115320583/blank/browse.asp?A=383&amp;BMDRN=2000&amp;BCOB=0&amp;C=59085">GCTAA</a> during the 2009-2010 school year: Safath
+Ahmed, Howard Batiste, Louis Elkner-Alfaro, and Rachel Hancock.  Your
+continual and thoughtfull feedback led to changes in most of the chapters of
+the book.  You set the standard for the active and engaged learners that will
+help make the new Governor’s Academy what it is to become.  Thanks to you
+this is truly a <em>student tested</em> text.</p></li>
+<li><p>Thanks in a similar vein to the students in Jeff’s Computer Science
+class at the HB-Woodlawn program during the 2007-2008 school year: James
+Crowley, Joshua Eddy, Eric Larson, Brian McGrail, and Iliana Vazuka.</p></li>
+<li><p>Ammar Nabulsi sent in numerous corrections from Chapters 1 and 2.</p></li>
+<li><p>Aldric Giacomoni pointed out an error in our definition of the Fibonacci
+sequence in Chapter 5.</p></li>
+<li><p>Roger Sperberg sent in several spelling corrections and pointed out a twisted
+piece of logic in Chapter 3.</p></li>
+<li><p>Adele Goldberg sat down with Jeff at PyCon 2007 and gave him a list of
+suggestions and corrections from throughout the book.</p></li>
+<li><p>Ben Bruno sent in corrections for chapters 4, 5, 6, and 7.</p></li>
+<li><p>Carl LaCombe pointed out that we incorrectly used the term commutative in
+chapter 6 where symmetric was the correct term.</p></li>
+<li><p>Alessandro Montanile sent in corrections for errors in the code examples and
+text in chapters 3, 12, 15, 17, 18, 19, and 20.</p></li>
+<li><p>Emanuele Rusconi found errors in chapters 4, 8, and 15.</p></li>
+<li><p>Michael Vogt reported an indentation error in an example in chapter 6, and
+sent in a suggestion for improving the clarity of the shell vs.  script
+section in chapter 1.</p></li>
+</ul>
+</section>
+<section id="first-edition">
+<h3>First Edition<a class="headerlink" href="#first-edition" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Lloyd Hugh Allen sent in a correction to Section 8.4.</p></li>
+<li><p>Yvon Boulianne sent in a correction of a semantic error in Chapter 5.</p></li>
+<li><p>Fred Bremmer submitted a correction in Section 2.1.</p></li>
+<li><p>Jonah Cohen wrote the Perl scripts to convert the LaTeX source for this book
+into beautiful HTML.</p></li>
+<li><p>Michael Conlon sent in a grammar correction in Chapter 2 and an improvement
+in style in Chapter 1, and he initiated discussion on the technical aspects
+of interpreters.</p></li>
+<li><p>Benoit Girard sent in a correction to a humorous mistake in Section 5.6.</p></li>
+<li><p>Courtney Gleason and Katherine Smith wrote <cite>horsebet.py</cite>, which was used as a
+case study in an earlier version of the book. Their program can now be found
+on the website.</p></li>
+<li><p>Lee Harr submitted more corrections than we have room to list here, and
+indeed he should be listed as one of the principal editors of the text.</p></li>
+<li><p>James Kaylin is a student using the text. He has submitted numerous
+corrections.</p></li>
+<li><p>David Kershaw fixed the broken <cite>catTwice</cite> function in Section 3.10.</p></li>
+<li><p>Eddie Lam has sent in numerous corrections to Chapters 1, 2, and 3.  He also
+fixed the Makefile so that it creates an index the first time it is run and
+helped us set up a versioning scheme.</p></li>
+<li><p>Man-Yong Lee sent in a correction to the example code in Section 2.4.</p></li>
+<li><p>David Mayo pointed out that the word unconsciously in Chapter 1 needed to be
+changed to subconsciously .</p></li>
+<li><p>Chris McAloon sent in several corrections to Sections 3.9 and 3.10.</p></li>
+<li><p>Matthew J. Moelter has been a long-time contributor who sent in numerous
+corrections and suggestions to the book.</p></li>
+<li><p>Simon Dicon Montford reported a missing function definition and several typos
+in Chapter 3. He also found errors in the <cite>increment</cite> function in Chapter 13.</p></li>
+<li><p>John Ouzts corrected the definition of return value in Chapter 3.</p></li>
+<li><p>Kevin Parks sent in valuable comments and suggestions as to how to improve
+the distribution of the book.</p></li>
+<li><p>David Pool sent in a typo in the glossary of Chapter 1, as well as kind words
+of encouragement.</p></li>
+<li><p>Michael Schmitt sent in a correction to the chapter on files and
+exceptions.</p></li>
+<li><p>Robin Shaw pointed out an error in Section 13.1, where the printTime function
+was used in an example without being defined.</p></li>
+<li><p>Paul Sleigh found an error in Chapter 7 and a bug in Jonah Cohen’s Perl
+script that generates HTML from LaTeX.</p></li>
+<li><p>Craig T. Snydal is testing the text in a course at Drew University.
+He has contributed several valuable suggestions and corrections.</p></li>
+<li><p>Ian Thomas and his students are using the text in a programming course. They
+are the first ones to test the chapters in the latter half of the book, and
+they have make numerous corrections and suggestions.</p></li>
+<li><p>Keith Verheyden sent in a correction in Chapter 3.</p></li>
+<li><p>Peter Winstanley let us know about a longstanding error in our Latin in
+Chapter 3.</p></li>
+<li><p>Chris Wrobel made corrections to the code in the chapter on file I/O and
+exceptions.</p></li>
+<li><p>Moshe Zadka has made invaluable contributions to this project. In addition to
+writing the first draft of the chapter on Dictionaries, he provided continual
+guidance in the early stages of the book.</p></li>
+<li><p>Christoph Zwerschke sent several corrections and pedagogic
+suggestions, and explained the difference between <em>gleich</em> and
+<em>selbe</em>.</p></li>
+<li><p>James Mayer sent us a whole slew of spelling and typographical
+errors, including two in the contributor list.</p></li>
+<li><p>Hayden McAfee caught a potentially confusing inconsistency between two
+examples.</p></li>
+<li><p>Angel Arnal is part of an international team of translators working on the
+Spanish version of the text. He has also found several errors in the English
+version.</p></li>
+<li><p>Tauhidul Hoque and Lex Berezhny created the illustrations in Chapter 1 and
+improved many of the other illustrations.</p></li>
+<li><p>Dr. Michele Alzetta caught an error in Chapter 8 and sent some interesting
+pedagogic comments and suggestions about Fibonacci and Old Maid.</p></li>
+<li><p>Andy Mitchell caught a typo in Chapter 1 and a broken example in Chapter 2.</p></li>
+<li><p>Kalin Harvey suggested a clarification in Chapter 7 and caught some typos.</p></li>
+<li><p>Christopher P. Smith caught several typos and is helping us prepare to update
+the book for Python 2.2.</p></li>
+<li><p>David Hutchins caught a typo in the Foreword.</p></li>
+<li><p>Gregor Lingl is teaching Python at a high school in Vienna, Austria.  He is
+working on a German translation of the book, and he caught a couple of bad
+errors in Chapter 5.</p></li>
+<li><p>Julie Peters caught a typo in the Preface.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="gfdl.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">GNU Free Documentation License</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="about.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">About this book</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; Peter Wentworth, Jeffrey Elkner, Allen B. Downey and Chris Meyers; edition 2026-2027: Mark Span
+            </div>
+            Made with 
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Contributions</a><ul>
+<li><a class="reference internal" href="#original-contributor-list">Original contributor List</a><ul>
+<li><a class="reference internal" href="#second-edition">Second Edition</a></li>
+<li><a class="reference internal" href="#first-edition">First Edition</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script>window.P4P = {"flow": {"for": "rep", "while": "rep", "in": "rep", "break": "rep", "continue": "rep", "if": "cho", "elif": "cho", "else": "cho"}, "key": ["False", "None", "True", "and", "as", "assert", "class", "def", "del", "except", "finally", "from", "global", "import", "is", "lambda", "nonlocal", "not", "or", "pass", "raise", "return", "try", "with", "yield"], "fn": ["abs", "all", "any", "bool", "dict", "enumerate", "float", "help", "input", "int", "isinstance", "len", "list", "max", "min", "open", "print", "range", "repr", "reversed", "round", "set", "sorted", "str", "sum", "tuple", "type", "zip"]};</script>
+    <script src="_static/documentation_options.js?v=7f41d439"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/book.js?v=785dfff1"></script>
+    </body>
+</html>

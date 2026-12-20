@@ -1,0 +1,881 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="author" title="About these documents" href="about.html"><link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Meeting 1: first numbers" href="work01_first-numbers.html"><link rel="prev" title="9. Fitting a model" href="ch09_fitting.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>10. Files - Programming for Psychologists</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/book.css?v=62bbe3ed" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --ink: #17202e;
+  --ink-2: #55617a;
+  --paper: #ffffff;
+  --panel: #f3f6fb;
+  --line: #dbe2ee;
+  --line-2: #b9c4d8;
+  --rep: #2a62c9;
+  --rep-text: #1f51b0;
+  --rep-solid: #2459bd;
+  --rep-soft: #e8f0fe;
+  --cho: #d9600f;
+  --cho-text: #a94400;
+  --cho-solid: #b84d06;
+  --cho-soft: #fdeee2;
+  --hero: #f3f6fb;
+  --lab: #eef3ee;
+  --now: #d9e6fd;
+  --select: #bcd2fb;
+  --focus: #7aa5f2;
+  --good: #1f7a45;
+  --good-text: #17613a;
+  --good-soft: #e4f4ea;
+  --bad: #c0303d;
+  --bad-text: #a8232f;
+  --bad-soft: #fdeaec;
+  --code-str: #17613a;
+  --code-num: #7a3aa0;
+  --code-fn: #3c4a63;
+  --ink-red: #cf2436;
+  --ink-green: #1a7f37;
+  --ink-blue: #1c5fd0;
+  --font-stack: "Atkinson Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-stack--monospace: "Atkinson Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --color-brand-primary: #1f51b0;
+  --color-brand-content: #1f51b0;
+  --color-brand-visited: #1f51b0;
+  --color-foreground-primary: #17202e;
+  --color-foreground-secondary: #55617a;
+  --color-foreground-muted: #55617a;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f3f6fb;
+  --color-background-border: #dbe2ee;
+  --color-sidebar-background: #f3f6fb;
+  --color-sidebar-background-border: #dbe2ee;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --ink: #e8ecf4;
+  --ink-2: #a4b0c6;
+  --paper: #10151f;
+  --panel: #171e2b;
+  --line: #283245;
+  --line-2: #42506a;
+  --rep: #4a86ec;
+  --rep-text: #8ab4ff;
+  --rep-solid: #2f66cc;
+  --rep-soft: #18263f;
+  --cho: #d9701f;
+  --cho-text: #ffa868;
+  --cho-solid: #b2530f;
+  --cho-soft: #33210f;
+  --hero: #131a27;
+  --lab: #16241d;
+  --now: #22365b;
+  --select: #34528a;
+  --focus: #6d9cf5;
+  --good: #46b877;
+  --good-text: #7ad7a0;
+  --good-soft: #12291d;
+  --bad: #ef6a76;
+  --bad-text: #ff9aa3;
+  --bad-soft: #331a1f;
+  --code-str: #8fd6a8;
+  --code-num: #d0a5ee;
+  --code-fn: #c3cde0;
+  --ink-red: #ff7b86;
+  --ink-green: #5fd08a;
+  --ink-blue: #7fb0ff;
+  --font-stack: "Atkinson Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-stack--monospace: "Atkinson Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --color-brand-primary: #8ab4ff;
+  --color-brand-content: #8ab4ff;
+  --color-brand-visited: #8ab4ff;
+  --color-foreground-primary: #e8ecf4;
+  --color-foreground-secondary: #a4b0c6;
+  --color-foreground-muted: #a4b0c6;
+  --color-background-primary: #10151f;
+  --color-background-secondary: #171e2b;
+  --color-background-border: #283245;
+  --color-sidebar-background: #171e2b;
+  --color-sidebar-background-border: #283245;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --ink: #e8ecf4;
+  --ink-2: #a4b0c6;
+  --paper: #10151f;
+  --panel: #171e2b;
+  --line: #283245;
+  --line-2: #42506a;
+  --rep: #4a86ec;
+  --rep-text: #8ab4ff;
+  --rep-solid: #2f66cc;
+  --rep-soft: #18263f;
+  --cho: #d9701f;
+  --cho-text: #ffa868;
+  --cho-solid: #b2530f;
+  --cho-soft: #33210f;
+  --hero: #131a27;
+  --lab: #16241d;
+  --now: #22365b;
+  --select: #34528a;
+  --focus: #6d9cf5;
+  --good: #46b877;
+  --good-text: #7ad7a0;
+  --good-soft: #12291d;
+  --bad: #ef6a76;
+  --bad-text: #ff9aa3;
+  --bad-soft: #331a1f;
+  --code-str: #8fd6a8;
+  --code-num: #d0a5ee;
+  --code-fn: #c3cde0;
+  --ink-red: #ff7b86;
+  --ink-green: #5fd08a;
+  --ink-blue: #7fb0ff;
+  --font-stack: "Atkinson Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-stack--monospace: "Atkinson Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --color-brand-primary: #8ab4ff;
+  --color-brand-content: #8ab4ff;
+  --color-brand-visited: #8ab4ff;
+  --color-foreground-primary: #e8ecf4;
+  --color-foreground-secondary: #a4b0c6;
+  --color-foreground-muted: #a4b0c6;
+  --color-background-primary: #10151f;
+  --color-background-secondary: #171e2b;
+  --color-background-border: #283245;
+  --color-sidebar-background: #171e2b;
+  --color-sidebar-background-border: #283245;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">Programming for Psychologists</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  
+  <span class="sidebar-brand-text">Programming for Psychologists</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Read</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_first-program.html">1. Your first program</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_values-and-variables.html">2. Values and variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_program-flow.html">3. Program flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_functions.html">4. Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_recursion.html">5. Recursion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_collections.html">6. Text, lists, dictionaries and sets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_plotting.html">7. Plotting with matplotlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_numpy.html">8. NumPy: whole tables at once</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_fitting.html">9. Fitting a model</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">10. Files</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Work with the data</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="work01_first-numbers.html">Meeting 1: first numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="work02_all-rows.html">Meeting 2: all rows at once</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Look up</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="reference.html">Quick reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="next.html">After this course</a></li>
+<li class="toctree-l1"><a class="reference internal" href="about.html">About this book</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contrib.html">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gfdl.html">GNU Free Documentation License</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="files">
+<span id="10-files"></span><h1>10. Files<a class="headerlink" href="#files" title="Link to this heading">¶</a></h1>
+<header class="hero"><div class="hero-art" aria-hidden="true"><svg preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420"><defs><marker id="hero_10-i" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--ink-2)"/></marker><marker id="hero_10-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--rep)"/></marker><marker id="hero_10-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--cho)"/></marker></defs><path opacity=".7" d="M0 29 L5 31 L10 33 L15 35 L20 33 L25 32 L30 33 L35 34 L40 35 L45 34 L50 34 L55 31 L60 29 L65 29 L70 31 L75 33 L80 33 L85 32 L90 30 L95 30 L100 30 L105 31 L110 31 L115 32 L120 31 L125 29 L130 27 L135 27 L140 27 L145 26 L150 26 L155 28 L160 27 L165 28 L170 28 L175 26 L180 27 L185 25 L190 23 L195 23 L200 25 L205 27 L210 29 L215 32 L220 34 L225 35 L230 36 L235 37 L240 37 L245 38 L250 37 L255 36 L260 34 L265 32 L270 30 L275 28 L280 27 L285 27 L290 26 L295 23 L300 22 L305 22 L310 22 L315 23 L320 25 L325 25 L330 26 L335 27 L340 29 L345 30 L350 27 L355 22 L360 17 L365 14 L370 13 L375 14 L380 15 L385 17 L390 16 L395 17 L400 20 L405 24 L410 30 L415 34 L420 36 L425 38 L430 41 L435 42 L440 43 L445 42 L450 41 L455 40 L460 42 L465 41 L470 41 L475 39 L480 36 L485 33 L490 31 L495 29 L500 30 L505 30 L510 30 L515 28 L520 27 L525 26 L530 27 L535 26 L540 26 L545 26 L550 28 L555 28 L560 28 L565 29 L570 32 L575 36 L580 38 L585 39 L590 40 L595 41 L600 42 L605 42 L610 40 L615 40 L620 40 L625 39 L630 39 L635 37 L640 34 L645 31 L650 27 L655 24 L660 23 L665 21 L670 20 L675 20 L680 19 L685 17 L690 17 L695 19 L700 20 L705 24 L710 28 L715 32 L720 33 L725 33 L730 32 L735 30 L740 28 L745 28 L750 28 L755 29 L760 28 L765 27 L770 28 L775 29 L780 31 L785 33 L790 34 L795 32 L800 29 L805 26 L810 22 L815 21 L820 20 L825 22 L830 24 L835 30 L840 33 L845 35 L850 37 L855 41 L860 44 L865 48 L870 51 L875 49 L880 44 L885 38 L890 32 L895 26 L900 22 L905 18 L910 15 L915 14 L920 12 L925 11 L930 10 L935 9 L940 7 L945 5 L950 5 L955 7 L960 9 L965 11 L970 13 L975 16 L980 16 L985 17 L990 16 L995 17 L1000 19 L1005 20 L1010 22 L1015 24 L1020 27 L1025 30 L1030 32 L1035 34 L1040 33 L1045 32 L1050 30 L1055 28 L1060 26 L1065 24 L1070 22 L1075 20 L1080 19 L1085 19 L1090 20 L1095 19 L1100 18 L1105 19 L1110 19 L1115 20 L1120 20 L1125 20 L1130 20 L1135 22 L1140 23 L1145 24 L1150 26 L1155 26 L1160 30 L1165 31 L1170 32 L1175 34 L1180 36 L1185 38 L1190 39 L1195 40 L1200 42" fill="none" stroke="var(--rep)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".7" d="M0 66 L5 67 L10 66 L15 65 L20 64 L25 62 L30 59 L35 57 L40 54 L45 51 L50 49 L55 48 L60 47 L65 47 L70 49 L75 54 L80 59 L85 63 L90 65 L95 66 L100 70 L105 71 L110 70 L115 68 L120 66 L125 64 L130 63 L135 60 L140 59 L145 60 L150 62 L155 64 L160 67 L165 69 L170 70 L175 69 L180 69 L185 69 L190 69 L195 70 L200 71 L205 70 L210 71 L215 69 L220 68 L225 67 L230 69 L235 68 L240 66 L245 64 L250 61 L255 58 L260 54 L265 48 L270 45 L275 43 L280 42 L285 43 L290 45 L295 48 L300 51 L305 53 L310 55 L315 57 L320 60 L325 62 L330 65 L335 65 L340 65 L345 63 L350 59 L355 57 L360 55 L365 56 L370 57 L375 60 L380 62 L385 61 L390 59 L395 58 L400 56 L405 54 L410 55 L415 54 L420 54 L425 56 L430 57 L435 60 L440 63 L445 64 L450 66 L455 68 L460 71 L465 75 L470 77 L475 77 L480 76 L485 73 L490 71 L495 69 L500 67 L505 66 L510 65 L515 65 L520 63 L525 62 L530 61 L535 61 L540 61 L545 62 L550 64 L555 65 L560 66 L565 67 L570 67 L575 65 L580 64 L585 67 L590 69 L595 72 L600 74 L605 76 L610 76 L615 74 L620 71 L625 71 L630 71 L635 73 L640 75 L645 75 L650 74 L655 71 L660 68 L665 66 L670 64 L675 64 L680 63 L685 64 L690 66 L695 65 L700 62 L705 60 L710 60 L715 60 L720 60 L725 60 L730 63 L735 65 L740 66 L745 68 L750 70 L755 72 L760 74 L765 74 L770 71 L775 72 L780 71 L785 71 L790 72 L795 70 L800 69 L805 67 L810 66 L815 62 L820 60 L825 55 L830 52 L835 52 L840 54 L845 59 L850 62 L855 68 L860 72 L865 74 L870 74 L875 75 L880 72 L885 68 L890 62 L895 58 L900 55 L905 52 L910 49 L915 47 L920 45 L925 45 L930 44 L935 41 L940 39 L945 38 L950 40 L955 41 L960 43 L965 45 L970 50 L975 51 L980 53 L985 56 L990 57 L995 60 L1000 62 L1005 66 L1010 69 L1015 74 L1020 76 L1025 77 L1030 77 L1035 76 L1040 76 L1045 76 L1050 75 L1055 72 L1060 71 L1065 70 L1070 69 L1075 68 L1080 67 L1085 66 L1090 63 L1095 62 L1100 60 L1105 59 L1110 61 L1115 62 L1120 63 L1125 64 L1130 66 L1135 65 L1140 64 L1145 63 L1150 61 L1155 60 L1160 56 L1165 53 L1170 51 L1175 51 L1180 52 L1185 54 L1190 56 L1195 60 L1200 62" fill="none" stroke="var(--rep)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".7" d="M0 97 L5 99 L10 101 L15 100 L20 97 L25 96 L30 96 L35 98 L40 100 L45 99 L50 98 L55 97 L60 97 L65 97 L70 95 L75 94 L80 93 L85 92 L90 93 L95 91 L100 91 L105 90 L110 90 L115 90 L120 90 L125 89 L130 90 L135 91 L140 92 L145 93 L150 94 L155 93 L160 95 L165 95 L170 94 L175 94 L180 95 L185 97 L190 100 L195 102 L200 102 L205 102 L210 102 L215 101 L220 103 L225 104 L230 103 L235 100 L240 99 L245 100 L250 100 L255 101 L260 100 L265 100 L270 99 L275 97 L280 97 L285 96 L290 95 L295 94 L300 93 L305 93 L310 91 L315 90 L320 91 L325 90 L330 91 L335 93 L340 96 L345 98 L350 100 L355 101 L360 102 L365 102 L370 101 L375 101 L380 101 L385 99 L390 99 L395 100 L400 101 L405 103 L410 103 L415 100 L420 98 L425 97 L430 98 L435 97 L440 96 L445 93 L450 91 L455 90 L460 91 L465 92 L470 91 L475 92 L480 94 L485 94 L490 96 L495 96 L500 97 L505 97 L510 97 L515 96 L520 95 L525 95 L530 94 L535 94 L540 96 L545 98 L550 101 L555 102 L560 107 L565 109 L570 106 L575 104 L580 103 L585 103 L590 103 L595 104 L600 103 L605 105 L610 106 L615 107 L620 109 L625 107 L630 106 L635 104 L640 103 L645 102 L650 102 L655 100 L660 100 L665 100 L670 99 L675 100 L680 98 L685 97 L690 97 L695 94 L700 94 L705 92 L710 92 L715 93 L720 92 L725 90 L730 89 L735 89 L740 89 L745 90 L750 90 L755 91 L760 92 L765 95 L770 100 L775 103 L780 105 L785 106 L790 106 L795 105 L800 103 L805 101 L810 98 L815 96 L820 96 L825 95 L830 97 L835 97 L840 100 L845 105 L850 109 L855 112 L860 116 L865 119 L870 120 L875 115 L880 113 L885 110 L890 106 L895 104 L900 99 L905 94 L910 89 L915 86 L920 82 L925 77 L930 75 L935 73 L940 72 L945 72 L950 73 L955 75 L960 79 L965 80 L970 83 L975 86 L980 88 L985 90 L990 92 L995 93 L1000 93 L1005 93 L1010 91 L1015 91 L1020 91 L1025 92 L1030 92 L1035 91 L1040 93 L1045 95 L1050 97 L1055 100 L1060 104 L1065 105 L1070 104 L1075 104 L1080 103 L1085 102 L1090 100 L1095 97 L1100 95 L1105 92 L1110 91 L1115 90 L1120 91 L1125 91 L1130 91 L1135 91 L1140 91 L1145 92 L1150 95 L1155 95 L1160 96 L1165 96 L1170 97 L1175 97 L1180 95 L1185 91 L1190 90 L1195 91 L1200 93" fill="none" stroke="var(--rep)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".7" d="M0 130 L5 131 L10 131 L15 130 L20 129 L25 128 L30 127 L35 127 L40 125 L45 122 L50 121 L55 120 L60 119 L65 119 L70 119 L75 121 L80 119 L85 118 L90 118 L95 118 L100 120 L105 122 L110 124 L115 127 L120 131 L125 132 L130 132 L135 132 L140 131 L145 132 L150 132 L155 130 L160 126 L165 123 L170 120 L175 120 L180 119 L185 118 L190 119 L195 122 L200 123 L205 124 L210 126 L215 128 L220 132 L225 136 L230 139 L235 141 L240 141 L245 139 L250 137 L255 135 L260 131 L265 128 L270 125 L275 123 L280 123 L285 122 L290 120 L295 118 L300 117 L305 118 L310 119 L315 120 L320 118 L325 119 L330 120 L335 123 L340 126 L345 129 L350 133 L355 135 L360 134 L365 130 L370 126 L375 124 L380 123 L385 121 L390 119 L395 120 L400 119 L405 119 L410 120 L415 120 L420 118 L425 118 L430 116 L435 116 L440 119 L445 120 L450 121 L455 122 L460 124 L465 122 L470 122 L475 123 L480 125 L485 127 L490 130 L495 132 L500 133 L505 131 L510 130 L515 131 L520 134 L525 137 L530 137 L535 139 L540 138 L545 136 L550 132 L555 131 L560 131 L565 129 L570 127 L575 126 L580 125 L585 124 L590 123 L595 123 L600 124 L605 126 L610 127 L615 129 L620 128 L625 129 L630 127 L635 126 L640 125 L645 126 L650 126 L655 127 L660 125 L665 123 L670 121 L675 119 L680 119 L685 119 L690 119 L695 118 L700 119 L705 120 L710 123 L715 122 L720 121 L725 121 L730 121 L735 122 L740 123 L745 123 L750 123 L755 123 L760 123 L765 122 L770 124 L775 125 L780 126 L785 127 L790 125 L795 125 L800 126 L805 127 L810 128 L815 128 L820 128 L825 130 L830 135 L835 137 L840 140 L845 143 L850 148 L855 153 L860 158 L865 163 L870 167 L875 167 L880 165 L885 161 L890 157 L895 150 L900 142 L905 138 L910 135 L915 131 L920 127 L925 122 L930 118 L935 112 L940 108 L945 105 L950 103 L955 102 L960 103 L965 103 L970 103 L975 104 L980 105 L985 108 L990 110 L995 113 L1000 117 L1005 119 L1010 123 L1015 127 L1020 129 L1025 130 L1030 131 L1035 132 L1040 132 L1045 132 L1050 131 L1055 132 L1060 134 L1065 136 L1070 135 L1075 134 L1080 134 L1085 134 L1090 131 L1095 129 L1100 127 L1105 126 L1110 126 L1115 126 L1120 126 L1125 124 L1130 123 L1135 122 L1140 122 L1145 123 L1150 125 L1155 125 L1160 126 L1165 126 L1170 124 L1175 122 L1180 120 L1185 119 L1190 117 L1195 115 L1200 114" fill="none" stroke="var(--rep)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".7" d="M0 163 L5 165 L10 169 L15 170 L20 172 L25 170 L30 168 L35 166 L40 164 L45 161 L50 159 L55 157 L60 157 L65 157 L70 156 L75 157 L80 160 L85 165 L90 167 L95 167 L100 165 L105 161 L110 158 L115 155 L120 155 L125 156 L130 157 L135 158 L140 159 L145 160 L150 159 L155 159 L160 159 L165 159 L170 158 L175 158 L180 158 L185 157 L190 158 L195 159 L200 160 L205 158 L210 157 L215 158 L220 158 L225 160 L230 159 L235 161 L240 164 L245 164 L250 164 L255 164 L260 165 L265 164 L270 163 L275 165 L280 165 L285 168 L290 168 L295 168 L300 166 L305 166 L310 165 L315 165 L320 167 L325 169 L330 170 L335 171 L340 169 L345 167 L350 165 L355 162 L360 159 L365 157 L370 154 L375 154 L380 153 L385 153 L390 153 L395 152 L400 153 L405 156 L410 158 L415 160 L420 161 L425 162 L430 162 L435 164 L440 166 L445 168 L450 172 L455 172 L460 171 L465 170 L470 168 L475 166 L480 165 L485 163 L490 160 L495 159 L500 157 L505 157 L510 158 L515 158 L520 159 L525 162 L530 166 L535 168 L540 170 L545 171 L550 170 L555 169 L560 168 L565 166 L570 164 L575 164 L580 164 L585 166 L590 166 L595 165 L600 162 L605 159 L610 159 L615 158 L620 159 L625 159 L630 160 L635 160 L640 160 L645 160 L650 160 L655 158 L660 156 L665 156 L670 156 L675 155 L680 152 L685 151 L690 151 L695 148 L700 146 L705 145 L710 145 L715 147 L720 148 L725 149 L730 149 L735 150 L740 150 L745 149 L750 150 L755 149 L760 151 L765 153 L770 157 L775 161 L780 165 L785 170 L790 175 L795 178 L800 180 L805 180 L810 181 L815 182 L820 184 L825 184 L830 185 L835 187 L840 189 L845 192 L850 195 L855 199 L860 204 L865 206 L870 208 L875 206 L880 199 L885 194 L890 187 L895 179 L900 171 L905 163 L910 157 L915 151 L920 146 L925 140 L930 136 L935 132 L940 132 L945 134 L950 136 L955 135 L960 136 L965 136 L970 134 L975 136 L980 137 L985 140 L990 143 L995 147 L1000 149 L1005 153 L1010 155 L1015 157 L1020 157 L1025 159 L1030 157 L1035 155 L1040 153 L1045 151 L1050 150 L1055 152 L1060 156 L1065 161 L1070 165 L1075 168 L1080 173 L1085 177 L1090 178 L1095 179 L1100 181 L1105 182 L1110 181 L1115 180 L1120 178 L1125 174 L1130 169 L1135 165 L1140 163 L1145 162 L1150 163 L1155 167 L1160 169 L1165 171 L1170 173 L1175 173 L1180 172 L1185 169 L1190 166 L1195 165 L1200 163" fill="none" stroke="var(--rep)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".7" d="M0 195 L5 196 L10 197 L15 196 L20 195 L25 194 L30 194 L35 194 L40 195 L45 197 L50 199 L55 201 L60 202 L65 201 L70 200 L75 197 L80 195 L85 192 L90 189 L95 189 L100 188 L105 190 L110 194 L115 195 L120 196 L125 195 L130 196 L135 197 L140 196 L145 195 L150 192 L155 189 L160 188 L165 188 L170 188 L175 188 L180 188 L185 190 L190 191 L195 191 L200 192 L205 192 L210 194 L215 192 L220 191 L225 191 L230 191 L235 192 L240 194 L245 196 L250 197 L255 197 L260 195 L265 192 L270 191 L275 191 L280 192 L285 194 L290 194 L295 192 L300 193 L305 191 L310 192 L315 193 L320 192 L325 191 L330 191 L335 189 L340 189 L345 190 L350 193 L355 195 L360 200 L365 203 L370 205 L375 205 L380 205 L385 204 L390 203 L395 201 L400 199 L405 198 L410 195 L415 192 L420 191 L425 191 L430 190 L435 191 L440 189 L445 188 L450 188 L455 189 L460 188 L465 186 L470 186 L475 186 L480 185 L485 185 L490 185 L495 187 L500 190 L505 192 L510 193 L515 194 L520 196 L525 197 L530 195 L535 194 L540 192 L545 192 L550 192 L555 191 L560 190 L565 192 L570 194 L575 195 L580 195 L585 196 L590 198 L595 198 L600 198 L605 198 L610 200 L615 201 L620 200 L625 199 L630 197 L635 194 L640 193 L645 191 L650 192 L655 193 L660 194 L665 195 L670 195 L675 193 L680 193 L685 193 L690 194 L695 193 L700 192 L705 190 L710 186 L715 186 L720 186 L725 187 L730 188 L735 188 L740 189 L745 188 L750 190 L755 189 L760 188 L765 188 L770 189 L775 189 L780 188 L785 187 L790 185 L795 184 L800 182 L805 183 L810 185 L815 186 L820 187 L825 190 L830 195 L835 202 L840 211 L845 221 L850 233 L855 244 L860 254 L865 260 L870 263 L875 260 L880 254 L885 243 L890 230 L895 215 L900 202 L905 190 L910 179 L915 169 L920 159 L925 152 L930 146 L935 144 L940 140 L945 138 L950 142 L955 147 L960 150 L965 152 L970 156 L975 161 L980 166 L985 171 L990 176 L995 179 L1000 183 L1005 187 L1010 190 L1015 193 L1020 195 L1025 195 L1030 197 L1035 197 L1040 198 L1045 196 L1050 194 L1055 192 L1060 189 L1065 188 L1070 188 L1075 187 L1080 187 L1085 188 L1090 190 L1095 191 L1100 192 L1105 191 L1110 191 L1115 191 L1120 189 L1125 188 L1130 186 L1135 185 L1140 185 L1145 182 L1150 179 L1155 177 L1160 175 L1165 176 L1170 178 L1175 180 L1180 181 L1185 184 L1190 187 L1195 189 L1200 190" fill="none" stroke="var(--rep)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".7" d="M0 229 L5 229 L10 229 L15 231 L20 233 L25 233 L30 234 L35 236 L40 236 L45 236 L50 236 L55 236 L60 236 L65 236 L70 233 L75 231 L80 232 L85 232 L90 231 L95 232 L100 233 L105 235 L110 237 L115 237 L120 236 L125 235 L130 235 L135 235 L140 236 L145 234 L150 233 L155 232 L160 231 L165 231 L170 230 L175 229 L180 228 L185 228 L190 228 L195 229 L200 229 L205 232 L210 231 L215 231 L220 233 L225 236 L230 237 L235 237 L240 236 L245 236 L250 236 L255 235 L260 234 L265 230 L270 226 L275 222 L280 217 L285 215 L290 213 L295 211 L300 211 L305 211 L310 213 L315 215 L320 217 L325 219 L330 220 L335 223 L340 225 L345 229 L350 231 L355 234 L360 235 L365 236 L370 235 L375 235 L380 234 L385 232 L390 231 L395 230 L400 230 L405 230 L410 232 L415 235 L420 239 L425 240 L430 241 L435 241 L440 240 L445 238 L450 236 L455 234 L460 234 L465 233 L470 234 L475 233 L480 231 L485 230 L490 228 L495 227 L500 228 L505 228 L510 229 L515 231 L520 232 L525 232 L530 231 L535 231 L540 227 L545 225 L550 222 L555 221 L560 220 L565 220 L570 222 L575 223 L580 223 L585 223 L590 223 L595 225 L600 229 L605 233 L610 233 L615 233 L620 233 L625 232 L630 231 L635 230 L640 228 L645 226 L650 225 L655 226 L660 227 L665 227 L670 228 L675 226 L680 223 L685 224 L690 226 L695 228 L700 230 L705 232 L710 233 L715 233 L720 233 L725 234 L730 235 L735 233 L740 231 L745 230 L750 228 L755 225 L760 222 L765 215 L770 211 L775 207 L780 204 L785 202 L790 203 L795 204 L800 207 L805 211 L810 215 L815 222 L820 228 L825 233 L830 240 L835 248 L840 256 L845 266 L850 275 L855 283 L860 291 L865 295 L870 293 L875 289 L880 281 L885 270 L890 257 L895 242 L900 229 L905 218 L910 207 L915 198 L920 191 L925 184 L930 178 L935 175 L940 171 L945 169 L950 169 L955 171 L960 175 L965 181 L970 186 L975 192 L980 198 L985 204 L990 210 L995 216 L1000 221 L1005 225 L1010 226 L1015 227 L1020 227 L1025 226 L1030 225 L1035 223 L1040 222 L1045 222 L1050 224 L1055 226 L1060 230 L1065 233 L1070 235 L1075 237 L1080 238 L1085 239 L1090 238 L1095 237 L1100 235 L1105 234 L1110 233 L1115 232 L1120 231 L1125 231 L1130 230 L1135 228 L1140 227 L1145 227 L1150 228 L1155 227 L1160 228 L1165 230 L1170 229 L1175 228 L1180 230 L1185 233 L1190 233 L1195 233 L1200 234" fill="none" stroke="var(--rep)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".7" d="M0 261 L5 262 L10 263 L15 260 L20 258 L25 256 L30 254 L35 254 L40 251 L45 251 L50 248 L55 247 L60 249 L65 251 L70 253 L75 254 L80 258 L85 260 L90 260 L95 260 L100 260 L105 260 L110 261 L115 262 L120 260 L125 258 L130 256 L135 255 L140 254 L145 254 L150 255 L155 256 L160 255 L165 257 L170 259 L175 259 L180 260 L185 262 L190 263 L195 263 L200 263 L205 264 L210 262 L215 263 L220 265 L225 268 L230 269 L235 271 L240 273 L245 273 L250 273 L255 272 L260 272 L265 271 L270 269 L275 266 L280 263 L285 262 L290 259 L295 257 L300 254 L305 255 L310 257 L315 260 L320 262 L325 266 L330 269 L335 269 L340 268 L345 268 L350 267 L355 266 L360 264 L365 263 L370 262 L375 262 L380 259 L385 256 L390 254 L395 255 L400 256 L405 257 L410 258 L415 258 L420 259 L425 262 L430 266 L435 271 L440 274 L445 276 L450 275 L455 275 L460 276 L465 275 L470 273 L475 270 L480 266 L485 263 L490 261 L495 260 L500 258 L505 256 L510 255 L515 254 L520 254 L525 254 L530 253 L535 252 L540 253 L545 255 L550 255 L555 257 L560 257 L565 258 L570 257 L575 257 L580 258 L585 258 L590 259 L595 258 L600 258 L605 258 L610 259 L615 259 L620 257 L625 255 L630 253 L635 252 L640 250 L645 251 L650 251 L655 253 L660 254 L665 257 L670 258 L675 262 L680 266 L685 268 L690 269 L695 270 L700 271 L705 271 L710 269 L715 265 L720 261 L725 256 L730 257 L735 256 L740 258 L745 259 L750 258 L755 258 L760 258 L765 257 L770 259 L775 260 L780 262 L785 263 L790 263 L795 263 L800 262 L805 260 L810 257 L815 258 L820 259 L825 260 L830 263 L835 269 L840 276 L845 285 L850 296 L855 306 L860 318 L865 324 L870 324 L875 319 L880 309 L885 295 L890 280 L895 266 L900 253 L905 243 L910 234 L915 230 L920 227 L925 223 L930 220 L935 215 L940 211 L945 209 L950 211 L955 213 L960 217 L965 221 L970 225 L975 229 L980 235 L985 239 L990 243 L995 245 L1000 248 L1005 251 L1010 252 L1015 254 L1020 255 L1025 256 L1030 259 L1035 263 L1040 268 L1045 270 L1050 270 L1055 271 L1060 270 L1065 270 L1070 267 L1075 267 L1080 265 L1085 263 L1090 261 L1095 258 L1100 256 L1105 254 L1110 254 L1115 254 L1120 254 L1125 253 L1130 253 L1135 254 L1140 255 L1145 255 L1150 256 L1155 257 L1160 257 L1165 258 L1170 260 L1175 263 L1180 264 L1185 264 L1190 264 L1195 265 L1200 265" fill="none" stroke="var(--rep)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".7" d="M0 291 L5 289 L10 289 L15 288 L20 288 L25 290 L30 290 L35 291 L40 292 L45 293 L50 296 L55 299 L60 300 L65 303 L70 305 L75 305 L80 304 L85 305 L90 306 L95 305 L100 302 L105 299 L110 298 L115 298 L120 298 L125 297 L130 299 L135 299 L140 297 L145 297 L150 295 L155 297 L160 298 L165 300 L170 304 L175 305 L180 305 L185 305 L190 305 L195 304 L200 302 L205 301 L210 299 L215 295 L220 294 L225 291 L230 290 L235 290 L240 291 L245 292 L250 293 L255 290 L260 287 L265 286 L270 286 L275 289 L280 295 L285 300 L290 304 L295 309 L300 309 L305 310 L310 310 L315 308 L320 305 L325 301 L330 298 L335 295 L340 293 L345 289 L350 286 L355 285 L360 285 L365 286 L370 287 L375 290 L380 293 L385 294 L390 295 L395 294 L400 293 L405 293 L410 293 L415 291 L420 289 L425 287 L430 287 L435 288 L440 292 L445 294 L450 297 L455 297 L460 298 L465 299 L470 300 L475 299 L480 300 L485 299 L490 300 L495 299 L500 298 L505 297 L510 296 L515 294 L520 294 L525 294 L530 293 L535 292 L540 293 L545 295 L550 296 L555 296 L560 298 L565 301 L570 302 L575 305 L580 305 L585 305 L590 304 L595 305 L600 306 L605 306 L610 305 L615 303 L620 302 L625 298 L630 296 L635 294 L640 293 L645 294 L650 297 L655 297 L660 296 L665 296 L670 294 L675 296 L680 297 L685 296 L690 295 L695 294 L700 295 L705 296 L710 295 L715 296 L720 296 L725 296 L730 297 L735 297 L740 295 L745 294 L750 293 L755 290 L760 286 L765 283 L770 283 L775 283 L780 285 L785 287 L790 289 L795 289 L800 289 L805 288 L810 288 L815 291 L820 292 L825 295 L830 300 L835 305 L840 310 L845 317 L850 326 L855 334 L860 340 L865 343 L870 342 L875 337 L880 330 L885 322 L890 313 L895 304 L900 294 L905 287 L910 279 L915 274 L920 268 L925 265 L930 262 L935 259 L940 257 L945 256 L950 258 L955 260 L960 263 L965 267 L970 271 L975 274 L980 276 L985 277 L990 278 L995 280 L1000 283 L1005 283 L1010 284 L1015 284 L1020 286 L1025 289 L1030 291 L1035 294 L1040 297 L1045 300 L1050 301 L1055 303 L1060 305 L1065 304 L1070 301 L1075 300 L1080 296 L1085 292 L1090 288 L1095 285 L1100 284 L1105 285 L1110 283 L1115 283 L1120 288 L1125 289 L1130 292 L1135 294 L1140 292 L1145 291 L1150 289 L1155 289 L1160 290 L1165 293 L1170 293 L1175 294 L1180 294 L1185 294 L1190 292 L1195 293 L1200 292" fill="none" stroke="var(--rep)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".7" d="M0 326 L5 325 L10 323 L15 323 L20 326 L25 324 L30 324 L35 324 L40 323 L45 320 L50 318 L55 318 L60 320 L65 322 L70 322 L75 324 L80 326 L85 328 L90 328 L95 327 L100 324 L105 325 L110 324 L115 325 L120 327 L125 326 L130 323 L135 322 L140 318 L145 319 L150 320 L155 320 L160 324 L165 325 L170 328 L175 330 L180 329 L185 329 L190 328 L195 328 L200 328 L205 328 L210 330 L215 329 L220 331 L225 333 L230 335 L235 336 L240 336 L245 334 L250 332 L255 328 L260 325 L265 323 L270 324 L275 326 L280 328 L285 328 L290 327 L295 326 L300 325 L305 325 L310 324 L315 324 L320 322 L325 322 L330 322 L335 321 L340 319 L345 316 L350 313 L355 311 L360 310 L365 308 L370 309 L375 311 L380 312 L385 313 L390 315 L395 318 L400 321 L405 323 L410 324 L415 327 L420 329 L425 332 L430 334 L435 333 L440 330 L445 328 L450 326 L455 325 L460 324 L465 322 L470 320 L475 320 L480 322 L485 325 L490 326 L495 330 L500 332 L505 335 L510 338 L515 338 L520 339 L525 340 L530 339 L535 338 L540 337 L545 333 L550 330 L555 328 L560 330 L565 329 L570 327 L575 327 L580 328 L585 330 L590 330 L595 328 L600 326 L605 324 L610 326 L615 328 L620 331 L625 333 L630 335 L635 336 L640 337 L645 336 L650 333 L655 330 L660 329 L665 328 L670 328 L675 329 L680 329 L685 329 L690 328 L695 329 L700 329 L705 330 L710 330 L715 330 L720 329 L725 326 L730 323 L735 320 L740 317 L745 318 L750 318 L755 319 L760 321 L765 319 L770 318 L775 317 L780 318 L785 319 L790 320 L795 322 L800 322 L805 321 L810 322 L815 321 L820 322 L825 323 L830 325 L835 328 L840 333 L845 338 L850 344 L855 349 L860 354 L865 357 L870 357 L875 353 L880 348 L885 343 L890 337 L895 335 L900 330 L905 326 L910 323 L915 319 L920 315 L925 311 L930 306 L935 305 L940 304 L945 304 L950 305 L955 308 L960 311 L965 313 L970 313 L975 312 L980 310 L985 312 L990 315 L995 318 L1000 320 L1005 321 L1010 322 L1015 324 L1020 326 L1025 328 L1030 328 L1035 326 L1040 325 L1045 325 L1050 326 L1055 327 L1060 327 L1065 330 L1070 332 L1075 331 L1080 330 L1085 328 L1090 327 L1095 327 L1100 326 L1105 324 L1110 322 L1115 323 L1120 324 L1125 325 L1130 324 L1135 326 L1140 327 L1145 330 L1150 331 L1155 331 L1160 333 L1165 333 L1170 334 L1175 336 L1180 336 L1185 338 L1190 339 L1195 338 L1200 337" fill="none" stroke="var(--rep)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".7" d="M0 360 L5 360 L10 360 L15 358 L20 358 L25 356 L30 359 L35 360 L40 360 L45 362 L50 362 L55 362 L60 361 L65 360 L70 359 L75 359 L80 361 L85 362 L90 364 L95 367 L100 367 L105 367 L110 367 L115 366 L120 365 L125 366 L130 364 L135 363 L140 362 L145 362 L150 362 L155 363 L160 362 L165 362 L170 361 L175 361 L180 360 L185 361 L190 361 L195 360 L200 360 L205 358 L210 355 L215 353 L220 350 L225 347 L230 346 L235 346 L240 345 L245 344 L250 345 L255 349 L260 351 L265 355 L270 358 L275 360 L280 362 L285 365 L290 366 L295 367 L300 368 L305 369 L310 370 L315 371 L320 372 L325 372 L330 373 L335 371 L340 370 L345 367 L350 366 L355 365 L360 365 L365 366 L370 368 L375 368 L380 368 L385 366 L390 364 L395 363 L400 361 L405 360 L410 356 L415 354 L420 354 L425 353 L430 352 L435 349 L440 347 L445 346 L450 347 L455 349 L460 353 L465 355 L470 357 L475 358 L480 360 L485 360 L490 363 L495 365 L500 366 L505 368 L510 366 L515 365 L520 363 L525 361 L530 358 L535 355 L540 355 L545 355 L550 357 L555 358 L560 358 L565 359 L570 359 L575 357 L580 356 L585 356 L590 355 L595 356 L600 355 L605 357 L610 358 L615 359 L620 361 L625 363 L630 361 L635 360 L640 360 L645 358 L650 355 L655 354 L660 352 L665 353 L670 352 L675 351 L680 353 L685 353 L690 354 L695 354 L700 356 L705 358 L710 362 L715 364 L720 364 L725 363 L730 362 L735 360 L740 359 L745 358 L750 355 L755 353 L760 350 L765 351 L770 353 L775 355 L780 356 L785 359 L790 359 L795 360 L800 359 L805 357 L810 356 L815 354 L820 353 L825 355 L830 359 L835 364 L840 369 L845 372 L850 376 L855 378 L860 381 L865 384 L870 385 L875 385 L880 382 L885 379 L890 374 L895 370 L900 369 L905 368 L910 366 L915 363 L920 360 L925 357 L930 352 L935 348 L940 346 L945 344 L950 345 L955 347 L960 348 L965 348 L970 348 L975 348 L980 345 L985 342 L990 342 L995 344 L1000 346 L1005 348 L1010 351 L1015 353 L1020 353 L1025 352 L1030 350 L1035 347 L1040 347 L1045 346 L1050 346 L1055 346 L1060 348 L1065 350 L1070 353 L1075 354 L1080 355 L1085 355 L1090 354 L1095 354 L1100 352 L1105 352 L1110 353 L1115 353 L1120 355 L1125 358 L1130 359 L1135 361 L1140 361 L1145 362 L1150 364 L1155 366 L1160 366 L1165 368 L1170 369 L1175 369 L1180 367 L1185 365 L1190 362 L1195 360 L1200 357" fill="none" stroke="var(--rep)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".7" d="M0 392 L5 393 L10 391 L15 388 L20 387 L25 386 L30 385 L35 386 L40 388 L45 391 L50 394 L55 397 L60 399 L65 402 L70 404 L75 404 L80 403 L85 402 L90 400 L95 400 L100 399 L105 398 L110 398 L115 397 L120 398 L125 397 L130 397 L135 397 L140 395 L145 395 L150 396 L155 397 L160 397 L165 397 L170 398 L175 399 L180 400 L185 400 L190 399 L195 399 L200 397 L205 396 L210 394 L215 390 L220 388 L225 386 L230 387 L235 389 L240 390 L245 389 L250 387 L255 383 L260 383 L265 384 L270 385 L275 387 L280 390 L285 392 L290 394 L295 396 L300 399 L305 400 L310 399 L315 397 L320 396 L325 394 L330 393 L335 392 L340 391 L345 389 L350 389 L355 389 L360 388 L365 386 L370 384 L375 383 L380 382 L385 382 L390 383 L395 385 L400 385 L405 384 L410 384 L415 384 L420 385 L425 388 L430 389 L435 391 L440 393 L445 395 L450 397 L455 398 L460 399 L465 399 L470 400 L475 401 L480 402 L485 403 L490 402 L495 401 L500 401 L505 398 L510 395 L515 393 L520 393 L525 391 L530 388 L535 386 L540 387 L545 387 L550 385 L555 385 L560 385 L565 385 L570 382 L575 380 L580 379 L585 379 L590 379 L595 382 L600 383 L605 384 L610 384 L615 385 L620 388 L625 392 L630 396 L635 400 L640 404 L645 407 L650 409 L655 409 L660 408 L665 407 L670 406 L675 403 L680 401 L685 399 L690 399 L695 399 L700 399 L705 398 L710 399 L715 399 L720 400 L725 399 L730 398 L735 396 L740 392 L745 393 L750 393 L755 394 L760 394 L765 396 L770 397 L775 398 L780 399 L785 400 L790 400 L795 400 L800 401 L805 400 L810 402 L815 402 L820 401 L825 398 L830 398 L835 399 L840 399 L845 400 L850 403 L855 408 L860 412 L865 415 L870 415 L875 413 L880 410 L885 409 L890 406 L895 401 L900 398 L905 396 L910 393 L915 392 L920 393 L925 392 L930 390 L935 389 L940 390 L945 390 L950 388 L955 385 L960 383 L965 380 L970 378 L975 379 L980 378 L985 378 L990 379 L995 382 L1000 383 L1005 385 L1010 386 L1015 387 L1020 388 L1025 390 L1030 392 L1035 392 L1040 393 L1045 393 L1050 391 L1055 390 L1060 387 L1065 385 L1070 384 L1075 384 L1080 382 L1085 380 L1090 381 L1095 382 L1100 383 L1105 384 L1110 384 L1115 383 L1120 385 L1125 387 L1130 389 L1135 392 L1140 395 L1145 397 L1150 398 L1155 396 L1160 394 L1165 393 L1170 392 L1175 391 L1180 390 L1185 391 L1190 393 L1195 394 L1200 394" fill="none" stroke="var(--rep)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M800 0 V420" fill="none" stroke="var(--cho)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="hero-text"><p class="hero-kicker">Chapter 10</p><p class="hero-title">Files</p><p class="hero-lead">Get your data in, and your results out.</p><ul class="hero-meta"><li>For meeting 7</li><li>Reading and trying: about 1 hour</li><li>Needs: Chapters 1 to 6</li></ul><a class="hero-button" href="ch10_files.ipynb" download>Download as Jupyter notebook</a></div></header><p>Variables disappear when you close Python. Files stay. Every real project begins with a file that a program or a person made: the answers from a questionnaire, the trials of an experiment, or a brain recording like the one above. And it ends with files that you make: a clean table, a figure, a report.</p>
+<p>Between those two, your program does the work. You never type a number over by hand. So you can do everything again with one click, and somebody else can check it.</p>
+<div class="box box-goals docutils container">
+<p class="box-title">After this chapter you can</p><ul class="simple">
+<li><p>explain where Python looks for a file</p></li>
+<li><p>read a text file line by line</p></li>
+<li><p>read a table with the <code class="docutils literal notranslate"><span class="pre">csv</span></code> module, and clean it</p></li>
+<li><p>write your results to a file</p></li>
+<li><p>go through a whole folder of data files</p></li>
+</ul>
+</div>
+<section id="where-is-my-file">
+<span id="101-where-is-my-file"></span><h2>10.1 Where is my file?<a class="headerlink" href="#where-is-my-file" title="Link to this heading">¶</a></h2>
+<p>Python looks for files in the <strong>working directory</strong>. In Jupyter that is the folder of your notebook. A file in another folder needs a <strong>path</strong>: the way to walk from the working directory to the file.</p>
+<figure class="drawing"><div class="drawing-in"><svg role="img" aria-label="The folder stress_study contains analysis.ipynb, the folder data with stroop.csv and participants.xlsx, and the folder figures with recovery.pdf. The paths are data/stroop.csv, data/participants.xlsx and figures/recovery.pdf." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 296" width="720" height="296"><defs><marker id="folder_tree-i" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--ink-2)"/></marker><marker id="folder_tree-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--rep)"/></marker><marker id="folder_tree-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--cho)"/></marker></defs><path d="M30 25 h9 l4 4 h15 v16 h-28 z" fill="var(--cho-soft)" stroke="var(--cho)" stroke-width="1.8" stroke-linejoin="round"/><text x="68" y="40" font-size="17" fill="var(--ink)" text-anchor="start" font-weight="650" font-family="var(--font-stack--monospace)" xml:space="preserve" >stress_study</text><text x="390" y="40" font-size="15.5" fill="var(--ink-2)" text-anchor="start" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >you are here: the working directory</text><path d="M44 46 V71 H70" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M79 60 h14 l6 6 v18 h-20 z" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="1.8" stroke-linejoin="round"/><text x="114" y="78" font-size="17" fill="var(--ink)" text-anchor="start" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >analysis.ipynb</text><text x="390" y="78" font-size="15.5" fill="var(--ink-2)" text-anchor="start" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >your notebook</text><path d="M44 46 V109 H70" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 101 h9 l4 4 h15 v16 h-28 z" fill="var(--cho-soft)" stroke="var(--cho)" stroke-width="1.8" stroke-linejoin="round"/><text x="114" y="116" font-size="17" fill="var(--ink)" text-anchor="start" font-weight="650" font-family="var(--font-stack--monospace)" xml:space="preserve" >data</text><text x="390" y="116" font-size="15.5" fill="var(--ink-2)" text-anchor="start" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" ></text><path d="M90 122 V147 H116" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M125 136 h14 l6 6 v18 h-20 z" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="1.8" stroke-linejoin="round"/><text x="160" y="154" font-size="17" fill="var(--ink)" text-anchor="start" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >stroop.csv</text><text x="390" y="154" font-size="15.5" fill="var(--ink-2)" text-anchor="start" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >"data/stroop.csv"</text><path d="M90 122 V185 H116" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M125 174 h14 l6 6 v18 h-20 z" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="1.8" stroke-linejoin="round"/><text x="160" y="192" font-size="17" fill="var(--ink)" text-anchor="start" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >participants.xlsx</text><text x="390" y="192" font-size="15.5" fill="var(--ink-2)" text-anchor="start" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >"data/participants.xlsx"</text><path d="M44 46 V223 H70" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 215 h9 l4 4 h15 v16 h-28 z" fill="var(--cho-soft)" stroke="var(--cho)" stroke-width="1.8" stroke-linejoin="round"/><text x="114" y="230" font-size="17" fill="var(--ink)" text-anchor="start" font-weight="650" font-family="var(--font-stack--monospace)" xml:space="preserve" >figures</text><text x="390" y="230" font-size="15.5" fill="var(--ink-2)" text-anchor="start" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" ></text><path d="M90 236 V261 H116" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M125 250 h14 l6 6 v18 h-20 z" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="1.8" stroke-linejoin="round"/><text x="160" y="268" font-size="17" fill="var(--ink)" text-anchor="start" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >recovery.pdf</text><text x="390" y="268" font-size="15.5" fill="var(--ink-2)" text-anchor="start" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >"figures/recovery.pdf"</text></svg></div></figure><p>Write <code class="docutils literal notranslate"><span class="pre">/</span></code> between the folders, also on Windows. If the path is wrong, you get the most common error of this chapter:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-b">open</span>(<span class="t-s">"strop.csv"</span>, encoding=<span class="t-s">"utf-8"</span>)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre><span class="out-error">FileNotFoundError: [Errno 2] No such file or directory: 'strop.csv'</span></pre></div></div><p>The file is called <code class="docutils literal notranslate"><span class="pre">stroop.csv</span></code>, with two o’s. Let Python show you what is in the working directory:</p>
+<script type="application/json" class="file" data-name="comments.txt">"P01: The task was fun.\nP02: I did not know the word café.\nP03: Too long!\n"</script><script type="application/json" class="file" data-name="stroop.csv">"participant,condition,rt,correct\nP01,congruent,498,yes\nP01,incongruent,634,yes\nP01,congruent,512,yes\nP01,incongruent,601,yes\nP01,congruent,477,yes\nP01,incongruent,655,yes\nP02,congruent,702,yes\nP02,incongruent,811,no\nP02,congruent,,yes\nP02,incongruent,798,yes\nP02,congruent,688,yes\nP02,incongruent,2950,yes\nP03,congruent,455,yes\nP03,incongruent,530,yes\nP03,congruent,441,yes\nP03,incongruent,NA,yes\nP03,congruent,462,yes\nP03,incongruent,548,no\nP04,congruent,587,yes\nP04,incongruent,640,yes\nP04,congruent,601,yes\nP04,incongruent,702,no\nP04,congruent,575,yes\nP04,incongruent,668,yes\n"</script><div class="cell" data-run data-files="comments.txt stroop.csv"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">from</span> pathlib <span class="t-k">import</span> Path
+
+<span class="t-rep">for</span> path <span class="t-rep">in</span> <span class="t-b">sorted</span>(Path(<span class="t-s">"."</span>).iterdir()):
+    <span class="t-b">print</span>(path.name)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>comments.txt
+stroop.csv
+</pre></div></div><p>The point in <code class="docutils literal notranslate"><span class="pre">Path(&quot;.&quot;)</span></code> means “here”. Do you see other files than you expected? Then your notebook is in another folder than you think. <code class="docutils literal notranslate"><span class="pre">print(Path.cwd())</span></code> tells you which one.</p>
+<div class="box box-watchout docutils container">
+<p class="box-title">Windows hides the end of the name</p><p>Windows often shows <code class="docutils literal notranslate"><span class="pre">stroop</span></code> when the file is called <code class="docutils literal notranslate"><span class="pre">stroop.csv</span></code>. If you then add <code class="docutils literal notranslate"><span class="pre">.csv</span></code> yourself, you get <code class="docutils literal notranslate"><span class="pre">stroop.csv.csv</span></code>. Turn on <em>File name extensions</em> in the menu <em>View</em> of the Explorer.</p>
+</div>
+</section>
+<section id="read-a-text-file">
+<span id="102-read-a-text-file"></span><h2>10.2 Read a text file<a class="headerlink" href="#read-a-text-file" title="Link to this heading">¶</a></h2>
+<figure class="datafile"><figcaption><code class="literal">comments.txt</code><a href="data:text/plain;charset=utf-8,P01%3A%20The%20task%20was%20fun.%0AP02%3A%20I%20did%20not%20know%20the%20word%20caf%C3%A9.%0AP03%3A%20Too%20long%21%0A" download="comments.txt">Download this file</a></figcaption><pre>P01: The task was fun.
+P02: I did not know the word café.
+P03: Too long!</pre></figure><div class="cell" data-run data-files="comments.txt"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">with</span> <span class="t-b">open</span>(<span class="t-s">"comments.txt"</span>, encoding=<span class="t-s">"utf-8"</span>) <span class="t-k">as</span> file:
+    <span class="t-rep">for</span> line <span class="t-rep">in</span> file:
+        <span class="t-b">print</span>(<span class="t-b">repr</span>(line))
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>'P01: The task was fun.\n'
+'P02: I did not know the word café.\n'
+'P03: Too long!\n'
+</pre></div></div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">open</span></code> opens the file.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">...</span> <span class="pre">as</span> <span class="pre">file:</span></code> gives it a name, and <em>closes it again</em> when the indented lines are done. Also when something goes wrong.</p></li>
+<li><p>A <code class="docutils literal notranslate"><span class="pre">for</span></code> loop gives you the file line by line.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">encoding=&quot;utf-8&quot;</span></code> says how the letters are stored. Always write it. Without it, <code class="docutils literal notranslate"><span class="pre">é</span></code> can become <code class="docutils literal notranslate"><span class="pre">Ã©</span></code> on some computers.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">repr</span></code> shows what is really there: every line ends with <code class="docutils literal notranslate"><span class="pre">\n</span></code>, the new line. Remove it with <code class="docutils literal notranslate"><span class="pre">strip</span></code>:</p>
+<div class="cell" data-run data-files="comments.txt"><div class="ed"><pre class="hl" tabindex="0"><code>comments = {}
+<span class="t-k">with</span> <span class="t-b">open</span>(<span class="t-s">"comments.txt"</span>, encoding=<span class="t-s">"utf-8"</span>) <span class="t-k">as</span> file:
+    <span class="t-rep">for</span> line <span class="t-rep">in</span> file:
+        code, text = line.strip().split(<span class="t-s">": "</span>)
+        comments[code] = text
+
+<span class="t-b">print</span>(comments[<span class="t-s">"P02"</span>])
+<span class="t-b">print</span>(<span class="t-b">len</span>(comments), <span class="t-s">"comments"</span>)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>I did not know the word café.
+3 comments
+</pre></div></div><div class="video"><a href="https://www.youtube.com/watch?v=VBokjWj_cEA&t=973s" target="_blank" rel="noopener"><svg viewBox="0 0 48 34" aria-hidden="true"><rect width="48" height="34" rx="9"/><path d="M19 9.5 L32 17 L19 24.5 z"/></svg><span><span class="video-title">7 Simple Tricks to Write Better Python Code</span><span class="video-about">Video · Sebastiaan Mathôt · starts at 16:13 · YouTube</span></span></a><p>Three minutes about <code class="literal">with</code>: why it is better than opening and closing a file yourself.</p></div></section>
+<section id="read-a-table">
+<span id="103-read-a-table"></span><h2>10.3 Read a table<a class="headerlink" href="#read-a-table" title="Link to this heading">¶</a></h2>
+<p>Most data come as a <strong>CSV</strong> file: <em>comma-separated values</em>. It is plain text. Every line is a row, with commas between the values. The first line has the names of the columns.</p>
+<figure class="datafile"><figcaption><code class="literal">stroop.csv</code><a href="data:text/plain;charset=utf-8,participant%2Ccondition%2Crt%2Ccorrect%0AP01%2Ccongruent%2C498%2Cyes%0AP01%2Cincongruent%2C634%2Cyes%0AP01%2Ccongruent%2C512%2Cyes%0AP01%2Cincongruent%2C601%2Cyes%0AP01%2Ccongruent%2C477%2Cyes%0AP01%2Cincongruent%2C655%2Cyes%0AP02%2Ccongruent%2C702%2Cyes%0AP02%2Cincongruent%2C811%2Cno%0AP02%2Ccongruent%2C%2Cyes%0AP02%2Cincongruent%2C798%2Cyes%0AP02%2Ccongruent%2C688%2Cyes%0AP02%2Cincongruent%2C2950%2Cyes%0AP03%2Ccongruent%2C455%2Cyes%0AP03%2Cincongruent%2C530%2Cyes%0AP03%2Ccongruent%2C441%2Cyes%0AP03%2Cincongruent%2CNA%2Cyes%0AP03%2Ccongruent%2C462%2Cyes%0AP03%2Cincongruent%2C548%2Cno%0AP04%2Ccongruent%2C587%2Cyes%0AP04%2Cincongruent%2C640%2Cyes%0AP04%2Ccongruent%2C601%2Cyes%0AP04%2Cincongruent%2C702%2Cno%0AP04%2Ccongruent%2C575%2Cyes%0AP04%2Cincongruent%2C668%2Cyes%0A" download="stroop.csv">Download this file</a></figcaption><pre>participant,condition,rt,correct
+P01,congruent,498,yes
+P01,incongruent,634,yes
+P01,congruent,512,yes
+P01,incongruent,601,yes
+P01,congruent,477,yes
+P01,incongruent,655,yes
+P02,congruent,702,yes
+P02,incongruent,811,no
+… (16 more lines)</pre></figure><p>Python has a module for it. <code class="docutils literal notranslate"><span class="pre">csv.DictReader</span></code> makes a dictionary of every row:</p>
+<div class="cell" data-run data-files="stroop.csv"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> csv
+
+<span class="t-k">with</span> <span class="t-b">open</span>(<span class="t-s">"stroop.csv"</span>, encoding=<span class="t-s">"utf-8"</span>, newline=<span class="t-s">""</span>) <span class="t-k">as</span> file:
+    rows = <span class="t-b">list</span>(csv.DictReader(file))
+
+<span class="t-b">print</span>(<span class="t-b">len</span>(rows), <span class="t-s">"trials"</span>)
+<span class="t-b">print</span>(rows[<span class="t-n">0</span>])
+<span class="t-b">print</span>(rows[<span class="t-n">0</span>][<span class="t-s">"rt"</span>], <span class="t-b">type</span>(rows[<span class="t-n">0</span>][<span class="t-s">"rt"</span>]))
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>24 trials
+{'participant': 'P01', 'condition': 'congruent', 'rt': '498', 'correct': 'yes'}
+498 &lt;class 'str'&gt;
+</pre></div></div><p>Now you have a list of dictionaries, exactly as in Chapter 6. Look at the last line: everything you read from a file is <strong>text</strong>, also the numbers.</p>
+<div class="box box-note docutils container">
+<p class="box-title">Why not <code class="literal">line.split(",")</code>?</p><p>That works, until somebody writes <code class="docutils literal notranslate"><span class="pre">tired,</span> <span class="pre">and</span> <span class="pre">a</span> <span class="pre">bit</span> <span class="pre">hungry</span></code> in the column with remarks. Then one value becomes two. The <code class="docutils literal notranslate"><span class="pre">csv</span></code> module knows about quotes around a value, and does it right.</p>
+</div>
+</section>
+<section id="from-text-to-clean-data">
+<span id="104-from-text-to-clean-data"></span><h2>10.4 From text to clean data<a class="headerlink" href="#from-text-to-clean-data" title="Link to this heading">¶</a></h2>
+<p>Real files have gaps. In this one a missing reaction time is sometimes empty, and sometimes <code class="docutils literal notranslate"><span class="pre">NA</span></code>. Put the cleaning in one small function:</p>
+<div class="cell" data-run data-files="stroop.csv"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> csv
+
+<span class="t-k">def</span> to_float(text):
+    <span class="t-s">"""Return text as a number, or None if it is missing."""</span>
+    <span class="t-cho">if</span> text.strip() <span class="t-rep">in</span> (<span class="t-s">""</span>, <span class="t-s">"NA"</span>):
+        <span class="t-k">return</span> <span class="t-k">None</span>
+    <span class="t-k">return</span> <span class="t-b">float</span>(text)
+
+<span class="t-k">with</span> <span class="t-b">open</span>(<span class="t-s">"stroop.csv"</span>, encoding=<span class="t-s">"utf-8"</span>, newline=<span class="t-s">""</span>) <span class="t-k">as</span> file:
+    rows = <span class="t-b">list</span>(csv.DictReader(file))
+
+good = {<span class="t-s">"congruent"</span>: [], <span class="t-s">"incongruent"</span>: []}
+missing = too_slow = <span class="t-n">0</span>
+<span class="t-rep">for</span> row <span class="t-rep">in</span> rows:
+    rt = to_float(row[<span class="t-s">"rt"</span>])
+    <span class="t-cho">if</span> rt <span class="t-k">is</span> <span class="t-k">None</span>:
+        missing += <span class="t-n">1</span>
+    <span class="t-cho">elif</span> rt &gt; <span class="t-n">2000</span>:
+        too_slow += <span class="t-n">1</span>
+    <span class="t-cho">else</span>:
+        good[row[<span class="t-s">"condition"</span>]].append(rt)
+
+<span class="t-rep">for</span> condition, rts <span class="t-rep">in</span> good.items():
+    mean = <span class="t-b">sum</span>(rts) / <span class="t-b">len</span>(rts)
+    <span class="t-b">print</span>(<span class="t-s">f"{condition:12} {mean:.0f} ms (n = {len(rts)})"</span>)
+<span class="t-b">print</span>(missing, <span class="t-s">"missing,"</span>, too_slow, <span class="t-s">"too slow"</span>)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>congruent    545 ms (n = 11)
+incongruent  659 ms (n = 10)
+2 missing, 1 too slow
+</pre></div></div><p>Always count what you leave out, and report it. If 24 trials went in and 21 are used, you must be able to say where the other 3 are.</p>
+</section>
+<section id="write-your-results">
+<span id="105-write-your-results"></span><h2>10.5 Write your results<a class="headerlink" href="#write-your-results" title="Link to this heading">¶</a></h2>
+<p>To write, open the file with <code class="docutils literal notranslate"><span class="pre">&quot;w&quot;</span></code> (write).</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>results = [(<span class="t-s">"P01"</span>, <span class="t-n">495.7</span>, <span class="t-n">630.0</span>), (<span class="t-s">"P03"</span>, <span class="t-n">452.7</span>, <span class="t-n">539.0</span>)]
+
+<span class="t-k">with</span> <span class="t-b">open</span>(<span class="t-s">"summary.csv"</span>, <span class="t-s">"w"</span>, encoding=<span class="t-s">"utf-8"</span>) <span class="t-k">as</span> file:
+    file.write(<span class="t-s">"participant,congruent,incongruent\n"</span>)
+    <span class="t-rep">for</span> code, congruent, incongruent <span class="t-rep">in</span> results:
+        file.write(<span class="t-s">f"{code},{congruent},{incongruent}\n"</span>)
+
+<span class="t-c"># look at the result</span>
+<span class="t-k">with</span> <span class="t-b">open</span>(<span class="t-s">"summary.csv"</span>, encoding=<span class="t-s">"utf-8"</span>) <span class="t-k">as</span> file:
+    <span class="t-b">print</span>(file.read())
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>participant,congruent,incongruent
+P01,495.7,630.0
+P03,452.7,539.0
+
+</pre></div></div><p><code class="docutils literal notranslate"><span class="pre">write</span></code> does not add a new line. You have to write <code class="docutils literal notranslate"><span class="pre">\n</span></code> yourself. (Can one of your values contain a comma? Then use <code class="docutils literal notranslate"><span class="pre">csv.writer</span></code> or <code class="docutils literal notranslate"><span class="pre">csv.DictWriter</span></code>.)</p>
+<div class="box box-watchout docutils container">
+<p class="box-title"><code class="literal">"w"</code> empties the file first</p><p>If <code class="docutils literal notranslate"><span class="pre">summary.csv</span></code> already exists, the old one is gone, without a question. So never give your result the name of your data. Use <code class="docutils literal notranslate"><span class="pre">&quot;a&quot;</span></code> (append) to add lines at the end of an existing file.</p>
+</div>
+<div class="quiz"><span class="kicker">Check yourself</span><p>You run the program above twice. How many lines are in <code class="literal">summary.csv</code>?</p><ul><li><button type="button" data-right="1"><span class="mark" aria-hidden="true"></span><span>3</span></button><p class="why" hidden>Right. <code class="literal">"w"</code> starts with an empty file every time. One line with names, two with results.</p></li><li><button type="button" data-right="0"><span class="mark" aria-hidden="true"></span><span>6</span></button><p class="why" hidden>That would happen with <code class="literal">"a"</code>, which adds lines to what is already there.</p></li><li><button type="button" data-right="0"><span class="mark" aria-hidden="true"></span><span>None, you get an error</span></button><p class="why" hidden>Python does not complain. It just replaces the file.</p></li></ul><p class="sr" role="status"></p></div></section>
+<section id="a-folder-full-of-files">
+<span id="106-a-folder-full-of-files"></span><h2>10.6 A folder full of files<a class="headerlink" href="#a-folder-full-of-files" title="Link to this heading">¶</a></h2>
+<p>Many experiments make one file per participant. With <strong><code class="docutils literal notranslate"><span class="pre">pathlib</span></code></strong> you go through all of them. <code class="docutils literal notranslate"><span class="pre">glob</span></code> finds all files that fit a pattern; the <code class="docutils literal notranslate"><span class="pre">*</span></code> stands for anything.</p>
+<script type="application/json" class="file" data-name="data/P01.csv">"trial,rt\n1,514\n2,560\n3,473\n4,550\n5,500\n"</script><script type="application/json" class="file" data-name="data/P02.csv">"trial,rt\n1,630\n2,716\n3,646\n4,638\n5,669\n"</script><script type="application/json" class="file" data-name="data/P03.csv">"trial,rt\n1,500\n2,454\n3,479\n4,416\n5,440\n"</script><div class="cell" data-run data-files="data/P01.csv data/P02.csv data/P03.csv"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> csv
+<span class="t-k">from</span> pathlib <span class="t-k">import</span> Path
+
+<span class="t-rep">for</span> path <span class="t-rep">in</span> <span class="t-b">sorted</span>(Path(<span class="t-s">"data"</span>).glob(<span class="t-s">"P*.csv"</span>)):
+    <span class="t-k">with</span> <span class="t-b">open</span>(path, encoding=<span class="t-s">"utf-8"</span>, newline=<span class="t-s">""</span>) <span class="t-k">as</span> file:
+        rts = [<span class="t-b">float</span>(row[<span class="t-s">"rt"</span>]) <span class="t-rep">for</span> row <span class="t-rep">in</span> csv.DictReader(file)]
+    <span class="t-b">print</span>(<span class="t-s">f"{path.stem}: {sum(rts) / len(rts):.1f} ms"</span>)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>P01: 519.4 ms
+P02: 659.8 ms
+P03: 457.8 ms
+</pre></div></div><p>With three participants or three hundred, the program is the same.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Write</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Path(&quot;data&quot;)</span> <span class="pre">/</span> <span class="pre">&quot;P01.csv&quot;</span></code></p></td>
+<td><p>puts a path together</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">path.name</span></code>, <code class="docutils literal notranslate"><span class="pre">path.stem</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P01.csv</span></code>, and without the end: <code class="docutils literal notranslate"><span class="pre">P01</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">path.exists()</span></code></p></td>
+<td><p>is it there?</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Path(&quot;figures&quot;).mkdir(exist_ok=True)</span></code></p></td>
+<td><p>make a folder, if there is none yet</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">path.read_text(encoding=&quot;utf-8&quot;)</span></code></p></td>
+<td><p>the whole file as one text</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="good-habits">
+<span id="107-good-habits"></span><h2>10.7 Good habits<a class="headerlink" href="#good-habits" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Never change the raw data.</strong> Keep the original files as they are. Let your program read them and write a <em>new</em> file. If you made a mistake, you can always go back.</p></li>
+<li><p><strong>Be careful with Excel.</strong> It changes values without asking. <code class="docutils literal notranslate"><span class="pre">MARCH1</span></code> is the name of a gene, but Excel makes a date of it. In 2016 researchers checked thousands of published tables: about one in five papers with gene lists in Excel had such mistakes [1]. The same happens with codes such as <code class="docutils literal notranslate"><span class="pre">3-4</span></code> and <code class="docutils literal notranslate"><span class="pre">007</span></code>.</p></li>
+<li><p><strong>Protect your participants.</strong> Use codes, not names. Keep the list that connects names and codes somewhere else, and never in the folder that you share.</p></li>
+<li><p><strong>Use clear names.</strong> <code class="docutils literal notranslate"><span class="pre">stroop_2027-02-12_P01.csv</span></code> sorts itself. <code class="docutils literal notranslate"><span class="pre">data_final_NEW(2).csv</span></code> does not.</p></li>
+</ul>
+</section>
+<section id="when-it-goes-wrong">
+<span id="108-when-it-goes-wrong"></span><h2>10.8 When it goes wrong<a class="headerlink" href="#when-it-goes-wrong" title="Link to this heading">¶</a></h2>
+<div class="errors"><div class="err"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-b">open</span>(<span class="t-s">"results/summary.csv"</span>, <span class="t-s">"w"</span>, encoding=<span class="t-s">"utf-8"</span>)
+</code></pre></div><p class="err-msg">FileNotFoundError: [Errno 2] No such file or directory: 'results/summary.csv'</p><p><strong>What it means.</strong> Python makes the file, but not the folder around it. There is no folder <code class="literal">results</code>.</p><p><strong>What to do.</strong> First <code class="literal">Path("results").mkdir(exist_ok=True)</code>.</p></div><div class="err"><div class="ed"><pre class="hl" tabindex="0"><code>row = {<span class="t-s">"participant"</span>: <span class="t-s">"P01"</span>, <span class="t-s">"rt"</span>: <span class="t-s">"498"</span>}
+row[<span class="t-s">"RT"</span>]
+</code></pre></div><p class="err-msg">KeyError: 'RT'</p><p><strong>What it means.</strong> There is no column with exactly this name. Capitals and spaces matter.</p><p><strong>What to do.</strong> Print <code class="literal">row.keys()</code>. Do you see <code class="literal">\ufeff</code> in the first name? Open the file with <code class="literal">encoding="utf-8-sig"</code>.</p></div><div class="err"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-b">float</span>(<span class="t-s">""</span>)
+</code></pre></div><p class="err-msg">ValueError: could not convert string to float: ''</p><p><strong>What it means.</strong> The value is missing in the file.</p><p><strong>What to do.</strong> Use a function such as <code class="literal">to_float</code> of section 10.4.</p></div><div class="err"><div class="ed"><pre class="hl" tabindex="0"><code>file = <span class="t-b">open</span>(<span class="t-s">"new.txt"</span>, <span class="t-s">"w"</span>, encoding=<span class="t-s">"utf-8"</span>)
+file.write(<span class="t-n">512</span>)
+</code></pre></div><p class="err-msg">TypeError: write() argument must be str, not int</p><p><strong>What it means.</strong> You can only write text.</p><p><strong>What to do.</strong> Make text of it: <code class="literal">file.write(f"{512}\n")</code>.</p></div></div><p>Do you get a <code class="docutils literal notranslate"><span class="pre">PermissionError</span></code> on Windows? Then the file is probably still open in Excel. Close it there.</p>
+</section>
+<section id="files-from-other-computers">
+<span id="109--files-from-other-computers"></span><h2>10.9 <span class="badge badge-star" title="Intermediate and Advanced">★</span> Files from other computers<a class="headerlink" href="#files-from-other-computers" title="Link to this heading">¶</a></h2>
+<p>A Dutch or German Excel uses a comma in decimal numbers. So it cannot use a comma between the values as well, and takes a semicolon:</p>
+<figure class="datafile"><figcaption><code class="literal">dutch.csv</code><a href="data:text/plain;charset=utf-8,deelnemer%3Bleeftijd%3Bscore%0AP01%3B21%3B7%2C5%0AP02%3B24%3B6%2C0%0AP03%3B19%3B8%2C5%0A" download="dutch.csv">Download this file</a></figcaption><pre>deelnemer;leeftijd;score
+P01;21;7,5
+P02;24;6,0
+P03;19;8,5</pre></figure><script type="application/json" class="file" data-name="dutch.csv">"deelnemer;leeftijd;score\nP01;21;7,5\nP02;24;6,0\nP03;19;8,5\n"</script><div class="cell" data-run data-files="dutch.csv"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> csv
+
+<span class="t-k">with</span> <span class="t-b">open</span>(<span class="t-s">"dutch.csv"</span>, encoding=<span class="t-s">"utf-8-sig"</span>, newline=<span class="t-s">""</span>) <span class="t-k">as</span> file:
+    rows = <span class="t-b">list</span>(csv.DictReader(file, delimiter=<span class="t-s">";"</span>))
+
+scores = [<span class="t-b">float</span>(row[<span class="t-s">"score"</span>].replace(<span class="t-s">","</span>, <span class="t-s">"."</span>)) <span class="t-rep">for</span> row <span class="t-rep">in</span> rows]
+<span class="t-b">print</span>(scores)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>[7.5, 6.0, 8.5]
+</pre></div></div><p><code class="docutils literal notranslate"><span class="pre">utf-8-sig</span></code> is for files from Excel. They often start with an invisible mark, and this encoding removes it. It also works for files without the mark.</p>
+<div class="video"><a href="https://www.youtube.com/watch?v=CxeP1dQi9rg" target="_blank" rel="noopener"><svg viewBox="0 0 48 34" aria-hidden="true"><rect width="48" height="34" rx="9"/><path d="M19 9.5 L32 17 L19 24.5 z"/></svg><span><span class="video-title">Character encoding in Python made easy</span><span class="video-about">Video · Sebastiaan Mathôt · 15 minutes · YouTube</span></span></a><p><span class="badge badge-star" title="Intermediate and Advanced">★</span> Why does <code class="literal">é</code> sometimes become <code class="literal">Ã©</code>? All about encoding.</p></div></section>
+<section id="excel-files">
+<span id="1010--excel-files"></span><h2>10.10 <span class="badge badge-star" title="Intermediate and Advanced">★</span> Excel files<a class="headerlink" href="#excel-files" title="Link to this heading">¶</a></h2>
+<p>An Excel file is not plain text, so <code class="docutils literal notranslate"><span class="pre">open</span></code> does not help. The package <code class="docutils literal notranslate"><span class="pre">openpyxl</span></code> reads and writes it. It is part of Anaconda.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">from</span> openpyxl <span class="t-k">import</span> Workbook, load_workbook
+
+book = Workbook()                      <span class="t-c"># make a small file first</span>
+sheet = book.active
+<span class="t-rep">for</span> line <span class="t-rep">in</span> [(<span class="t-s">"participant"</span>, <span class="t-s">"age"</span>), (<span class="t-s">"P01"</span>, <span class="t-n">21</span>), (<span class="t-s">"P02"</span>, <span class="t-n">24</span>)]:
+    sheet.append(line)
+book.save(<span class="t-s">"participants.xlsx"</span>)
+
+sheet = load_workbook(<span class="t-s">"participants.xlsx"</span>).active
+lines = <span class="t-b">list</span>(sheet.iter_rows(values_only=<span class="t-k">True</span>))
+names = lines[<span class="t-n">0</span>]
+people = [<span class="t-b">dict</span>(<span class="t-b">zip</span>(names, line)) <span class="t-rep">for</span> line <span class="t-rep">in</span> lines[<span class="t-n">1</span>:]]
+<span class="t-b">print</span>(people)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>[{'participant': 'P01', 'age': 21}, {'participant': 'P02', 'age': 24}]
+</pre></div></div><p>Here numbers <em>are</em> numbers, and an empty cell is <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</section>
+<section id="tables-with-pandas">
+<span id="1011--tables-with-pandas"></span><h2>10.11 <span class="badge badge-star2" title="Advanced">★★</span> Tables with pandas<a class="headerlink" href="#tables-with-pandas" title="Link to this heading">¶</a></h2>
+<p>In research you will often use <strong>pandas</strong>: a package for tables. A table is called a <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code>. Now that you know how to do it by hand, you will understand what it does for you.</p>
+<div class="cell" data-run data-files="stroop.csv"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> pandas <span class="t-k">as</span> pd
+
+data = pd.read_csv(<span class="t-s">"stroop.csv"</span>)       <span class="t-c"># empty and NA become NaN</span>
+<span class="t-b">print</span>(data.shape, data[<span class="t-s">"rt"</span>].isna().<span class="t-b">sum</span>(), <span class="t-s">"missing"</span>)
+
+good = data[data[<span class="t-s">"rt"</span>] &lt; <span class="t-n">2000</span>]
+table = good.pivot_table(index=<span class="t-s">"participant"</span>, columns=<span class="t-s">"condition"</span>,
+                         values=<span class="t-s">"rt"</span>, aggfunc=<span class="t-s">"mean"</span>)
+table[<span class="t-s">"effect"</span>] = table[<span class="t-s">"incongruent"</span>] - table[<span class="t-s">"congruent"</span>]
+<span class="t-b">print</span>(table.<span class="t-b">round</span>(<span class="t-n">1</span>))
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>(24, 4) 2 missing
+condition    congruent  incongruent  effect
+participant                                
+P01              495.7        630.0   134.3
+P02              695.0        804.5   109.5
+P03              452.7        539.0    86.3
+P04              587.7        670.0    82.3
+</pre></div></div><p><code class="docutils literal notranslate"><span class="pre">pivot_table</span></code> goes from <em>long</em> to <em>wide</em>. The file has one row per trial. The result has one row per person.</p>
+<figure class="drawing"><div class="drawing-in"><svg role="img" aria-label="On the left a long table with one line for every measurement: id, moment, score. On the right a wide table with one line per person, with the columns before and after." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 234" width="750" height="234"><defs><marker id="long_wide-i" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--ink-2)"/></marker><marker id="long_wide-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--rep)"/></marker><marker id="long_wide-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--cho)"/></marker></defs><text x="150" y="22" font-size="16" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--font-stack)" xml:space="preserve" >long: one line per measurement</text><text x="576" y="22" font-size="16" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--font-stack)" xml:space="preserve" >wide: one line per person</text><rect x="20" y="40" width="70" height="36" fill="var(--panel)" stroke="var(--line)" stroke-width="1.6"/><text x="55.0" y="64" font-size="15.5" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--font-stack--monospace)" xml:space="preserve" >id</text><rect x="90" y="40" width="110" height="36" fill="var(--panel)" stroke="var(--line)" stroke-width="1.6"/><text x="145.0" y="64" font-size="15.5" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--font-stack--monospace)" xml:space="preserve" >moment</text><rect x="200" y="40" width="80" height="36" fill="var(--panel)" stroke="var(--line)" stroke-width="1.6"/><text x="240.0" y="64" font-size="15.5" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--font-stack--monospace)" xml:space="preserve" >score</text><rect x="20" y="76" width="70" height="36" fill="var(--rep-soft)" stroke="var(--line)" stroke-width="1.6"/><text x="55.0" y="100" font-size="15.5" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >P1</text><rect x="90" y="76" width="110" height="36" fill="var(--rep-soft)" stroke="var(--line)" stroke-width="1.6"/><text x="145.0" y="100" font-size="15.5" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >before</text><rect x="200" y="76" width="80" height="36" fill="var(--rep-soft)" stroke="var(--line)" stroke-width="1.6"/><text x="240.0" y="100" font-size="15.5" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >14</text><rect x="20" y="112" width="70" height="36" fill="var(--rep-soft)" stroke="var(--line)" stroke-width="1.6"/><text x="55.0" y="136" font-size="15.5" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >P1</text><rect x="90" y="112" width="110" height="36" fill="var(--rep-soft)" stroke="var(--line)" stroke-width="1.6"/><text x="145.0" y="136" font-size="15.5" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >after</text><rect x="200" y="112" width="80" height="36" fill="var(--rep-soft)" stroke="var(--line)" stroke-width="1.6"/><text x="240.0" y="136" font-size="15.5" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >9</text><rect x="20" y="148" width="70" height="36" fill="var(--cho-soft)" stroke="var(--line)" stroke-width="1.6"/><text x="55.0" y="172" font-size="15.5" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >P2</text><rect x="90" y="148" width="110" height="36" fill="var(--cho-soft)" stroke="var(--line)" stroke-width="1.6"/><text x="145.0" y="172" font-size="15.5" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >before</text><rect x="200" y="148" width="80" height="36" fill="var(--cho-soft)" stroke="var(--line)" stroke-width="1.6"/><text x="240.0" y="172" font-size="15.5" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >21</text><rect x="20" y="184" width="70" height="36" fill="var(--cho-soft)" stroke="var(--line)" stroke-width="1.6"/><text x="55.0" y="208" font-size="15.5" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >P2</text><rect x="90" y="184" width="110" height="36" fill="var(--cho-soft)" stroke="var(--line)" stroke-width="1.6"/><text x="145.0" y="208" font-size="15.5" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >after</text><rect x="200" y="184" width="80" height="36" fill="var(--cho-soft)" stroke="var(--line)" stroke-width="1.6"/><text x="240.0" y="208" font-size="15.5" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >20</text><path d="M304 130 H404" fill="none" stroke="var(--ink-2)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#long_wide-i)"/><rect x="430" y="76" width="70" height="36" fill="var(--panel)" stroke="var(--line)" stroke-width="1.6"/><text x="465.0" y="100" font-size="15.5" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--font-stack--monospace)" xml:space="preserve" >id</text><rect x="500" y="76" width="110" height="36" fill="var(--panel)" stroke="var(--line)" stroke-width="1.6"/><text x="555.0" y="100" font-size="15.5" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--font-stack--monospace)" xml:space="preserve" >before</text><rect x="610" y="76" width="110" height="36" fill="var(--panel)" stroke="var(--line)" stroke-width="1.6"/><text x="665.0" y="100" font-size="15.5" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--font-stack--monospace)" xml:space="preserve" >after</text><rect x="430" y="112" width="70" height="36" fill="var(--rep-soft)" stroke="var(--line)" stroke-width="1.6"/><text x="465.0" y="136" font-size="15.5" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >P1</text><rect x="500" y="112" width="110" height="36" fill="var(--rep-soft)" stroke="var(--line)" stroke-width="1.6"/><text x="555.0" y="136" font-size="15.5" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >14</text><rect x="610" y="112" width="110" height="36" fill="var(--rep-soft)" stroke="var(--line)" stroke-width="1.6"/><text x="665.0" y="136" font-size="15.5" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >9</text><rect x="430" y="148" width="70" height="36" fill="var(--cho-soft)" stroke="var(--line)" stroke-width="1.6"/><text x="465.0" y="172" font-size="15.5" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >P2</text><rect x="500" y="148" width="110" height="36" fill="var(--cho-soft)" stroke="var(--line)" stroke-width="1.6"/><text x="555.0" y="172" font-size="15.5" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >21</text><rect x="610" y="148" width="110" height="36" fill="var(--cho-soft)" stroke="var(--line)" stroke-width="1.6"/><text x="665.0" y="172" font-size="15.5" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >20</text></svg></div></figure><div class="video"><a href="https://www.youtube.com/watch?v=AdfdY4zGiEk" target="_blank" rel="noopener"><svg viewBox="0 0 48 34" aria-hidden="true"><rect width="48" height="34" rx="9"/><path d="M19 9.5 L32 17 L19 24.5 z"/></svg><span><span class="video-title">Reading csv, tsv, and xlsx files with Python</span><span class="video-about">Video · Sebastiaan Mathôt · 7 minutes · YouTube</span></span></a><p><span class="badge badge-star2" title="Advanced">★★</span> Reading csv and Excel files, with pandas and with Sebastiaan's own package DataMatrix. The <a href="https://www.youtube.com/watch?v=lRerVytOQLU">second part</a> is about writing them.</p></div></section>
+<section id="from-notebook-to-script">
+<span id="1012--from-notebook-to-script"></span><h2>10.12 <span class="badge badge-star2" title="Advanced">★★</span> From notebook to script<a class="headerlink" href="#from-notebook-to-script" title="Link to this heading">¶</a></h2>
+<p>A notebook is good for exploring. A finished analysis is better as a <strong>script</strong>: a file with the name <code class="docutils literal notranslate"><span class="pre">analysis.py</span></code> that runs from top to bottom. Give it one function <code class="docutils literal notranslate"><span class="pre">main</span></code>, and it can be read like a table of contents:</p>
+<div class="cell" data-run data-files="stroop.csv"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> csv
+<span class="t-k">from</span> pathlib <span class="t-k">import</span> Path
+
+<span class="t-k">def</span> read_rows(path):
+    <span class="t-s">"""Return the rows of a csv file as dictionaries."""</span>
+    <span class="t-k">with</span> <span class="t-b">open</span>(path, encoding=<span class="t-s">"utf-8"</span>, newline=<span class="t-s">""</span>) <span class="t-k">as</span> file:
+        <span class="t-k">return</span> <span class="t-b">list</span>(csv.DictReader(file))
+
+<span class="t-k">def</span> to_float(text):
+    <span class="t-s">"""Return text as a number, or None if that is not possible."""</span>
+    <span class="t-k">try</span>:
+        <span class="t-k">return</span> <span class="t-b">float</span>(text)
+    <span class="t-k">except</span> ValueError:
+        <span class="t-k">return</span> <span class="t-k">None</span>
+
+<span class="t-k">def</span> main():
+    rows = read_rows(Path(<span class="t-s">"stroop.csv"</span>))
+    rts = [to_float(row[<span class="t-s">"rt"</span>]) <span class="t-rep">for</span> row <span class="t-rep">in</span> rows]
+    <span class="t-b">print</span>(<span class="t-s">f"{len(rts)} trials, {rts.count(None)} without a value"</span>)
+
+<span class="t-cho">if</span> __name__ == <span class="t-s">"__main__"</span>:
+    main()
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>24 trials, 2 without a value
+</pre></div></div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">try</span></code> and <code class="docutils literal notranslate"><span class="pre">except</span></code> say: try this, and if you get <em>this</em> error, do something else. Name the error (<code class="docutils literal notranslate"><span class="pre">ValueError</span></code>). Without a name you also hide mistakes that you did not expect.</p></li>
+<li><p>The last two lines mean: run <code class="docutils literal notranslate"><span class="pre">main</span></code> only if this file is started directly. If another file imports it, you can use the functions without running everything.</p></li>
+</ul>
+<div class="video"><a href="https://www.youtube.com/watch?v=b0PAVVchc7c" target="_blank" rel="noopener"><svg viewBox="0 0 48 34" aria-hidden="true"><rect width="48" height="34" rx="9"/><path d="M19 9.5 L32 17 L19 24.5 z"/></svg><span><span class="video-title">Python tricks: All there is to know about Exceptions</span><span class="video-about">Video · Sebastiaan Mathôt · 18 minutes · YouTube</span></span></a><p><span class="badge badge-star2" title="Advanced">★★</span> Everything about errors: <code class="literal">try</code>, <code class="literal">except</code>, <code class="literal">else</code>, <code class="literal">finally</code>, and how to raise an error yourself.</p></div><div class="video"><a href="https://www.youtube.com/watch?v=AyAr3KFj1AE" target="_blank" rel="noopener"><svg viewBox="0 0 48 34" aria-hidden="true"><rect width="48" height="34" rx="9"/><path d="M19 9.5 L32 17 L19 24.5 z"/></svg><span><span class="video-title">Building a Python module [PythonLiveLessons #2]</span><span class="video-about">Video · Sebastiaan Mathôt · 27 minutes · YouTube</span></span></a><p><span class="badge badge-star2" title="Advanced">★★</span> A live lesson: a loose piece of code becomes a module that others can use.</p></div></section>
+<section id="in-short">
+<span id="1013-in-short"></span><h2>10.13 In short<a class="headerlink" href="#in-short" title="Link to this heading">¶</a></h2>
+<div class="patterns wide"><div class="pattern p-rep"><div><h4>Read line by line</h4><p><code class="literal">with</code> closes the file for you.</p></div><pre class="hl"><code><span class="t-k">with</span> <span class="t-b">open</span>(<span class="t-s">"notes.txt"</span>, encoding=<span class="t-s">"utf-8"</span>) <span class="t-k">as</span> file:
+    <span class="t-rep">for</span> line <span class="t-rep">in</span> file:
+        <span class="t-b">print</span>(line.strip())</code></pre></div><div class="pattern p-any"><div><h4>Read a table</h4><p>A list of dictionaries. All values are text.</p></div><pre class="hl"><code><span class="t-k">with</span> <span class="t-b">open</span>(<span class="t-s">"data.csv"</span>, encoding=<span class="t-s">"utf-8"</span>, newline=<span class="t-s">""</span>) <span class="t-k">as</span> file:
+    rows = <span class="t-b">list</span>(csv.DictReader(file))</code></pre></div><div class="pattern p-rep"><div><h4>Write a table</h4><p>One line per row, with <code class="literal">\n</code>.</p></div><pre class="hl"><code><span class="t-k">with</span> <span class="t-b">open</span>(<span class="t-s">"summary.csv"</span>, <span class="t-s">"w"</span>, encoding=<span class="t-s">"utf-8"</span>) <span class="t-k">as</span> file:
+    file.write(<span class="t-s">"participant,mean\n"</span>)
+    <span class="t-rep">for</span> code, mean <span class="t-rep">in</span> results:
+        file.write(<span class="t-s">f"{code},{mean}\n"</span>)</code></pre></div><div class="pattern p-rep"><div><h4>All files in a folder</h4><p>In a fixed order.</p></div><pre class="hl"><code><span class="t-rep">for</span> path <span class="t-rep">in</span> <span class="t-b">sorted</span>(Path(<span class="t-s">"data"</span>).glob(<span class="t-s">"*.csv"</span>)):
+    <span class="t-b">print</span>(path.stem)</code></pre></div></div><p><strong>Words to know</strong></p>
+<dl class="simple myst">
+<dt>Working directory</dt><dd><p>The folder where Python looks for files.</p>
+</dd>
+<dt>Path</dt><dd><p>The way from the working directory to a file.</p>
+</dd>
+<dt>CSV</dt><dd><p>A text file with a table: one line per row, commas between the values.</p>
+</dd>
+<dt>Encoding</dt><dd><p>The way letters are stored in a file. Use UTF-8.</p>
+</dd>
+<dt>Raw data</dt><dd><p>The data as they were collected. Never change them.</p>
+</dd>
+<dt>Long, wide</dt><dd><p>One row per measurement; one row per person.</p>
+</dd>
+<dt>Script</dt><dd><p>A program in a <code class="docutils literal notranslate"><span class="pre">.py</span></code> file that runs from top to bottom.</p>
+</dd>
+</dl>
+</section>
+<section id="exercises">
+<span id="1014-exercises"></span><h2>10.14 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">¶</a></h2>
+<p>The files are already there when you run your program.</p>
+<div class="exercise lv-core docutils container" id="ex-countlines">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 10.1</span> <strong>How many comments?</strong></p><p>Read <code class="docutils literal notranslate"><span class="pre">comments.txt</span></code>. Make a list <code class="docutils literal notranslate"><span class="pre">lines</span></code> with all lines, without the new line at the end.</p>
+<div class="cell starter" data-run data-files="comments.txt"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-c"># your code here</span>
+</code></pre></div></div><div class="check" hidden data-check="assert len(lines) == 3, &quot;The file has three lines.&quot;
+assert lines[0] == &quot;P01: The task was fun.&quot;, &quot;Remove the `\\n` with `.strip()`.&quot;
+assert lines[1].endswith(&quot;café.&quot;), &quot;Open the file with `encoding=\&quot;utf-8\&quot;`.&quot;"></div><details class="hint"><summary>Hint 1</summary><p>An empty list, <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">open(...)</span></code>, a loop over the file, and <code class="docutils literal notranslate"><span class="pre">append</span></code>.</p>
+</details></div>
+<div class="exercise lv-core docutils container" id="ex-countcorrect">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 10.2</span> <strong>Correct or not?</strong></p><p>Read <code class="docutils literal notranslate"><span class="pre">stroop.csv</span></code> with <code class="docutils literal notranslate"><span class="pre">csv.DictReader</span></code>. Count how many trials are correct (<code class="docutils literal notranslate"><span class="pre">yes</span></code>), and store it in <code class="docutils literal notranslate"><span class="pre">n_correct</span></code>. Store the percentage in <code class="docutils literal notranslate"><span class="pre">percentage</span></code>.</p>
+<div class="cell starter" data-run data-files="stroop.csv"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> csv
+</code></pre></div></div><div class="check" hidden data-check="assert n_correct == 21, &quot;There are 21 correct trials.&quot;
+assert abs(percentage - 87.5) &lt; 1e-9, &quot;21 of the 24 trials is 87.5%.&quot;"></div></div>
+<div class="exercise lv-core docutils container" id="ex-findgaps">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 10.3</span> <strong>Where are the gaps?</strong></p><p>Which participants have a missing reaction time in <code class="docutils literal notranslate"><span class="pre">stroop.csv</span></code>? A missing value is empty or <code class="docutils literal notranslate"><span class="pre">NA</span></code>. Make a list <code class="docutils literal notranslate"><span class="pre">codes</span></code>, in the order of the file.</p>
+<div class="cell starter" data-run data-files="stroop.csv"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> csv
+</code></pre></div></div><div class="check" hidden data-check="assert codes == [&quot;P02&quot;, &quot;P03&quot;], &quot;Two participants have a missing value: one is empty, one is NA.&quot;"></div></div>
+<div class="exercise lv-core docutils container" id="ex-writescores">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 10.4</span> <strong>Write it down</strong></p><p>Write these scores to a file <code class="docutils literal notranslate"><span class="pre">scores.csv</span></code>. The first line contains the names <code class="docutils literal notranslate"><span class="pre">participant,score</span></code>. Then one line for every participant.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code>scores = {<span class="t-s">"P01"</span>: <span class="t-n">18</span>, <span class="t-s">"P02"</span>: <span class="t-n">27</span>, <span class="t-s">"P03"</span>: <span class="t-n">9</span>}
+</code></pre></div></div><div class="check" hidden data-check="from pathlib import Path
+assert Path(&quot;scores.csv&quot;).exists(), &quot;There is no file `scores.csv`.&quot;
+text = Path(&quot;scores.csv&quot;).read_text(encoding=&quot;utf-8&quot;)
+assert text.splitlines()[0] == &quot;participant,score&quot;, &quot;The first line should be `participant,score`.&quot;
+assert text.splitlines()[1:] == [&quot;P01,18&quot;, &quot;P02,27&quot;, &quot;P03,9&quot;], &quot;After that you need one line per participant, such as `P01,18`. Did you write `\\n`?&quot;"></div></div>
+<div class="exercise lv-core docutils container" id="ex-repair10">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 10.5</span> <strong>Repair it</strong></p><p>This program should print the mean of <code class="docutils literal notranslate"><span class="pre">data/P01.csv</span></code>. There are three mistakes.</p>
+<div class="cell starter" data-run data-files="data/P01.csv"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> csv
+
+<span class="t-k">with</span> <span class="t-b">open</span>(<span class="t-s">"P01.csv"</span>, encoding=<span class="t-s">"utf-8"</span>, newline=<span class="t-s">""</span>) <span class="t-k">as</span> file:
+    rows = <span class="t-b">list</span>(csv.DictReader(file))
+
+total = <span class="t-n">0</span>
+<span class="t-rep">for</span> row <span class="t-rep">in</span> rows:
+    total += row[<span class="t-s">"RT"</span>]
+<span class="t-b">print</span>(total / <span class="t-b">len</span>(rows))
+</code></pre></div></div><div class="expect" data-expect="519.4"><span class="out-label">Your output should be</span><pre>519.4</pre></div><details class="hint"><summary>Hint 1</summary><p>Where is the file? What is the exact name of the column? And what is the type of a value from a file?</p>
+</details></div>
+<div class="exercise lv-star docutils container" id="ex-combine">
+<p class="ex-head"><span class="badge badge-star" title="Intermediate and Advanced">★</span><span class="ex-no">Exercise 10.6</span> <strong>Put them together</strong></p><p>Read all files in the folder <code class="docutils literal notranslate"><span class="pre">data</span></code>. Write one file <code class="docutils literal notranslate"><span class="pre">all.csv</span></code> with the columns <code class="docutils literal notranslate"><span class="pre">participant,trial,rt</span></code>. The participant is in the name of the file.</p>
+<div class="cell starter" data-run data-files="data/P01.csv data/P02.csv data/P03.csv"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> csv
+<span class="t-k">from</span> pathlib <span class="t-k">import</span> Path
+</code></pre></div></div><div class="check" hidden data-check="import csv
+from pathlib import Path
+with open(&quot;all.csv&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+    made = list(csv.DictReader(f))
+assert len(made) == 15, &quot;Three participants with five trials make 15 rows.&quot;
+assert list(made[0]) == [&quot;participant&quot;, &quot;trial&quot;, &quot;rt&quot;], &quot;The columns should be participant, trial and rt.&quot;
+assert {r[&quot;participant&quot;] for r in made} == {&quot;P01&quot;, &quot;P02&quot;, &quot;P03&quot;}, &quot;Use `path.stem` for the participant.&quot;
+assert sum(int(r[&quot;rt&quot;]) for r in made) == 8185, &quot;The reaction times are not complete.&quot;"></div></div>
+<div class="exercise lv-star docutils container" id="ex-remarks">
+<p class="ex-head"><span class="badge badge-star" title="Intermediate and Advanced">★</span><span class="ex-no">Exercise 10.7</span> <strong>Commas inside values</strong></p><p>In <code class="docutils literal notranslate"><span class="pre">remarks.csv</span></code> some remarks contain a comma, or quotes. Read it with <code class="docutils literal notranslate"><span class="pre">csv</span></code>, and make a dictionary <code class="docutils literal notranslate"><span class="pre">remarks</span></code> with the code as key. Then look at what goes wrong with <code class="docutils literal notranslate"><span class="pre">line.split(&quot;,&quot;)</span></code>.</p>
+<script type="application/json" class="file" data-name="remarks.csv">"participant,remark\nP01,fine\nP02,\"tired, and a bit hungry\"\nP03,\"She said \"\"never again\"\"\"\n"</script><div class="cell starter" data-run data-files="remarks.csv"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> csv
+</code></pre></div></div><div class="check" hidden data-check="assert remarks[&quot;P02&quot;] == &quot;tired, and a bit hungry&quot;, &quot;The remark of P02 should be complete.&quot;
+assert remarks[&quot;P03&quot;] == &#x27;She said &quot;never again&quot;&#x27;, &quot;The csv module also understands quotes inside a value.&quot;"></div></div>
+<div class="exercise lv-star docutils container" id="ex-problemlog">
+<p class="ex-head"><span class="badge badge-star" title="Intermediate and Advanced">★</span><span class="ex-no">Exercise 10.8</span> <strong>A log of problems</strong></p><p>Write <code class="docutils literal notranslate"><span class="pre">problems.txt</span></code> with one line for every strange trial in <code class="docutils literal notranslate"><span class="pre">stroop.csv</span></code>. A missing RT gives <code class="docutils literal notranslate"><span class="pre">row</span> <span class="pre">9:</span> <span class="pre">missing</span></code>, an RT above 2000 gives <code class="docutils literal notranslate"><span class="pre">row</span> <span class="pre">12:</span> <span class="pre">too</span> <span class="pre">slow</span> <span class="pre">(2950)</span></code>. The first line of data is row 1. Start the file with the line <code class="docutils literal notranslate"><span class="pre">Checked:</span> <span class="pre">24</span> <span class="pre">rows</span></code>.</p>
+<div class="cell starter" data-run data-files="stroop.csv"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> csv
+</code></pre></div></div><div class="check" hidden data-check="from pathlib import Path
+made = Path(&quot;problems.txt&quot;).read_text(encoding=&quot;utf-8&quot;).splitlines()
+assert made[0] == &quot;Checked: 24 rows&quot;, &quot;The first line should be `Checked: 24 rows`.&quot;
+assert made[1:] == [&quot;row 9: missing&quot;, &quot;row 12: too slow (2950)&quot;, &quot;row 16: missing&quot;], &quot;There are three problems: in row 9, 12 and 16.&quot;"></div><details class="hint"><summary>Hint 1</summary><p><code class="docutils literal notranslate"><span class="pre">enumerate(rows,</span> <span class="pre">start=1)</span></code> gives you the number of the row.</p>
+</details></div>
+<div class="exercise lv-star2 docutils container" id="ex-pandasmean">
+<p class="ex-head"><span class="badge badge-star2" title="Advanced">★★</span><span class="ex-no">Exercise 10.9</span> <strong>The same with pandas</strong></p><p>Calculate the mean RT per condition with pandas, from <code class="docutils literal notranslate"><span class="pre">stroop.csv</span></code>. Leave out trials that are wrong, missing or above 2000 ms. Store the result in <code class="docutils literal notranslate"><span class="pre">means</span></code>, so that <code class="docutils literal notranslate"><span class="pre">means[&quot;congruent&quot;]</span></code> gives the mean.</p>
+<div class="cell starter" data-run data-files="stroop.csv"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> pandas <span class="t-k">as</span> pd
+</code></pre></div></div><div class="check" hidden data-check="assert abs(means[&quot;congruent&quot;] - 545.2727) &lt; 1e-3, &quot;The mean of the congruent trials should be 545.3.&quot;
+assert abs(means[&quot;incongruent&quot;] - 646.5714) &lt; 1e-3, &quot;The mean of the incongruent trials should be 646.6.&quot;"></div><details class="hint"><summary>Hint 1</summary><p>Select the rows first. Then <code class="docutils literal notranslate"><span class="pre">good.groupby(&quot;condition&quot;)[&quot;rt&quot;].mean()</span></code>.</p>
+</details></div>
+<div class="exercise lv-star2 docutils container" id="ex-realscript">
+<p class="ex-head"><span class="badge badge-star2" title="Advanced">★★</span><span class="ex-no">Exercise 10.10</span> <strong>A real script</strong></p><p>Write a program with the functions <code class="docutils literal notranslate"><span class="pre">read_rows(path)</span></code>, <code class="docutils literal notranslate"><span class="pre">summarise(rows)</span></code> and <code class="docutils literal notranslate"><span class="pre">main()</span></code>. <code class="docutils literal notranslate"><span class="pre">summarise</span></code> gives back a dictionary: the mean RT of every participant, without missing trials and without trials above 2000 ms. <code class="docutils literal notranslate"><span class="pre">main</span></code> reads <code class="docutils literal notranslate"><span class="pre">stroop.csv</span></code> and writes <code class="docutils literal notranslate"><span class="pre">means.csv</span></code> with the columns <code class="docutils literal notranslate"><span class="pre">participant,mean_rt</span></code>, rounded to 1 decimal.</p>
+<div class="cell starter" data-run data-files="stroop.csv"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> csv
+<span class="t-k">from</span> pathlib <span class="t-k">import</span> Path
+</code></pre></div></div><div class="check" hidden data-check="from pathlib import Path
+test = summarise([{&quot;participant&quot;: &quot;X&quot;, &quot;condition&quot;: &quot;a&quot;, &quot;rt&quot;: &quot;400&quot;, &quot;correct&quot;: &quot;yes&quot;}, {&quot;participant&quot;: &quot;X&quot;, &quot;condition&quot;: &quot;a&quot;, &quot;rt&quot;: &quot;NA&quot;, &quot;correct&quot;: &quot;yes&quot;}, {&quot;participant&quot;: &quot;X&quot;, &quot;condition&quot;: &quot;a&quot;, &quot;rt&quot;: &quot;500&quot;, &quot;correct&quot;: &quot;no&quot;}])
+assert test == {&quot;X&quot;: 450}, &quot;`summarise` should give the mean of 400 and 500, and skip NA.&quot;
+made = Path(&quot;means.csv&quot;).read_text(encoding=&quot;utf-8&quot;).splitlines()
+assert made[0] == &quot;participant,mean_rt&quot; and len(made) == 5, &quot;`means.csv` should have a line with names and four participants.&quot;
+assert made[1] == &quot;P01,562.8&quot; and made[2] == &quot;P02,749.8&quot;, &quot;Round the means to 1 decimal: 562.8 for P01 and 749.8 for P02.&quot;"></div></div>
+</section>
+<section id="sources">
+<h2>Sources<a class="headerlink" href="#sources" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Ziemann, M., Eren, Y., &amp; El-Osta, A. (2016). Gene name errors are widespread in the scientific literature. <em>Genome Biology, 17</em>, 177. <a class="reference external" href="https://doi.org/10.1186/s13059-016-1044-7">doi.org/10.1186/s13059-016-1044-7</a></p></li>
+</ol>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="work01_first-numbers.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Meeting 1: first numbers</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="ch09_fitting.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">9. Fitting a model</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; Peter Wentworth, Jeffrey Elkner, Allen B. Downey and Chris Meyers; edition 2026-2027: Mark Span
+            </div>
+            Made with 
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">10. Files</a><ul>
+<li><a class="reference internal" href="#where-is-my-file">10.1 Where is my file?</a></li>
+<li><a class="reference internal" href="#read-a-text-file">10.2 Read a text file</a></li>
+<li><a class="reference internal" href="#read-a-table">10.3 Read a table</a></li>
+<li><a class="reference internal" href="#from-text-to-clean-data">10.4 From text to clean data</a></li>
+<li><a class="reference internal" href="#write-your-results">10.5 Write your results</a></li>
+<li><a class="reference internal" href="#a-folder-full-of-files">10.6 A folder full of files</a></li>
+<li><a class="reference internal" href="#good-habits">10.7 Good habits</a></li>
+<li><a class="reference internal" href="#when-it-goes-wrong">10.8 When it goes wrong</a></li>
+<li><a class="reference internal" href="#files-from-other-computers">10.9 <span class="badge badge-star" title="Intermediate and Advanced">★</span> Files from other computers</a></li>
+<li><a class="reference internal" href="#excel-files">10.10 <span class="badge badge-star" title="Intermediate and Advanced">★</span> Excel files</a></li>
+<li><a class="reference internal" href="#tables-with-pandas">10.11 <span class="badge badge-star2" title="Advanced">★★</span> Tables with pandas</a></li>
+<li><a class="reference internal" href="#from-notebook-to-script">10.12 <span class="badge badge-star2" title="Advanced">★★</span> From notebook to script</a></li>
+<li><a class="reference internal" href="#in-short">10.13 In short</a></li>
+<li><a class="reference internal" href="#exercises">10.14 Exercises</a></li>
+<li><a class="reference internal" href="#sources">Sources</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script>window.P4P = {"flow": {"for": "rep", "while": "rep", "in": "rep", "break": "rep", "continue": "rep", "if": "cho", "elif": "cho", "else": "cho"}, "key": ["False", "None", "True", "and", "as", "assert", "class", "def", "del", "except", "finally", "from", "global", "import", "is", "lambda", "nonlocal", "not", "or", "pass", "raise", "return", "try", "with", "yield"], "fn": ["abs", "all", "any", "bool", "dict", "enumerate", "float", "help", "input", "int", "isinstance", "len", "list", "max", "min", "open", "print", "range", "repr", "reversed", "round", "set", "sorted", "str", "sum", "tuple", "type", "zip"]};</script>
+    <script src="_static/documentation_options.js?v=7f41d439"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/book.js?v=785dfff1"></script>
+    </body>
+</html>

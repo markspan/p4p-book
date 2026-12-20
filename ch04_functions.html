@@ -1,0 +1,992 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="author" title="About these documents" href="about.html"><link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="5. Recursion" href="ch05_recursion.html"><link rel="prev" title="3. Program flow" href="ch03_program-flow.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>4. Functions - Programming for Psychologists</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/book.css?v=62bbe3ed" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --ink: #17202e;
+  --ink-2: #55617a;
+  --paper: #ffffff;
+  --panel: #f3f6fb;
+  --line: #dbe2ee;
+  --line-2: #b9c4d8;
+  --rep: #2a62c9;
+  --rep-text: #1f51b0;
+  --rep-solid: #2459bd;
+  --rep-soft: #e8f0fe;
+  --cho: #d9600f;
+  --cho-text: #a94400;
+  --cho-solid: #b84d06;
+  --cho-soft: #fdeee2;
+  --hero: #f3f6fb;
+  --lab: #eef3ee;
+  --now: #d9e6fd;
+  --select: #bcd2fb;
+  --focus: #7aa5f2;
+  --good: #1f7a45;
+  --good-text: #17613a;
+  --good-soft: #e4f4ea;
+  --bad: #c0303d;
+  --bad-text: #a8232f;
+  --bad-soft: #fdeaec;
+  --code-str: #17613a;
+  --code-num: #7a3aa0;
+  --code-fn: #3c4a63;
+  --ink-red: #cf2436;
+  --ink-green: #1a7f37;
+  --ink-blue: #1c5fd0;
+  --font-stack: "Atkinson Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-stack--monospace: "Atkinson Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --color-brand-primary: #1f51b0;
+  --color-brand-content: #1f51b0;
+  --color-brand-visited: #1f51b0;
+  --color-foreground-primary: #17202e;
+  --color-foreground-secondary: #55617a;
+  --color-foreground-muted: #55617a;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f3f6fb;
+  --color-background-border: #dbe2ee;
+  --color-sidebar-background: #f3f6fb;
+  --color-sidebar-background-border: #dbe2ee;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --ink: #e8ecf4;
+  --ink-2: #a4b0c6;
+  --paper: #10151f;
+  --panel: #171e2b;
+  --line: #283245;
+  --line-2: #42506a;
+  --rep: #4a86ec;
+  --rep-text: #8ab4ff;
+  --rep-solid: #2f66cc;
+  --rep-soft: #18263f;
+  --cho: #d9701f;
+  --cho-text: #ffa868;
+  --cho-solid: #b2530f;
+  --cho-soft: #33210f;
+  --hero: #131a27;
+  --lab: #16241d;
+  --now: #22365b;
+  --select: #34528a;
+  --focus: #6d9cf5;
+  --good: #46b877;
+  --good-text: #7ad7a0;
+  --good-soft: #12291d;
+  --bad: #ef6a76;
+  --bad-text: #ff9aa3;
+  --bad-soft: #331a1f;
+  --code-str: #8fd6a8;
+  --code-num: #d0a5ee;
+  --code-fn: #c3cde0;
+  --ink-red: #ff7b86;
+  --ink-green: #5fd08a;
+  --ink-blue: #7fb0ff;
+  --font-stack: "Atkinson Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-stack--monospace: "Atkinson Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --color-brand-primary: #8ab4ff;
+  --color-brand-content: #8ab4ff;
+  --color-brand-visited: #8ab4ff;
+  --color-foreground-primary: #e8ecf4;
+  --color-foreground-secondary: #a4b0c6;
+  --color-foreground-muted: #a4b0c6;
+  --color-background-primary: #10151f;
+  --color-background-secondary: #171e2b;
+  --color-background-border: #283245;
+  --color-sidebar-background: #171e2b;
+  --color-sidebar-background-border: #283245;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --ink: #e8ecf4;
+  --ink-2: #a4b0c6;
+  --paper: #10151f;
+  --panel: #171e2b;
+  --line: #283245;
+  --line-2: #42506a;
+  --rep: #4a86ec;
+  --rep-text: #8ab4ff;
+  --rep-solid: #2f66cc;
+  --rep-soft: #18263f;
+  --cho: #d9701f;
+  --cho-text: #ffa868;
+  --cho-solid: #b2530f;
+  --cho-soft: #33210f;
+  --hero: #131a27;
+  --lab: #16241d;
+  --now: #22365b;
+  --select: #34528a;
+  --focus: #6d9cf5;
+  --good: #46b877;
+  --good-text: #7ad7a0;
+  --good-soft: #12291d;
+  --bad: #ef6a76;
+  --bad-text: #ff9aa3;
+  --bad-soft: #331a1f;
+  --code-str: #8fd6a8;
+  --code-num: #d0a5ee;
+  --code-fn: #c3cde0;
+  --ink-red: #ff7b86;
+  --ink-green: #5fd08a;
+  --ink-blue: #7fb0ff;
+  --font-stack: "Atkinson Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-stack--monospace: "Atkinson Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --color-brand-primary: #8ab4ff;
+  --color-brand-content: #8ab4ff;
+  --color-brand-visited: #8ab4ff;
+  --color-foreground-primary: #e8ecf4;
+  --color-foreground-secondary: #a4b0c6;
+  --color-foreground-muted: #a4b0c6;
+  --color-background-primary: #10151f;
+  --color-background-secondary: #171e2b;
+  --color-background-border: #283245;
+  --color-sidebar-background: #171e2b;
+  --color-sidebar-background-border: #283245;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">Programming for Psychologists</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  
+  <span class="sidebar-brand-text">Programming for Psychologists</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Read</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_first-program.html">1. Your first program</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_values-and-variables.html">2. Values and variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_program-flow.html">3. Program flow</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">4. Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_recursion.html">5. Recursion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_collections.html">6. Text, lists, dictionaries and sets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_plotting.html">7. Plotting with matplotlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_numpy.html">8. NumPy: whole tables at once</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_fitting.html">9. Fitting a model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_files.html">10. Files</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Work with the data</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="work01_first-numbers.html">Meeting 1: first numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="work02_all-rows.html">Meeting 2: all rows at once</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Look up</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="reference.html">Quick reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="next.html">After this course</a></li>
+<li class="toctree-l1"><a class="reference internal" href="about.html">About this book</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contrib.html">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gfdl.html">GNU Free Documentation License</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="functions">
+<span id="4-functions"></span><h1>4. Functions<a class="headerlink" href="#functions" title="Link to this heading">¶</a></h1>
+<header class="hero"><div class="hero-art" aria-hidden="true"><svg preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420"><defs><marker id="hero_04-i" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--ink-2)"/></marker><marker id="hero_04-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--rep)"/></marker><marker id="hero_04-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--cho)"/></marker></defs><path opacity="0.5" d="M0 355 L20 351 L40 345 L60 339 L80 331 L100 322 L120 311 L140 299 L160 286 L180 271 L200 254 L220 237 L240 219 L260 201 L280 183 L300 166 L320 149 L340 134 L360 121 L380 109 L400 98 L420 89 L440 81 L460 75 L480 69 L500 65 L520 61 L540 58 L560 56 L580 54 L600 52 L620 51 L640 49 L660 49 L680 48 L700 47 L720 47 L740 46 L760 46 L780 46 L800 46 L820 46 L840 46 L860 45 L880 45 L900 45 L920 45 L940 45 L960 45 L980 45 L1000 45 L1020 45 L1040 45 L1060 45 L1080 45 L1100 45 L1120 45 L1140 45 L1160 45 L1180 45 L1200 45" fill="none" stroke="var(--rep)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M0 368 L20 366 L40 364 L60 361 L80 357 L100 352 L120 346 L140 338 L160 329 L180 318 L200 306 L220 291 L240 274 L260 256 L280 236 L300 215 L320 194 L340 174 L360 155 L380 137 L400 122 L420 108 L440 96 L460 86 L480 78 L500 71 L520 66 L540 61 L560 58 L580 55 L600 53 L620 51 L640 50 L660 49 L680 48 L700 47 L720 47 L740 46 L760 46 L780 46 L800 46 L820 46 L840 45 L860 45 L880 45 L900 45 L920 45 L940 45 L960 45 L980 45 L1000 45 L1020 45 L1040 45 L1060 45 L1080 45 L1100 45 L1120 45 L1140 45 L1160 45 L1180 45 L1200 45" fill="none" stroke="var(--rep)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M0 373 L20 372 L40 372 L60 370 L80 369 L100 367 L120 364 L140 361 L160 357 L180 351 L200 344 L220 335 L240 324 L260 311 L280 295 L300 276 L320 256 L340 233 L360 210 L380 187 L400 164 L420 144 L440 125 L460 109 L480 96 L500 85 L520 76 L540 69 L560 63 L580 59 L600 56 L620 53 L640 51 L660 50 L680 48 L700 48 L720 47 L740 46 L760 46 L780 46 L800 46 L820 45 L840 45 L860 45 L880 45 L900 45 L920 45 L940 45 L960 45 L980 45 L1000 45 L1020 45 L1040 45 L1060 45 L1080 45 L1100 45 L1120 45 L1140 45 L1160 45 L1180 45 L1200 45" fill="none" stroke="var(--rep)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M0 375 L20 374 L40 374 L60 374 L80 373 L100 373 L120 372 L140 371 L160 369 L180 367 L200 364 L220 361 L240 355 L260 349 L280 340 L300 329 L320 315 L340 298 L360 277 L380 254 L400 229 L420 203 L440 178 L460 154 L480 132 L500 113 L520 98 L540 85 L560 75 L580 68 L600 62 L620 57 L640 54 L660 52 L680 50 L700 49 L720 48 L740 47 L760 46 L780 46 L800 46 L820 46 L840 45 L860 45 L880 45 L900 45 L920 45 L940 45 L960 45 L980 45 L1000 45 L1020 45 L1040 45 L1060 45 L1080 45 L1100 45 L1120 45 L1140 45 L1160 45 L1180 45 L1200 45" fill="none" stroke="var(--rep)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M0 375 L20 375 L40 375 L60 375 L80 375 L100 374 L120 374 L140 374 L160 374 L180 373 L200 372 L220 371 L240 369 L260 367 L280 363 L300 359 L320 352 L340 344 L360 333 L380 318 L400 300 L420 278 L440 252 L460 224 L480 196 L500 168 L520 142 L540 120 L560 102 L580 87 L600 76 L620 68 L640 61 L660 57 L680 53 L700 51 L720 49 L740 48 L760 47 L780 46 L800 46 L820 46 L840 46 L860 45 L880 45 L900 45 L920 45 L940 45 L960 45 L980 45 L1000 45 L1020 45 L1040 45 L1060 45 L1080 45 L1100 45 L1120 45 L1140 45 L1160 45 L1180 45 L1200 45" fill="none" stroke="var(--rep)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M0 374 L20 374 L40 373 L60 373 L80 373 L100 372 L120 371 L140 370 L160 369 L180 368 L200 366 L220 364 L240 361 L260 358 L280 354 L300 349 L320 344 L340 337 L360 329 L380 319 L400 308 L420 296 L440 282 L460 267 L480 250 L500 233 L520 215 L540 196 L560 179 L580 162 L600 146 L620 131 L640 118 L660 106 L680 96 L700 87 L720 80 L740 73 L760 68 L780 64 L800 60 L820 57 L840 55 L860 53 L880 52 L900 50 L920 49 L940 48 L960 48 L980 47 L1000 47 L1020 46 L1040 46 L1060 46 L1080 46 L1100 46 L1120 45 L1140 45 L1160 45 L1180 45 L1200 45" fill="none" stroke="var(--rep)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M0 375 L20 375 L40 375 L60 375 L80 374 L100 374 L120 374 L140 374 L160 373 L180 373 L200 372 L220 372 L240 371 L260 369 L280 368 L300 366 L320 363 L340 360 L360 356 L380 350 L400 344 L420 336 L440 327 L460 315 L480 302 L500 287 L520 270 L540 251 L560 231 L580 210 L600 189 L620 169 L640 150 L660 133 L680 118 L700 105 L720 93 L740 84 L760 76 L780 70 L800 64 L820 60 L840 57 L860 54 L880 52 L900 51 L920 49 L940 48 L960 48 L980 47 L1000 47 L1020 46 L1040 46 L1060 46 L1080 46 L1100 45 L1120 45 L1140 45 L1160 45 L1180 45 L1200 45" fill="none" stroke="var(--rep)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M0 375 L20 375 L40 375 L60 375 L80 375 L100 375 L120 375 L140 375 L160 375 L180 374 L200 374 L220 374 L240 374 L260 373 L280 373 L300 372 L320 371 L340 370 L360 368 L380 366 L400 364 L420 360 L440 356 L460 350 L480 342 L500 333 L520 321 L540 307 L560 290 L580 271 L600 250 L620 228 L640 204 L660 181 L680 159 L700 139 L720 121 L740 106 L760 93 L780 82 L800 74 L820 67 L840 62 L860 58 L880 55 L900 52 L920 51 L940 49 L960 48 L980 47 L1000 47 L1020 46 L1040 46 L1060 46 L1080 46 L1100 45 L1120 45 L1140 45 L1160 45 L1180 45 L1200 45" fill="none" stroke="var(--rep)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M0 375 L20 375 L40 375 L60 375 L80 375 L100 375 L120 375 L140 375 L160 375 L180 375 L200 375 L220 375 L240 375 L260 375 L280 374 L300 374 L320 374 L340 374 L360 373 L380 373 L400 372 L420 370 L440 369 L460 367 L480 363 L500 359 L520 354 L540 347 L560 337 L580 326 L600 311 L620 293 L640 272 L660 248 L680 223 L700 197 L720 172 L740 148 L760 127 L780 109 L800 94 L820 83 L840 73 L860 66 L880 61 L900 57 L920 53 L940 51 L960 50 L980 48 L1000 47 L1020 47 L1040 46 L1060 46 L1080 46 L1100 46 L1120 45 L1140 45 L1160 45 L1180 45 L1200 45" fill="none" stroke="var(--rep)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path opacity="1" d="M0 375 L20 375 L40 375 L60 375 L80 375 L100 375 L120 375 L140 375 L160 375 L180 375 L200 375 L220 375 L240 375 L260 375 L280 375 L300 375 L320 375 L340 375 L360 375 L380 374 L400 374 L420 374 L440 373 L460 373 L480 372 L500 370 L520 369 L540 366 L560 362 L580 357 L600 350 L620 341 L640 329 L660 314 L680 294 L700 271 L720 245 L740 217 L760 189 L780 161 L800 137 L820 115 L840 98 L860 84 L880 74 L900 66 L920 60 L940 56 L960 53 L980 50 L1000 49 L1020 48 L1040 47 L1060 46 L1080 46 L1100 46 L1120 45 L1140 45 L1160 45 L1180 45 L1200 45" fill="none" stroke="var(--cho)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="500" cy="370" r="7" fill="var(--cho)"/><circle cx="580" cy="357" r="7" fill="var(--cho)"/><circle cx="660" cy="314" r="7" fill="var(--cho)"/><circle cx="740" cy="217" r="7" fill="var(--cho)"/><circle cx="820" cy="115" r="7" fill="var(--cho)"/><circle cx="900" cy="66" r="7" fill="var(--cho)"/><circle cx="980" cy="50" r="7" fill="var(--cho)"/><circle cx="1060" cy="46" r="7" fill="var(--cho)"/><path opacity="0.5" d="M0 375 L20 375 L40 375 L60 375 L80 375 L100 375 L120 375 L140 375 L160 375 L180 375 L200 375 L220 374 L240 374 L260 374 L280 374 L300 374 L320 373 L340 373 L360 372 L380 372 L400 371 L420 370 L440 369 L460 367 L480 366 L500 363 L520 360 L540 357 L560 353 L580 348 L600 342 L620 335 L640 327 L660 317 L680 305 L700 293 L720 278 L740 263 L760 246 L780 228 L800 210 L820 192 L840 174 L860 157 L880 142 L900 127 L920 115 L940 103 L960 93 L980 85 L1000 78 L1020 72 L1040 67 L1060 63 L1080 60 L1100 57 L1120 54 L1140 53 L1160 51 L1180 50 L1200 49" fill="none" stroke="var(--rep)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M0 375 L20 375 L40 375 L60 375 L80 375 L100 375 L120 375 L140 375 L160 375 L180 375 L200 375 L220 375 L240 375 L260 375 L280 375 L300 375 L320 375 L340 374 L360 374 L380 374 L400 374 L420 374 L440 373 L460 373 L480 372 L500 371 L520 370 L540 369 L560 367 L580 365 L600 362 L620 359 L640 354 L660 349 L680 342 L700 334 L720 324 L740 312 L760 298 L780 283 L800 265 L820 246 L840 226 L860 205 L880 184 L900 164 L920 146 L940 129 L960 114 L980 102 L1000 91 L1020 82 L1040 74 L1060 68 L1080 63 L1100 59 L1120 56 L1140 54 L1160 52 L1180 50 L1200 49" fill="none" stroke="var(--rep)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M0 375 L20 375 L40 375 L60 375 L80 375 L100 375 L120 375 L140 375 L160 375 L180 375 L200 375 L220 375 L240 375 L260 375 L280 375 L300 375 L320 375 L340 375 L360 375 L380 375 L400 375 L420 375 L440 375 L460 374 L480 374 L500 374 L520 374 L540 373 L560 373 L580 372 L600 371 L620 370 L640 368 L660 366 L680 363 L700 359 L720 354 L740 348 L760 340 L780 330 L800 318 L820 303 L840 286 L860 266 L880 245 L900 222 L920 198 L940 175 L960 154 L980 134 L1000 117 L1020 102 L1040 90 L1060 80 L1080 72 L1100 66 L1120 61 L1140 57 L1160 54 L1180 52 L1200 50" fill="none" stroke="var(--rep)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M0 375 L20 375 L40 375 L60 375 L80 375 L100 375 L120 375 L140 375 L160 375 L180 375 L200 375 L220 375 L240 375 L260 375 L280 375 L300 375 L320 375 L340 375 L360 375 L380 375 L400 375 L420 375 L440 375 L460 375 L480 375 L500 375 L520 375 L540 375 L560 374 L580 374 L600 374 L620 374 L640 373 L660 372 L680 371 L700 370 L720 368 L740 366 L760 363 L780 358 L800 352 L820 345 L840 335 L860 322 L880 307 L900 288 L920 266 L940 242 L960 217 L980 191 L1000 166 L1020 143 L1040 122 L1060 105 L1080 91 L1100 80 L1120 71 L1140 65 L1160 59 L1180 56 L1200 53" fill="none" stroke="var(--rep)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M0 375 L20 375 L40 375 L60 375 L80 375 L100 375 L120 375 L140 375 L160 375 L180 375 L200 375 L220 375 L240 375 L260 375 L280 375 L300 375 L320 375 L340 375 L360 375 L380 375 L400 375 L420 375 L440 375 L460 375 L480 375 L500 375 L520 375 L540 375 L560 375 L580 375 L600 375 L620 375 L640 375 L660 374 L680 374 L700 374 L720 373 L740 372 L760 371 L780 370 L800 368 L820 365 L840 361 L860 356 L880 348 L900 339 L920 326 L940 309 L960 289 L980 265 L1000 238 L1020 210 L1040 182 L1060 155 L1080 131 L1100 111 L1120 94 L1140 81 L1160 72 L1180 64 L1200 59" fill="none" stroke="var(--rep)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="hero-text"><p class="hero-kicker">Chapter 4</p><p class="hero-title">Functions</p><p class="hero-lead">Solve a problem once. Give the solution a name. Use it everywhere.</p><ul class="hero-meta"><li>For meeting 3</li><li>Reading and trying: about 1 hour and 15 minutes</li><li>Needs: Chapters 1 to 3</li></ul><a class="hero-button" href="ch04_functions.ipynb" download>Download as Jupyter notebook</a></div></header><p>The picture above shows fifteen curves. Each one describes how often a person sees a faint light, from never to always. The fifteen lines were drawn by <em>one</em> piece of code, used fifteen times with other numbers. Such a piece of code with a name is called a <strong>function</strong>.</p>
+<p>Functions are the most important step from small programs to real ones. They keep your work short, readable and testable.</p>
+<div class="box box-goals docutils container">
+<p class="box-title">After this chapter you can</p><ul class="simple">
+<li><p>call a function and use what it gives back</p></li>
+<li><p>write your own function with <code class="docutils literal notranslate"><span class="pre">def</span></code> and <code class="docutils literal notranslate"><span class="pre">return</span></code></p></li>
+<li><p>explain the difference between <code class="docutils literal notranslate"><span class="pre">return</span></code> and <code class="docutils literal notranslate"><span class="pre">print</span></code></p></li>
+<li><p>describe a function with a docstring, and test it with <code class="docutils literal notranslate"><span class="pre">assert</span></code></p></li>
+<li><p>explain what happens to variables inside a function</p></li>
+</ul>
+</div>
+<section id="the-problem-with-copying">
+<span id="41-the-problem-with-copying"></span><h2>4.1 The problem with copying<a class="headerlink" href="#the-problem-with-copying" title="Link to this heading">¶</a></h2>
+<p>You want the accuracy of three participants as a percentage. Copy, paste, change:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-b">print</span>(<span class="t-s">f"Mila: {45 / 60 * 100:.0f}%"</span>)
+<span class="t-b">print</span>(<span class="t-s">f"Noor: {52 / 60 * 100:.0f}%"</span>)
+<span class="t-b">print</span>(<span class="t-s">f"Daan: {38 / 64 * 100:.0f}%"</span>)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>Mila: 75%
+Noor: 87%
+Daan: 59%
+</pre></div></div><p>It works. But now you want one decimal. You have to change three lines. With thirty lines you will forget one, and nobody will notice. With a function, you change one place:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> percentage(correct, trials):
+    <span class="t-k">return</span> correct / trials * <span class="t-n">100</span>
+
+<span class="t-b">print</span>(<span class="t-s">f"Mila: {percentage(45, 60):.1f}%"</span>)
+<span class="t-b">print</span>(<span class="t-s">f"Noor: {percentage(52, 60):.1f}%"</span>)
+<span class="t-b">print</span>(<span class="t-s">f"Daan: {percentage(38, 64):.1f}%"</span>)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>Mila: 75.0%
+Noor: 86.7%
+Daan: 59.4%
+</pre></div></div></section>
+<section id="you-already-use-functions">
+<span id="42-you-already-use-functions"></span><h2>4.2 You already use functions<a class="headerlink" href="#you-already-use-functions" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">print</span></code>, <code class="docutils literal notranslate"><span class="pre">len</span></code>, <code class="docutils literal notranslate"><span class="pre">round</span></code> and <code class="docutils literal notranslate"><span class="pre">int</span></code> are functions. Somebody wrote them, and you use them without knowing what is inside.</p>
+<figure class="drawing"><div class="drawing-in"><svg role="img" aria-label="A machine with the name accuracy. The arguments 45 and 60 go in as correct and trials. Inside it calculates correct / trials. The result 0.75 comes out with return." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 178" width="730" height="178"><defs><marker id="function_machine-i" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--ink-2)"/></marker><marker id="function_machine-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--rep)"/></marker><marker id="function_machine-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--cho)"/></marker></defs><rect x="250" y="34" width="250" height="128" rx="16" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="2.2"/><text x="375" y="66" font-size="21" fill="var(--rep)" text-anchor="middle" font-weight="700" font-family="var(--font-stack--monospace)" xml:space="preserve" >accuracy</text><text x="375" y="98" font-size="17" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >correct / trials</text><text x="375" y="138" font-size="14" fill="var(--ink-2)" text-anchor="middle" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >the steps are hidden inside</text><rect x="40" y="58" width="70" height="40" rx="10" fill="var(--cho-soft)" stroke="var(--cho)" stroke-width="1.8"/><text x="75.0" y="83.6" font-size="16" fill="var(--ink)" text-anchor="middle" font-weight="650" font-family="var(--font-stack--monospace)" xml:space="preserve" >45</text><path d="M112 78 H242" fill="none" stroke="var(--ink-2)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#function_machine-i)"/><text x="176" y="70" font-size="14.5" fill="var(--ink-2)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >correct</text><rect x="40" y="112" width="70" height="40" rx="10" fill="var(--cho-soft)" stroke="var(--cho)" stroke-width="1.8"/><text x="75.0" y="137.6" font-size="16" fill="var(--ink)" text-anchor="middle" font-weight="650" font-family="var(--font-stack--monospace)" xml:space="preserve" >60</text><path d="M112 132 H242" fill="none" stroke="var(--ink-2)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#function_machine-i)"/><text x="176" y="124" font-size="14.5" fill="var(--ink-2)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >trials</text><path d="M502 98 H596" fill="none" stroke="var(--ink-2)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#function_machine-i)"/><text x="548" y="88" font-size="14.5" fill="var(--ink-2)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >return</text><rect x="602" y="78" width="84" height="40" rx="10" fill="var(--cho-soft)" stroke="var(--cho)" stroke-width="1.8"/><text x="644.0" y="103.6" font-size="16" fill="var(--ink)" text-anchor="middle" font-weight="650" font-family="var(--font-stack--monospace)" xml:space="preserve" >0.75</text><text x="75" y="26" font-size="15.5" fill="var(--ink)" text-anchor="middle" font-weight="650" font-family="var(--font-stack)" xml:space="preserve" >arguments in</text><text x="644" y="60" font-size="15.5" fill="var(--ink)" text-anchor="middle" font-weight="650" font-family="var(--font-stack)" xml:space="preserve" >result out</text></svg></div><figcaption>A function is a small machine: something goes in, something comes out.</figcaption></figure><p>Using a function is a <strong>call</strong>. You write its name and then brackets. What you put between the brackets are the <strong>arguments</strong>. What comes back is the <strong>return value</strong>. You can store it, print it, or put it directly in another call:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>word = <span class="t-s">"perception"</span>
+length = <span class="t-b">len</span>(word)
+<span class="t-b">print</span>(length)
+<span class="t-b">print</span>(<span class="t-b">round</span>(<span class="t-n">17</span> / <span class="t-b">len</span>(word), <span class="t-n">2</span>))
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>10
+1.7
+</pre></div></div></section>
+<section id="write-your-own">
+<span id="43-write-your-own"></span><h2>4.3 Write your own<a class="headerlink" href="#write-your-own" title="Link to this heading">¶</a></h2>
+<div class="cell syntax"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> name(parameter, parameter):
+    the steps
+    <span class="t-k">return</span> the result
+</code></pre></div></div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">def</span></code> means: here I <em>define</em> a function.</p></li>
+<li><p>The <strong>parameters</strong> are the names that the function uses for what goes in.</p></li>
+<li><p>The indented lines are the <strong>body</strong>, just like in a loop.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">return</span></code> gives back the result, and ends the function.</p></li>
+</ul>
+<p>When Python reads the <code class="docutils literal notranslate"><span class="pre">def</span></code>, it only remembers the recipe. Nothing is cooked yet. The body runs when you call the function. Step through it, and watch Python jump:</p>
+<figure class="trace deep" data-names="[&quot;mila&quot;, &quot;noor&quot;]" data-steps="[{&quot;line&quot;: 1, &quot;text&quot;: &quot;Python reads the function `accuracy` and remembers it. The body does not run yet.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;mila&quot;, &quot;&quot;, false], [&quot;noor&quot;, &quot;&quot;, false]]}]}, {&quot;line&quot;: 1, &quot;text&quot;: &quot;Python jumps into `accuracy`. `correct` gets `45` and `trials` gets `60`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;mila&quot;, &quot;&quot;, false], [&quot;noor&quot;, &quot;&quot;, false]]}, {&quot;name&quot;: &quot;accuracy&quot;, &quot;vars&quot;: [[&quot;correct&quot;, &quot;45&quot;, true], [&quot;trials&quot;, &quot;60&quot;, true]]}]}, {&quot;line&quot;: 2, &quot;text&quot;: &quot;`proportion` becomes `45 / 60`. That is `0.75`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;mila&quot;, &quot;&quot;, false], [&quot;noor&quot;, &quot;&quot;, false]]}, {&quot;name&quot;: &quot;accuracy&quot;, &quot;vars&quot;: [[&quot;correct&quot;, &quot;45&quot;, false], [&quot;trials&quot;, &quot;60&quot;, false], [&quot;proportion&quot;, &quot;0.75&quot;, true]]}]}, {&quot;line&quot;: 3, &quot;text&quot;: &quot;`accuracy` gives back `0.75`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;mila&quot;, &quot;&quot;, false], [&quot;noor&quot;, &quot;&quot;, false]]}, {&quot;name&quot;: &quot;accuracy&quot;, &quot;vars&quot;: [[&quot;correct&quot;, &quot;45&quot;, false], [&quot;trials&quot;, &quot;60&quot;, false], [&quot;proportion&quot;, &quot;0.75&quot;, false]]}]}, {&quot;line&quot;: 5, &quot;text&quot;: &quot;`mila` becomes `accuracy(45, 60)`. That is `0.75`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;mila&quot;, &quot;0.75&quot;, true], [&quot;noor&quot;, &quot;&quot;, false]]}]}, {&quot;line&quot;: 1, &quot;text&quot;: &quot;Python jumps into `accuracy`. `correct` gets `52` and `trials` gets `60`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;mila&quot;, &quot;0.75&quot;, false], [&quot;noor&quot;, &quot;&quot;, false]]}, {&quot;name&quot;: &quot;accuracy&quot;, &quot;vars&quot;: [[&quot;correct&quot;, &quot;52&quot;, true], [&quot;trials&quot;, &quot;60&quot;, true]]}]}, {&quot;line&quot;: 2, &quot;text&quot;: &quot;`proportion` becomes `52 / 60`. That is `0.8667`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;mila&quot;, &quot;0.75&quot;, false], [&quot;noor&quot;, &quot;&quot;, false]]}, {&quot;name&quot;: &quot;accuracy&quot;, &quot;vars&quot;: [[&quot;correct&quot;, &quot;52&quot;, false], [&quot;trials&quot;, &quot;60&quot;, false], [&quot;proportion&quot;, &quot;0.8667&quot;, true]]}]}, {&quot;line&quot;: 3, &quot;text&quot;: &quot;`accuracy` gives back `0.8666666666666667`. That is `0.8667`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;mila&quot;, &quot;0.75&quot;, false], [&quot;noor&quot;, &quot;&quot;, false]]}, {&quot;name&quot;: &quot;accuracy&quot;, &quot;vars&quot;: [[&quot;correct&quot;, &quot;52&quot;, false], [&quot;trials&quot;, &quot;60&quot;, false], [&quot;proportion&quot;, &quot;0.8667&quot;, false]]}]}, {&quot;line&quot;: 6, &quot;text&quot;: &quot;`noor` becomes `accuracy(52, 60)`. That is `0.8667`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;mila&quot;, &quot;0.75&quot;, false], [&quot;noor&quot;, &quot;0.8667&quot;, true]]}]}]"><figcaption><span class="trace-title">Python jumps into the function and back</span><span class="trace-count"></span></figcaption><div class="trace-main"><pre class="hl trace-code" tabindex="0"><code><span class="ln" data-l="1"><span class="t-k">def</span> accuracy(correct, trials):
+</span><span class="ln" data-l="2">    proportion = correct / trials
+</span><span class="ln" data-l="3">    <span class="t-k">return</span> proportion
+</span><span class="ln" data-l="4"> 
+</span><span class="ln" data-l="5">mila = accuracy(<span class="t-n">45</span>, <span class="t-n">60</span>)
+</span><span class="ln" data-l="6">noor = accuracy(<span class="t-n">52</span>, <span class="t-n">60</span>)
+</span></code></pre><div class="trace-state"><p class="trace-text" aria-live="polite"></p><div class="trace-vars"></div><div class="trace-out"><span class="out-label">Output</span><pre></pre></div></div></div><div class="trace-bar"></div><details class="trace-table"><summary>All steps in one table</summary><div class="table-wrap"><table><thead><tr><th>Step</th><th>Line</th><th>What happens</th><th>Where</th><th>Variables there</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>Python reads the function <code class="literal">accuracy</code> and remembers it. The body does not run yet.</td><td>main program</td><td></td></tr><tr><td>2</td><td>1</td><td>Python jumps into <code class="literal">accuracy</code>. <code class="literal">correct</code> gets <code class="literal">45</code> and <code class="literal">trials</code> gets <code class="literal">60</code>.</td><td><code class="literal">accuracy</code></td><td><code class="literal">correct = 45</code>, <code class="literal">trials = 60</code></td></tr><tr><td>3</td><td>2</td><td><code class="literal">proportion</code> becomes <code class="literal">45 / 60</code>. That is <code class="literal">0.75</code>.</td><td><code class="literal">accuracy</code></td><td><code class="literal">correct = 45</code>, <code class="literal">trials = 60</code>, <code class="literal">proportion = 0.75</code></td></tr><tr><td>4</td><td>3</td><td><code class="literal">accuracy</code> gives back <code class="literal">0.75</code>.</td><td><code class="literal">accuracy</code></td><td><code class="literal">correct = 45</code>, <code class="literal">trials = 60</code>, <code class="literal">proportion = 0.75</code></td></tr><tr><td>5</td><td>5</td><td><code class="literal">mila</code> becomes <code class="literal">accuracy(45, 60)</code>. That is <code class="literal">0.75</code>.</td><td>main program</td><td><code class="literal">mila = 0.75</code></td></tr><tr><td>6</td><td>1</td><td>Python jumps into <code class="literal">accuracy</code>. <code class="literal">correct</code> gets <code class="literal">52</code> and <code class="literal">trials</code> gets <code class="literal">60</code>.</td><td><code class="literal">accuracy</code></td><td><code class="literal">correct = 52</code>, <code class="literal">trials = 60</code></td></tr><tr><td>7</td><td>2</td><td><code class="literal">proportion</code> becomes <code class="literal">52 / 60</code>. That is <code class="literal">0.8667</code>.</td><td><code class="literal">accuracy</code></td><td><code class="literal">correct = 52</code>, <code class="literal">trials = 60</code>, <code class="literal">proportion = 0.8667</code></td></tr><tr><td>8</td><td>3</td><td><code class="literal">accuracy</code> gives back <code class="literal">0.8666666666666667</code>. That is <code class="literal">0.8667</code>.</td><td><code class="literal">accuracy</code></td><td><code class="literal">correct = 52</code>, <code class="literal">trials = 60</code>, <code class="literal">proportion = 0.8667</code></td></tr><tr><td>9</td><td>6</td><td><code class="literal">noor</code> becomes <code class="literal">accuracy(52, 60)</code>. That is <code class="literal">0.8667</code>.</td><td>main program</td><td><code class="literal">mila = 0.75</code>, <code class="literal">noor = 0.8667</code></td></tr></tbody></table></div></details></figure><p>Every call starts with a clean sheet. The first time <code class="docutils literal notranslate"><span class="pre">correct</span></code> is 45, the second time it is 52. After the call, the names inside the function are gone. Only the result stays.</p>
+<div class="quiz"><span class="kicker">Check yourself</span><p>How many times does the body of <code class="literal">accuracy</code> run in the program above?</p><ul><li><button type="button" data-right="0"><span class="mark" aria-hidden="true"></span><span>Once</span></button><p class="why" hidden>Once for each <em>call</em>, and there are two calls.</p></li><li><button type="button" data-right="1"><span class="mark" aria-hidden="true"></span><span>Twice</span></button><p class="why" hidden>Right. Not when Python reads the <code class="literal">def</code>, but at every call.</p></li><li><button type="button" data-right="0"><span class="mark" aria-hidden="true"></span><span>Three times</span></button><p class="why" hidden>Reading the <code class="literal">def</code> does not run the body. Python only remembers it.</p></li></ul><p class="sr" role="status"></p></div><p>A function can contain everything you know: loops, choices, other functions.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> mean(values):
+    total = <span class="t-n">0</span>
+    <span class="t-rep">for</span> value <span class="t-rep">in</span> values:
+        total += value
+    <span class="t-k">return</span> total / <span class="t-b">len</span>(values)
+
+<span class="t-b">print</span>(mean([<span class="t-n">512</span>, <span class="t-n">478</span>, <span class="t-n">455</span>]))
+<span class="t-b">print</span>(mean([<span class="t-n">7.5</span>, <span class="t-n">6</span>, <span class="t-n">8</span>, <span class="t-n">5.5</span>]))
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>481.6666666666667
+6.75
+</pre></div></div></section>
+<section id="return-is-not-print">
+<span id="44-return-is-not-print"></span><h2>4.4 <code class="docutils literal notranslate"><span class="pre">return</span></code> is not <code class="docutils literal notranslate"><span class="pre">print</span></code><a class="headerlink" href="#return-is-not-print" title="Link to this heading">¶</a></h2>
+<p>This is the most common misunderstanding about functions. <code class="docutils literal notranslate"><span class="pre">print</span></code> shows something to <em>you</em>. <code class="docutils literal notranslate"><span class="pre">return</span></code> gives something to <em>your program</em>.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> show_double(number):
+    <span class="t-b">print</span>(number * <span class="t-n">2</span>)
+
+<span class="t-k">def</span> give_double(number):
+    <span class="t-k">return</span> number * <span class="t-n">2</span>
+
+a = show_double(<span class="t-n">5</span>)
+b = give_double(<span class="t-n">5</span>)
+<span class="t-b">print</span>(<span class="t-s">"a is"</span>, a)
+<span class="t-b">print</span>(<span class="t-s">"b is"</span>, b)
+</code></pre></div><details class="reveal"><summary>Show the output</summary><div class="out"><span class="out-label">Output</span><pre>10
+a is None
+b is 10
+</pre></div></details></div><p><code class="docutils literal notranslate"><span class="pre">show_double</span></code> puts 10 on the screen, but gives nothing back. So <code class="docutils literal notranslate"><span class="pre">a</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>: nothing. <code class="docutils literal notranslate"><span class="pre">give_double</span></code> shows nothing, but <code class="docutils literal notranslate"><span class="pre">b</span></code> is 10, and you can calculate with it.</p>
+<p><strong>Use <code class="docutils literal notranslate"><span class="pre">return</span></code> in almost every function.</strong> Print the result outside the function. Then you can use the same function for a table, a figure and a file.</p>
+<p><code class="docutils literal notranslate"><span class="pre">return</span></code> also <em>ends</em> the function. Lines after it do not run:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> feedback(rt):
+    <span class="t-cho">if</span> rt &lt; <span class="t-n">150</span>:
+        <span class="t-k">return</span> <span class="t-s">"too early"</span>
+    <span class="t-cho">if</span> rt &gt; <span class="t-n">1500</span>:
+        <span class="t-k">return</span> <span class="t-s">"too slow"</span>
+    <span class="t-k">return</span> <span class="t-s">"thank you"</span>
+
+<span class="t-b">print</span>(feedback(<span class="t-n">90</span>))
+<span class="t-b">print</span>(feedback(<span class="t-n">512</span>))
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>too early
+thank you
+</pre></div></div><p>You do not need <code class="docutils literal notranslate"><span class="pre">elif</span></code> or <code class="docutils literal notranslate"><span class="pre">else</span></code> here. If the first <code class="docutils literal notranslate"><span class="pre">return</span></code> runs, Python never sees the rest.</p>
+<div class="quiz"><span class="kicker">Check yourself</span><p>What does this program print?</p><pre class="hl"><code><span class="t-k">def</span> add_one(n):
+    n + <span class="t-n">1</span>
+
+<span class="t-b">print</span>(add_one(<span class="t-n">4</span>))</code></pre><ul><li><button type="button" data-right="0"><span class="mark" aria-hidden="true"></span><span>5</span></button><p class="why" hidden>The function calculates 5, but does not give it back.</p></li><li><button type="button" data-right="1"><span class="mark" aria-hidden="true"></span><span>None</span></button><p class="why" hidden>Right. There is no <code class="literal">return</code>, so the function gives back <code class="literal">None</code>.</p></li><li><button type="button" data-right="0"><span class="mark" aria-hidden="true"></span><span>4</span></button><p class="why" hidden>There is no <code class="literal">return</code> at all, so you do not get 4 either.</p></li></ul><p class="sr" role="status"></p></div></section>
+<section id="default-values-and-names">
+<span id="45-default-values-and-names"></span><h2>4.5 Default values and names<a class="headerlink" href="#default-values-and-names" title="Link to this heading">¶</a></h2>
+<p>A parameter can have a <strong>default value</strong>. Then you may leave it out in the call.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> is_valid(rt, fastest=<span class="t-n">150</span>, slowest=<span class="t-n">1500</span>):
+    <span class="t-k">return</span> fastest &lt;= rt &lt;= slowest
+
+<span class="t-b">print</span>(is_valid(<span class="t-n">1700</span>))
+<span class="t-b">print</span>(is_valid(<span class="t-n">1700</span>, <span class="t-n">150</span>, <span class="t-n">2000</span>))
+<span class="t-b">print</span>(is_valid(<span class="t-n">1700</span>, slowest=<span class="t-n">2000</span>))
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>False
+True
+True
+</pre></div></div><p>In the last line the argument has a name. That is called a <strong>keyword argument</strong>. It is easier to read, and you can skip the ones you do not need. You will see this all the time in Chapter 7, where functions have twenty options and you use two.</p>
+<p>Parameters with a default value come last: first what you must give, then what you may give.</p>
+<div class="video"><a href="https://www.youtube.com/watch?v=CfI4cR66jQY" target="_blank" rel="noopener"><svg viewBox="0 0 48 34" aria-hidden="true"><rect width="48" height="34" rx="9"/><path d="M19 9.5 L32 17 L19 24.5 z"/></svg><span><span class="video-title">A simple explanation of Python function arguments, keywords, *args, and **kwargs</span><span class="video-about">Video · Sebastiaan Mathôt · 15 minutes · YouTube</span></span></a><p>Arguments and keywords, with and without default values. The second half, about <code class="literal">*args</code> and <code class="literal">**kwargs</code>, is for Advanced.</p></div></section>
+<section id="what-if-something-is-missing">
+<span id="46-what-if-something-is-missing"></span><h2>4.6 What if something is missing?<a class="headerlink" href="#what-if-something-is-missing" title="Link to this heading">¶</a></h2>
+<p>Real data have gaps. Somebody skipped a question, or a sensor fell off. What should your function do then? Decide, and say it in code. A common choice in this course: give back <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> mean(values):
+    present = []
+    <span class="t-rep">for</span> value <span class="t-rep">in</span> values:
+        <span class="t-cho">if</span> value <span class="t-k">is</span> <span class="t-k">not</span> <span class="t-k">None</span>:
+            present.append(value)
+    <span class="t-cho">if</span> <span class="t-b">len</span>(present) == <span class="t-n">0</span>:
+        <span class="t-k">return</span> <span class="t-k">None</span>
+    <span class="t-k">return</span> <span class="t-b">sum</span>(present) / <span class="t-b">len</span>(present)
+
+<span class="t-b">print</span>(mean([<span class="t-n">7.5</span>, <span class="t-k">None</span>, <span class="t-n">8</span>]))
+<span class="t-b">print</span>(mean([<span class="t-k">None</span>, <span class="t-k">None</span>]))
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>7.75
+None
+</pre></div></div><p><code class="docutils literal notranslate"><span class="pre">present</span></code> starts as an empty list. <code class="docutils literal notranslate"><span class="pre">append</span></code> adds one value at the end. You will use this a lot: start with an empty list, and add what you want to keep. (Chapter 6 tells you more about lists.)</p>
+<p>The question <code class="docutils literal notranslate"><span class="pre">len(present)</span> <span class="pre">==</span> <span class="pre">0</span></code> comes <em>before</em> the division. Without it, an empty list would give an error: you cannot divide by zero. Such a check at the start is called a <strong>guard</strong>.</p>
+</section>
+<section id="say-what-it-does-the-docstring">
+<span id="47-say-what-it-does-the-docstring"></span><h2>4.7 Say what it does: the docstring<a class="headerlink" href="#say-what-it-does-the-docstring" title="Link to this heading">¶</a></h2>
+<p>The first line of a function can be a text with three quotes. This is the <strong>docstring</strong>. It tells people how to use the function. They do not have to read the code.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> savings(first_s, second_s):
+    <span class="t-s">"""Return how much time was saved in relearning, as a percentage.
+
+    0 means nothing was remembered, 100 means everything.
+    """</span>
+    <span class="t-k">return</span> (first_s - second_s) / first_s * <span class="t-n">100</span>
+
+<span class="t-b">help</span>(savings)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>Help on function savings in module __main__:
+
+savings(first_s, second_s)
+    Return how much time was saved in relearning, as a percentage.
+
+    0 means nothing was remembered, 100 means everything.
+
+</pre></div></div><p>A good docstring says what goes in, what comes out, and what happens in special cases. It does not repeat the code. You can ask for <code class="docutils literal notranslate"><span class="pre">help</span></code> with any function: <code class="docutils literal notranslate"><span class="pre">help(round)</span></code>, for example. In Jupyter, <code class="docutils literal notranslate"><span class="pre">round?</span></code> does the same.</p>
+</section>
+<section id="build-in-small-steps-and-test">
+<span id="48-build-in-small-steps-and-test"></span><h2>4.8 Build in small steps, and test<a class="headerlink" href="#build-in-small-steps-and-test" title="Link to this heading">¶</a></h2>
+<p>How do you write a longer function? Not in one go. Suppose you want the mean reaction time of the correct trials only.</p>
+<p><strong>Step 1.</strong> Write an empty function that gives back a wrong answer of the right type. Check that you can call it.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> mean_correct(rts, answers):
+    <span class="t-s">"""Return the mean RT of the trials with answer "correct"."""</span>
+    <span class="t-k">return</span> <span class="t-n">0.0</span>
+
+<span class="t-b">print</span>(mean_correct([<span class="t-n">500</span>, <span class="t-n">700</span>], [<span class="t-s">"correct"</span>, <span class="t-s">"wrong"</span>]))
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>0.0
+</pre></div></div><p><strong>Step 2.</strong> Say what you expect. <strong><code class="docutils literal notranslate"><span class="pre">assert</span></code></strong> checks a claim. If it is true, nothing happens. If it is false, your program stops.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> mean_correct(rts, answers):
+    <span class="t-s">"""Return the mean RT of the trials with answer "correct"."""</span>
+    <span class="t-k">return</span> <span class="t-n">0.0</span>
+
+<span class="t-k">assert</span> mean_correct([<span class="t-n">500</span>, <span class="t-n">700</span>], [<span class="t-s">"correct"</span>, <span class="t-s">"wrong"</span>]) == <span class="t-n">500</span>
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre><span class="out-error">AssertionError</span></pre></div></div><p>Good: the test fails, because the function is not ready.</p>
+<p><strong>Step 3.</strong> Write the body, until all tests pass. Also test the strange cases.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> mean_correct(rts, answers):
+    <span class="t-s">"""Return the mean RT of the trials with answer "correct".
+
+    Return None if there are no correct trials.
+    """</span>
+    correct_rts = []
+    <span class="t-rep">for</span> rt, answer <span class="t-rep">in</span> <span class="t-b">zip</span>(rts, answers):
+        <span class="t-cho">if</span> answer == <span class="t-s">"correct"</span>:
+            correct_rts.append(rt)
+    <span class="t-cho">if</span> <span class="t-b">len</span>(correct_rts) == <span class="t-n">0</span>:
+        <span class="t-k">return</span> <span class="t-k">None</span>
+    <span class="t-k">return</span> <span class="t-b">sum</span>(correct_rts) / <span class="t-b">len</span>(correct_rts)
+
+<span class="t-k">assert</span> mean_correct([<span class="t-n">500</span>, <span class="t-n">700</span>], [<span class="t-s">"correct"</span>, <span class="t-s">"wrong"</span>]) == <span class="t-n">500</span>
+<span class="t-k">assert</span> mean_correct([<span class="t-n">400</span>, <span class="t-n">500</span>], [<span class="t-s">"correct"</span>, <span class="t-s">"correct"</span>]) == <span class="t-n">450</span>
+<span class="t-k">assert</span> mean_correct([<span class="t-n">500</span>], [<span class="t-s">"wrong"</span>]) <span class="t-k">is</span> <span class="t-k">None</span>
+<span class="t-k">assert</span> mean_correct([], []) <span class="t-k">is</span> <span class="t-k">None</span>
+<span class="t-b">print</span>(<span class="t-s">"All tests passed."</span>)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>All tests passed.
+</pre></div></div><p>(<code class="docutils literal notranslate"><span class="pre">zip</span></code> walks through two lists side by side: the first RT with the first answer, and so on.)</p>
+<p>Which cases should you test? Think of these three:</p>
+<ol class="arabic simple">
+<li><p><strong>A normal case</strong> for which you know the answer.</p></li>
+<li><p><strong>The edges:</strong> an empty list, one value, zero.</p></li>
+<li><p><strong>Missing or strange values.</strong></p></li>
+</ol>
+<div class="box box-watchout docutils container">
+<p class="box-title">Do not compare floats with <code class="literal">==</code></p><p><code class="docutils literal notranslate"><span class="pre">0.1</span> <span class="pre">+</span> <span class="pre">0.2</span> <span class="pre">==</span> <span class="pre">0.3</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>, as you saw in Chapter 2. For numbers with decimals, write <code class="docutils literal notranslate"><span class="pre">assert</span> <span class="pre">math.isclose(result,</span> <span class="pre">0.3)</span></code>.</p>
+</div>
+</section>
+<section id="what-happens-inside-stays-inside">
+<span id="49-what-happens-inside-stays-inside"></span><h2>4.9 What happens inside stays inside<a class="headerlink" href="#what-happens-inside-stays-inside" title="Link to this heading">¶</a></h2>
+<p>Variables that you make in a function are <strong>local</strong>. They exist only inside the function, and only during the call. Variables of the main program are <strong>global</strong>.</p>
+<figure class="drawing"><div class="drawing-in"><svg role="img" aria-label="A large box for the main program with limit = 1500 and the list rts. Inside it a smaller box for the function count_slow, with the local variables slow and rt. They disappear when the function ends. An arrow shows that the function can read the global variable limit." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 226" width="740" height="226"><defs><marker id="scope-i" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--ink-2)"/></marker><marker id="scope-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--rep)"/></marker><marker id="scope-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--cho)"/></marker></defs><rect x="20" y="20" width="700" height="188" rx="16" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/><text x="42" y="52" font-size="17" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--font-stack)" xml:space="preserve" >main program (global)</text><rect x="42" y="72" width="190" height="44" rx="10" fill="var(--paper)" stroke="var(--line)" stroke-width="1.8"/><text x="137.0" y="99.6" font-size="16" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >limit = 1500</text><rect x="42" y="130" width="190" height="44" rx="10" fill="var(--paper)" stroke="var(--line)" stroke-width="1.8"/><text x="137.0" y="157.6" font-size="16" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >rts = [512, 1903]</text><rect x="300" y="48" width="396" height="136" rx="14" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="2.2"/><text x="322" y="80" font-size="17" fill="var(--rep)" text-anchor="start" font-weight="700" font-family="var(--font-stack)" xml:space="preserve" >inside count_slow() (local)</text><rect x="322" y="104" width="110" height="44" rx="10" fill="var(--paper)" stroke="var(--rep)" stroke-width="1.8"/><text x="377.0" y="131.6" font-size="16" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >slow = 1</text><rect x="446" y="104" width="110" height="44" rx="10" fill="var(--paper)" stroke="var(--rep)" stroke-width="1.8"/><text x="501.0" y="131.6" font-size="16" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >rt = 1903</text><path d="M318 170 C290 190 262 170 238 102" fill="none" stroke="var(--ink-2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#scope-i)"/><text x="572" y="122" font-size="14.5" fill="var(--ink-2)" text-anchor="start" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >disappears when</text><text x="572" y="141" font-size="14.5" fill="var(--ink-2)" text-anchor="start" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >the function ends</text></svg></div></figure><div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> count_slow(rts):
+    slow = <span class="t-n">0</span>
+    <span class="t-rep">for</span> rt <span class="t-rep">in</span> rts:
+        <span class="t-cho">if</span> rt &gt; <span class="t-n">1500</span>:
+            slow += <span class="t-n">1</span>
+    <span class="t-k">return</span> slow
+
+<span class="t-b">print</span>(count_slow([<span class="t-n">512</span>, <span class="t-n">1903</span>, <span class="t-n">478</span>]))
+<span class="t-b">print</span>(slow)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>1
+<span class="out-error">NameError: name 'slow' is not defined</span></pre></div></div><p>The function did its work and gave back 1. But <code class="docutils literal notranslate"><span class="pre">slow</span></code> does not exist outside. That is not a nuisance, it is a protection: you can use any name inside a function without breaking something elsewhere.</p>
+<p>A function <em>can</em> read a global variable. But it is better not to. A function that only uses its parameters always does the same, wherever you use it. So write <code class="docutils literal notranslate"><span class="pre">count_slow(rts,</span> <span class="pre">limit=1500)</span></code>, and not a function that needs a <code class="docutils literal notranslate"><span class="pre">limit</span></code> somewhere else in your notebook.</p>
+<figure class="trace deep" data-names="[&quot;total&quot;, &quot;result&quot;]" data-steps="[{&quot;line&quot;: 1, &quot;text&quot;: &quot;Python reads the function `add_up` and remembers it. The body does not run yet.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;total&quot;, &quot;&quot;, false], [&quot;result&quot;, &quot;&quot;, false]]}]}, {&quot;line&quot;: 7, &quot;text&quot;: &quot;`total` gets the value `100`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;total&quot;, &quot;100&quot;, true], [&quot;result&quot;, &quot;&quot;, false]]}]}, {&quot;line&quot;: 1, &quot;text&quot;: &quot;Python jumps into `add_up`. `values` gets `[3, 4]`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;total&quot;, &quot;100&quot;, false], [&quot;result&quot;, &quot;&quot;, false]]}, {&quot;name&quot;: &quot;add_up&quot;, &quot;vars&quot;: [[&quot;values&quot;, &quot;[3, 4]&quot;, true]]}]}, {&quot;line&quot;: 2, &quot;text&quot;: &quot;`total` gets the value `0`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;total&quot;, &quot;100&quot;, false], [&quot;result&quot;, &quot;&quot;, false]]}, {&quot;name&quot;: &quot;add_up&quot;, &quot;vars&quot;: [[&quot;values&quot;, &quot;[3, 4]&quot;, false], [&quot;total&quot;, &quot;0&quot;, true]]}]}, {&quot;line&quot;: 3, &quot;text&quot;: &quot;The loop starts. The first value is `3`. Python puts it in `value`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;total&quot;, &quot;100&quot;, false], [&quot;result&quot;, &quot;&quot;, false]]}, {&quot;name&quot;: &quot;add_up&quot;, &quot;vars&quot;: [[&quot;values&quot;, &quot;[3, 4]&quot;, false], [&quot;total&quot;, &quot;0&quot;, false], [&quot;value&quot;, &quot;3&quot;, true]]}]}, {&quot;line&quot;: 4, &quot;text&quot;: &quot;`total` becomes `0 + 3`. That is `3`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;total&quot;, &quot;100&quot;, false], [&quot;result&quot;, &quot;&quot;, false]]}, {&quot;name&quot;: &quot;add_up&quot;, &quot;vars&quot;: [[&quot;values&quot;, &quot;[3, 4]&quot;, false], [&quot;total&quot;, &quot;3&quot;, true], [&quot;value&quot;, &quot;3&quot;, false]]}]}, {&quot;line&quot;: 3, &quot;text&quot;: &quot;Back to the top. The next value is `4`. Python puts it in `value`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;total&quot;, &quot;100&quot;, false], [&quot;result&quot;, &quot;&quot;, false]]}, {&quot;name&quot;: &quot;add_up&quot;, &quot;vars&quot;: [[&quot;values&quot;, &quot;[3, 4]&quot;, false], [&quot;total&quot;, &quot;3&quot;, false], [&quot;value&quot;, &quot;4&quot;, true]]}]}, {&quot;line&quot;: 4, &quot;text&quot;: &quot;`total` becomes `3 + 4`. That is `7`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;total&quot;, &quot;100&quot;, false], [&quot;result&quot;, &quot;&quot;, false]]}, {&quot;name&quot;: &quot;add_up&quot;, &quot;vars&quot;: [[&quot;values&quot;, &quot;[3, 4]&quot;, false], [&quot;total&quot;, &quot;7&quot;, true], [&quot;value&quot;, &quot;4&quot;, false]]}]}, {&quot;line&quot;: 3, &quot;text&quot;: &quot;There are no values left. The loop is finished.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;total&quot;, &quot;100&quot;, false], [&quot;result&quot;, &quot;&quot;, false]]}, {&quot;name&quot;: &quot;add_up&quot;, &quot;vars&quot;: [[&quot;values&quot;, &quot;[3, 4]&quot;, false], [&quot;total&quot;, &quot;7&quot;, false], [&quot;value&quot;, &quot;4&quot;, false]]}]}, {&quot;line&quot;: 5, &quot;text&quot;: &quot;`add_up` gives back `7`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;total&quot;, &quot;100&quot;, false], [&quot;result&quot;, &quot;&quot;, false]]}, {&quot;name&quot;: &quot;add_up&quot;, &quot;vars&quot;: [[&quot;values&quot;, &quot;[3, 4]&quot;, false], [&quot;total&quot;, &quot;7&quot;, false], [&quot;value&quot;, &quot;4&quot;, false]]}]}, {&quot;line&quot;: 8, &quot;text&quot;: &quot;`result` becomes `add_up([3, 4])`. That is `7`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;total&quot;, &quot;100&quot;, false], [&quot;result&quot;, &quot;7&quot;, true]]}]}, {&quot;line&quot;: 9, &quot;text&quot;: &quot;Python prints: `100 7`&quot;, &quot;out&quot;: &quot;100 7\n&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;total&quot;, &quot;100&quot;, false], [&quot;result&quot;, &quot;7&quot;, false]]}]}]"><figcaption><span class="trace-title">Two variables with the same name</span><span class="trace-count"></span></figcaption><div class="trace-main"><pre class="hl trace-code" tabindex="0"><code><span class="ln" data-l="1"><span class="t-k">def</span> add_up(values):
+</span><span class="ln" data-l="2">    total = <span class="t-n">0</span>
+</span><span class="ln" data-l="3">    <span class="t-rep">for</span> value <span class="t-rep">in</span> values:
+</span><span class="ln" data-l="4">        total += value
+</span><span class="ln" data-l="5">    <span class="t-k">return</span> total
+</span><span class="ln" data-l="6"> 
+</span><span class="ln" data-l="7">total = <span class="t-n">100</span>
+</span><span class="ln" data-l="8">result = add_up([<span class="t-n">3</span>, <span class="t-n">4</span>])
+</span><span class="ln" data-l="9"><span class="t-b">print</span>(total, result)
+</span></code></pre><div class="trace-state"><p class="trace-text" aria-live="polite"></p><div class="trace-vars"></div><div class="trace-out"><span class="out-label">Output</span><pre></pre></div></div></div><div class="trace-bar"></div><details class="trace-table"><summary>All steps in one table</summary><div class="table-wrap"><table><thead><tr><th>Step</th><th>Line</th><th>What happens</th><th>Where</th><th>Variables there</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>Python reads the function <code class="literal">add_up</code> and remembers it. The body does not run yet.</td><td>main program</td><td></td></tr><tr><td>2</td><td>7</td><td><code class="literal">total</code> gets the value <code class="literal">100</code>.</td><td>main program</td><td><code class="literal">total = 100</code></td></tr><tr><td>3</td><td>1</td><td>Python jumps into <code class="literal">add_up</code>. <code class="literal">values</code> gets <code class="literal">[3, 4]</code>.</td><td><code class="literal">add_up</code></td><td><code class="literal">values = [3, 4]</code></td></tr><tr><td>4</td><td>2</td><td><code class="literal">total</code> gets the value <code class="literal">0</code>.</td><td><code class="literal">add_up</code></td><td><code class="literal">values = [3, 4]</code>, <code class="literal">total = 0</code></td></tr><tr><td>5</td><td>3</td><td>The loop starts. The first value is <code class="literal">3</code>. Python puts it in <code class="literal">value</code>.</td><td><code class="literal">add_up</code></td><td><code class="literal">values = [3, 4]</code>, <code class="literal">total = 0</code>, <code class="literal">value = 3</code></td></tr><tr><td>6</td><td>4</td><td><code class="literal">total</code> becomes <code class="literal">0 + 3</code>. That is <code class="literal">3</code>.</td><td><code class="literal">add_up</code></td><td><code class="literal">values = [3, 4]</code>, <code class="literal">total = 3</code>, <code class="literal">value = 3</code></td></tr><tr><td>7</td><td>3</td><td>Back to the top. The next value is <code class="literal">4</code>. Python puts it in <code class="literal">value</code>.</td><td><code class="literal">add_up</code></td><td><code class="literal">values = [3, 4]</code>, <code class="literal">total = 3</code>, <code class="literal">value = 4</code></td></tr><tr><td>8</td><td>4</td><td><code class="literal">total</code> becomes <code class="literal">3 + 4</code>. That is <code class="literal">7</code>.</td><td><code class="literal">add_up</code></td><td><code class="literal">values = [3, 4]</code>, <code class="literal">total = 7</code>, <code class="literal">value = 4</code></td></tr><tr><td>9</td><td>3</td><td>There are no values left. The loop is finished.</td><td><code class="literal">add_up</code></td><td><code class="literal">values = [3, 4]</code>, <code class="literal">total = 7</code>, <code class="literal">value = 4</code></td></tr><tr><td>10</td><td>5</td><td><code class="literal">add_up</code> gives back <code class="literal">7</code>.</td><td><code class="literal">add_up</code></td><td><code class="literal">values = [3, 4]</code>, <code class="literal">total = 7</code>, <code class="literal">value = 4</code></td></tr><tr><td>11</td><td>8</td><td><code class="literal">result</code> becomes <code class="literal">add_up([3, 4])</code>. That is <code class="literal">7</code>.</td><td>main program</td><td><code class="literal">total = 100</code>, <code class="literal">result = 7</code></td></tr><tr><td>12</td><td>9</td><td>Python prints: <code class="literal">100 7</code></td><td>main program</td><td><code class="literal">total = 100</code>, <code class="literal">result = 7</code></td></tr></tbody></table></div></details></figure><p>There are two variables with the name <code class="docutils literal notranslate"><span class="pre">total</span></code>. They have nothing to do with each other.</p>
+</section>
+<section id="functions-that-use-functions">
+<span id="410-functions-that-use-functions"></span><h2>4.10 Functions that use functions<a class="headerlink" href="#functions-that-use-functions" title="Link to this heading">¶</a></h2>
+<p>Small functions are building blocks. Put them together, and the program reads like a summary of your analysis.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> is_valid(rt, fastest=<span class="t-n">150</span>, slowest=<span class="t-n">1500</span>):
+    <span class="t-s">"""Return True if the RT can be a real answer."""</span>
+    <span class="t-k">return</span> fastest &lt;= rt &lt;= slowest
+
+<span class="t-k">def</span> clean(rts):
+    <span class="t-s">"""Return a list with only the valid RTs."""</span>
+    <span class="t-k">return</span> [rt <span class="t-rep">for</span> rt <span class="t-rep">in</span> rts <span class="t-cho">if</span> is_valid(rt)]
+
+<span class="t-k">def</span> mean(values):
+    <span class="t-s">"""Return the mean, or None if there are no values."""</span>
+    <span class="t-k">return</span> <span class="t-b">sum</span>(values) / <span class="t-b">len</span>(values) <span class="t-cho">if</span> values <span class="t-cho">else</span> <span class="t-k">None</span>
+
+<span class="t-k">def</span> report(name, rts):
+    <span class="t-s">"""Return one line about one participant."""</span>
+    good = clean(rts)
+    used = <span class="t-s">f"{len(good)} of {len(rts)} trials"</span>
+    <span class="t-k">return</span> <span class="t-s">f"{name}: {mean(good):.0f} ms ({used})"</span>
+
+<span class="t-b">print</span>(report(<span class="t-s">"Mila"</span>, [<span class="t-n">512</span>, <span class="t-n">90</span>, <span class="t-n">478</span>, <span class="t-n">1903</span>, <span class="t-n">455</span>]))
+<span class="t-b">print</span>(report(<span class="t-s">"Noor"</span>, [<span class="t-n">601</span>, <span class="t-n">588</span>, <span class="t-n">640</span>, <span class="t-n">612</span>, <span class="t-n">595</span>]))
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>Mila: 482 ms (3 of 5 trials)
+Noor: 607 ms (5 of 5 trials)
+</pre></div></div><p>Two lines are written in a short form: the loop in <code class="docutils literal notranslate"><span class="pre">clean</span></code> and the choice in <code class="docutils literal notranslate"><span class="pre">mean</span></code>. You learn about the first one in Chapter 6. Both do the same as the longer versions you know.</p>
+<p>A good rule: <strong>one function, one job</strong>. If you need the word “and” to say what it does, make two functions.</p>
+</section>
+<section id="when-it-goes-wrong">
+<span id="411-when-it-goes-wrong"></span><h2>4.11 When it goes wrong<a class="headerlink" href="#when-it-goes-wrong" title="Link to this heading">¶</a></h2>
+<div class="errors"><div class="err"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> mean(values)
+    <span class="t-k">return</span> <span class="t-b">sum</span>(values) / <span class="t-b">len</span>(values)
+</code></pre></div><p class="err-msg">SyntaxError: expected ':'</p><p><strong>What it means.</strong> The colon after the first line is missing.</p><p><strong>What to do.</strong> Add <code class="literal">:</code> at the end of the line with <code class="literal">def</code>.</p></div><div class="err"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> mean(values):
+    <span class="t-k">return</span> <span class="t-b">sum</span>(values) / <span class="t-b">len</span>(values)
+
+mean(<span class="t-n">512</span>, <span class="t-n">478</span>)
+</code></pre></div><p class="err-msg">TypeError: mean() takes 1 positional argument but 2 were given</p><p><strong>What it means.</strong> The function has one parameter, but you gave two arguments.</p><p><strong>What to do.</strong> Make one list of them: <code class="literal">mean([512, 478])</code>.</p></div><div class="err"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> savings(first, second):
+    <span class="t-k">return</span> (first - second) / first
+
+savings(<span class="t-n">1080</span>)
+</code></pre></div><p class="err-msg">TypeError: savings() missing 1 required positional argument: 'second'</p><p><strong>What it means.</strong> The function needs two arguments, and got only one.</p><p><strong>What to do.</strong> Read the message: it says which one is missing.</p></div><div class="err"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> double(n):
+    <span class="t-b">print</span>(n * <span class="t-n">2</span>)
+
+double(<span class="t-n">5</span>) + <span class="t-n">1</span>
+</code></pre></div><p class="err-msg">TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'</p><p><strong>What it means.</strong> The function gives back <code class="literal">None</code>, and you cannot calculate with <code class="literal">None</code>.</p><p><strong>What to do.</strong> Use <code class="literal">return</code> in the function, not <code class="literal">print</code>.</p></div></div><div class="parsons" data-answer="{&quot;indent&quot;: [0, 1, 0, 0, 0], &quot;free&quot;: [], &quot;out&quot;: &quot;2700\n&quot;, &quot;done&quot;: &quot;Yes. First the definition, then the call.&quot;}"><span class="kicker">Put the lines in order</span><p>Drag the lines, or use the arrows. Indent a line with <span class="key">⇥</span>.</p><ol><li data-i="4" draggable="true"><code><span class="t-b">print</span>(length)</code></li><li data-i="0" draggable="true"><code><span class="t-k">def</span> to_seconds(minutes):</code></li><li data-i="3" draggable="true"><code>length = to_seconds(<span class="t-n">45</span>)</code></li><li data-i="1" draggable="true"><code><span class="t-k">return</span> minutes * <span class="t-n">60</span></code></li><li data-i="2" draggable="true"><code></code></li></ol><p class="sr result" role="status"></p></div></section>
+<section id="more-than-one-result">
+<span id="412--more-than-one-result"></span><h2>4.12 <span class="badge badge-star" title="Intermediate and Advanced">★</span> More than one result<a class="headerlink" href="#more-than-one-result" title="Link to this heading">¶</a></h2>
+<p>A function can give back two or more values, with a comma between them. You catch them with the same number of names:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> lowest_highest(values):
+    <span class="t-s">"""Return the lowest and the highest value."""</span>
+    <span class="t-k">return</span> <span class="t-b">min</span>(values), <span class="t-b">max</span>(values)
+
+low, high = lowest_highest([<span class="t-n">512</span>, <span class="t-n">478</span>, <span class="t-n">1903</span>, <span class="t-n">455</span>])
+<span class="t-b">print</span>(<span class="t-s">f"The range is {low} to {high} ms."</span>)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>The range is 455 to 1903 ms.
+</pre></div></div></section>
+<section id="docstrings-for-science">
+<span id="413--docstrings-for-science"></span><h2>4.13 <span class="badge badge-star" title="Intermediate and Advanced">★</span> Docstrings for science<a class="headerlink" href="#docstrings-for-science" title="Link to this heading">¶</a></h2>
+<p>In scientific Python, docstrings have a fixed form. It is called <em>numpydoc</em>. You see it in the help of every function of NumPy and SciPy. Use it for functions that others will use:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> cohens_d(group_1, group_2, sd):
+    <span class="t-s">"""Return the standardised difference between two means.
+
+    Parameters
+    ----------
+    group_1, group_2 : list of float
+        The values of the two groups.
+    sd : float
+        The pooled standard deviation.
+
+    Returns
+    -------
+    float
+        Positive if the mean of group 1 is higher.
+    """</span>
+    mean_1 = <span class="t-b">sum</span>(group_1) / <span class="t-b">len</span>(group_1)
+    mean_2 = <span class="t-b">sum</span>(group_2) / <span class="t-b">len</span>(group_2)
+    <span class="t-k">return</span> (mean_1 - mean_2) / sd
+
+<span class="t-b">print</span>(cohens_d([<span class="t-n">14</span>, <span class="t-n">18</span>, <span class="t-n">16</span>], [<span class="t-n">12</span>, <span class="t-n">13</span>, <span class="t-n">11</span>], sd=<span class="t-n">5</span>))
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>0.8
+</pre></div></div><div class="video"><a href="https://www.youtube.com/watch?v=ej3S30nC8Io" target="_blank" rel="noopener"><svg viewBox="0 0 48 34" aria-hidden="true"><rect width="48" height="34" rx="9"/><path d="M19 9.5 L32 17 L19 24.5 z"/></svg><span><span class="video-title">Documenting Python code (docstrings) [PythonLiveLessons #5]</span><span class="video-about">Video · Sebastiaan Mathôt · 29 minutes · YouTube</span></span></a><p><span class="badge badge-star" title="Intermediate and Advanced">★</span> A live lesson in which Sebastiaan adds docstrings to a real project, in the same form as above.</p></div></section>
+<section id="can-you-see-it-or-do-you-guess">
+<span id="414--can-you-see-it-or-do-you-guess"></span><h2>4.14 <span class="badge badge-star2" title="Advanced">★★</span> Can you see it, or do you guess?<a class="headerlink" href="#can-you-see-it-or-do-you-guess" title="Link to this heading">¶</a></h2>
+<p>In a detection task you show a faint light in half of the trials. The participant says “yes” or “no”. Somebody who always says yes has 100% <em>hits</em>. Is that good? No: that person also says yes when there is nothing. Those are <em>false alarms</em>.</p>
+<p><em>Signal detection theory</em> separates two things: how well you see (<strong>d’</strong>, “d-prime”) and how easily you say yes (the <strong>criterion</strong>) [1]. Both come from the same two proportions, so this is a job for two small functions:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">from</span> statistics <span class="t-k">import</span> NormalDist
+
+<span class="t-k">def</span> z(proportion):
+    <span class="t-s">"""Return the z value that belongs to a proportion."""</span>
+    <span class="t-k">return</span> NormalDist().inv_cdf(proportion)
+
+<span class="t-k">def</span> d_prime(hit_rate, false_alarm_rate):
+    <span class="t-s">"""Return the sensitivity. 0 means guessing."""</span>
+    <span class="t-k">return</span> z(hit_rate) - z(false_alarm_rate)
+
+<span class="t-k">def</span> criterion(hit_rate, false_alarm_rate):
+    <span class="t-s">"""Return the bias. Negative means: says yes easily."""</span>
+    <span class="t-k">return</span> -(z(hit_rate) + z(false_alarm_rate)) / <span class="t-n">2</span>
+
+people = [(<span class="t-s">"careful"</span>, <span class="t-n">0.60</span>, <span class="t-n">0.04</span>), (<span class="t-s">"eager"</span>, <span class="t-n">0.93</span>, <span class="t-n">0.41</span>)]
+<span class="t-rep">for</span> name, hits, alarms <span class="t-rep">in</span> people:
+    d, c = d_prime(hits, alarms), criterion(hits, alarms)
+    <span class="t-b">print</span>(<span class="t-s">f"{name:8} d' = {d:.2f}   criterion = {c:5.2f}"</span>)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>careful  d' = 2.00   criterion =  0.75
+eager    d' = 1.70   criterion = -0.62
+</pre></div></div><p>The eager participant has many more hits, but does not see better. The careful one does.</p>
+<p>There is a problem when a rate is exactly 0 or 1: the z value is then infinite, and <code class="docutils literal notranslate"><span class="pre">inv_cdf</span></code> stops with an error. A common solution is to add 0.5 to the number of hits and false alarms, and 1 to the number of trials [1]. You do that in an exercise.</p>
+</section>
+<section id="tools-for-larger-programs">
+<span id="415--tools-for-larger-programs"></span><h2>4.15 <span class="badge badge-star2" title="Advanced">★★</span> Tools for larger programs<a class="headerlink" href="#tools-for-larger-programs" title="Link to this heading">¶</a></h2>
+<p><strong>Type hints</strong> say which types a function expects. Python does not check them, but your editor does, and they are good documentation:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> d_prime_label(value: <span class="t-b">float</span>, limit: <span class="t-b">float</span> = <span class="t-n">1.0</span>) -&gt; <span class="t-b">str</span>:
+    <span class="t-s">"""Say in words how well someone can see the difference."""</span>
+    <span class="t-k">return</span> <span class="t-s">"clear"</span> <span class="t-cho">if</span> value &gt;= limit <span class="t-cho">else</span> <span class="t-s">"weak"</span>
+
+<span class="t-b">print</span>(d_prime_label(<span class="t-n">1.9</span>))
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>clear
+</pre></div></div><p><strong>A function is a value too.</strong> You can give it to another function. <code class="docutils literal notranslate"><span class="pre">sorted</span></code> uses that: <code class="docutils literal notranslate"><span class="pre">key</span></code> is the function that decides how to sort. <code class="docutils literal notranslate"><span class="pre">lambda</span></code> makes a small function without a name.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>participants = [(<span class="t-s">"Mila"</span>, <span class="t-n">512</span>), (<span class="t-s">"Noor"</span>, <span class="t-n">478</span>), (<span class="t-s">"Daan"</span>, <span class="t-n">601</span>)]
+
+<span class="t-b">print</span>(<span class="t-b">sorted</span>(participants, key=<span class="t-k">lambda</span> pair: pair[<span class="t-n">1</span>]))
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>[('Noor', 478), ('Mila', 512), ('Daan', 601)]
+</pre></div></div><p><strong>A debugger</strong> stops your program where it goes wrong and lets you look around. In Jupyter, type <code class="docutils literal notranslate"><span class="pre">%debug</span></code> in a new cell directly after an error. Type the name of a variable to see its value, and <code class="docutils literal notranslate"><span class="pre">q</span></code> to stop.</p>
+<div class="video"><a href="https://www.youtube.com/watch?v=rytP_vIjzeE" target="_blank" rel="noopener"><svg viewBox="0 0 48 34" aria-hidden="true"><rect width="48" height="34" rx="9"/><path d="M19 9.5 L32 17 L19 24.5 z"/></svg><span><span class="video-title">Python tricks: Type hints and static type checking</span><span class="video-about">Video · Sebastiaan Mathôt · 14 minutes · YouTube</span></span></a><p><span class="badge badge-star2" title="Advanced">★★</span> Type hints, and a program that checks them for you.</p></div><div class="video"><a href="https://www.youtube.com/watch?v=t8wo4dTkUJA" target="_blank" rel="noopener"><svg viewBox="0 0 48 34" aria-hidden="true"><rect width="48" height="34" rx="9"/><path d="M19 9.5 L32 17 L19 24.5 z"/></svg><span><span class="video-title">Visual debugging in Python with PDB and Rapunzel</span><span class="video-about">Video · Sebastiaan Mathôt · 20 minutes · YouTube</span></span></a><p><span class="badge badge-star2" title="Advanced">★★</span> Looking inside a program that stopped. The editor in the video is Sebastiaan's own, but the commands are those of <code class="literal">%debug</code>.</p></div></section>
+<section id="in-short">
+<span id="416-in-short"></span><h2>4.16 In short<a class="headerlink" href="#in-short" title="Link to this heading">¶</a></h2>
+<div class="patterns"><div class="pattern p-any"><div><h4>Calculate something</h4><p>Arguments in, result out.</p></div><pre class="hl"><code><span class="t-k">def</span> percentage(part, whole):
+    <span class="t-k">return</span> part / whole * <span class="t-n">100</span></code></pre></div><div class="pattern p-any"><div><h4>Optional argument</h4><p>The default value comes last.</p></div><pre class="hl"><code><span class="t-k">def</span> is_valid(rt, slowest=<span class="t-n">1500</span>):
+    <span class="t-k">return</span> rt &lt;= slowest</code></pre></div><div class="pattern p-cho"><div><h4>Guard</h4><p>First the strange cases, then the work.</p></div><pre class="hl"><code><span class="t-k">def</span> mean(values):
+    <span class="t-cho">if</span> <span class="t-b">len</span>(values) == <span class="t-n">0</span>:
+        <span class="t-k">return</span> <span class="t-k">None</span>
+    <span class="t-k">return</span> <span class="t-b">sum</span>(values) / <span class="t-b">len</span>(values)</code></pre></div><div class="pattern p-rep"><div><h4>Keep what you need</h4><p>An empty list, and <code class="literal">append</code>.</p></div><pre class="hl"><code><span class="t-k">def</span> clean(rts):
+    good = []
+    <span class="t-rep">for</span> rt <span class="t-rep">in</span> rts:
+        <span class="t-cho">if</span> rt &gt; <span class="t-n">150</span>:
+            good.append(rt)
+    <span class="t-k">return</span> good</code></pre></div><div class="pattern p-any"><div><h4>Test</h4><p>Claims that must be true.</p></div><pre class="hl"><code><span class="t-k">assert</span> mean([<span class="t-n">2</span>, <span class="t-n">4</span>]) == <span class="t-n">3</span>
+<span class="t-k">assert</span> mean([]) <span class="t-k">is</span> <span class="t-k">None</span></code></pre></div></div><p><strong>Words to know</strong></p>
+<dl class="simple myst">
+<dt>Function</dt><dd><p>A piece of code with a name, that you can use again.</p>
+</dd>
+<dt>Call</dt><dd><p>Using a function: its name and brackets.</p>
+</dd>
+<dt>Parameter, argument</dt><dd><p>The name inside the function, and the value that you give it.</p>
+</dd>
+<dt>Return value</dt><dd><p>What a function gives back.</p>
+</dd>
+<dt>Docstring</dt><dd><p>The text that says what a function does.</p>
+</dd>
+<dt>Local, global</dt><dd><p>Known only inside the function; known in the whole program.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">None</span></code></dt><dd><p>The value that means “nothing”.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">assert</span></code></dt><dd><p>A check that stops the program if it is not true.</p>
+</dd>
+</dl>
+</section>
+<section id="exercises">
+<span id="417-exercises"></span><h2>4.17 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">¶</a></h2>
+<div class="exercise lv-core docutils container" id="ex-percent">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 4.1</span> <strong>Percentage</strong></p><p>Write a function <code class="docutils literal notranslate"><span class="pre">percentage(part,</span> <span class="pre">whole)</span></code> that gives back the percentage.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> percentage(part, whole):
+
+
+<span class="t-b">print</span>(percentage(<span class="t-n">45</span>, <span class="t-n">60</span>))
+</code></pre></div></div><div class="check" hidden data-check="assert percentage(45, 60) is not None, &quot;Your function gives back nothing. Did you use `return`?&quot;
+assert percentage(45, 60) == 75, &quot;45 of 60 is 75%.&quot;
+assert percentage(1, 8) == 12.5, &quot;1 of 8 is 12.5%.&quot;"></div><details class="hint"><summary>Hint 1</summary><p>The body has one line. It starts with <code class="docutils literal notranslate"><span class="pre">return</span></code>.</p>
+</details></div>
+<div class="exercise lv-core docutils container" id="ex-returnit">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 4.2</span> <strong>Return, do not print</strong></p><p>This function shows the right answer, but you cannot calculate with it. Change the function. Do not change the last two lines.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> to_seconds(minutes):
+    <span class="t-b">print</span>(minutes * <span class="t-n">60</span>)
+
+total = to_seconds(<span class="t-n">2</span>) + to_seconds(<span class="t-n">3</span>)
+<span class="t-b">print</span>(total)
+</code></pre></div></div><div class="expect" data-expect="300"><span class="out-label">Your output should be</span><pre>300</pre></div></div>
+<div class="exercise lv-core docutils container" id="ex-validtrial">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 4.3</span> <strong>Is this trial valid?</strong></p><p>Write a function <code class="docutils literal notranslate"><span class="pre">is_valid(rt)</span></code> that gives back <code class="docutils literal notranslate"><span class="pre">True</span></code> if the reaction time is at least 150 and at most 1500 ms, and otherwise <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> is_valid(rt):
+</code></pre></div></div><div class="check" hidden data-check="assert is_valid(512) is True, &quot;512 ms is valid.&quot;
+assert is_valid(90) is False and is_valid(1903) is False, &quot;90 and 1903 are not valid.&quot;
+assert is_valid(150) is True and is_valid(1500) is True, &quot;150 and 1500 themselves are valid.&quot;"></div><details class="hint"><summary>Hint 1</summary><p>A question such as <code class="docutils literal notranslate"><span class="pre">rt</span> <span class="pre">&gt;=</span> <span class="pre">150</span></code> already gives <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code>. You can return it directly.</p>
+</details></div>
+<div class="exercise lv-core docutils container" id="ex-moodwords">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 4.4</span> <strong>Mood in words</strong></p><p>Write a function <code class="docutils literal notranslate"><span class="pre">mood(score)</span></code> that gives back <code class="docutils literal notranslate"><span class="pre">&quot;low&quot;</span></code> for scores below 4, <code class="docutils literal notranslate"><span class="pre">&quot;medium&quot;</span></code> for 4, 5 and 6, and <code class="docutils literal notranslate"><span class="pre">&quot;high&quot;</span></code> for 7 and more.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> mood(score):
+</code></pre></div></div><div class="check" hidden data-check="assert mood(3) == &quot;low&quot; and mood(1) == &quot;low&quot;, &quot;Below 4 is low.&quot;
+assert mood(4) == &quot;medium&quot; and mood(6) == &quot;medium&quot;, &quot;4, 5 and 6 are medium.&quot;
+assert mood(7) == &quot;high&quot; and mood(10) == &quot;high&quot;, &quot;7 and more is high.&quot;"></div></div>
+<div class="exercise lv-core docutils container" id="ex-missing">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 4.5</span> <strong>Count the missing values</strong></p><p>Write a function <code class="docutils literal notranslate"><span class="pre">count_missing(values)</span></code> that gives back how many values are <code class="docutils literal notranslate"><span class="pre">None</span></code>. Then write two <code class="docutils literal notranslate"><span class="pre">assert</span></code> tests of your own below it: one for a list with missing values, one for an empty list.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> count_missing(values):
+</code></pre></div></div><div class="check" hidden data-check="assert count_missing([7, None, 5, None]) == 2, &quot;There are two missing values in this list.&quot;
+assert count_missing([7, 5]) == 0 and count_missing([]) == 0, &quot;Here nothing is missing.&quot;
+assert count_missing([0, None]) == 1, &quot;0 is not missing. Use `is None`.&quot;"></div><details class="hint"><summary>Hint 1</summary><p>This is a counter from Chapter 3, inside a function.</p>
+</details></div>
+<div class="exercise lv-core docutils container" id="ex-repair4">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 4.6</span> <strong>Repair it</strong></p><p>This function should give back the mean of all values. The tests show that something is wrong. There is one mistake, and it is in a place you know from Chapter 3.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> mean(values):
+    total = <span class="t-n">0</span>
+    <span class="t-rep">for</span> value <span class="t-rep">in</span> values:
+        total += value
+        <span class="t-k">return</span> total / <span class="t-b">len</span>(values)
+
+<span class="t-k">assert</span> mean([<span class="t-n">6</span>]) == <span class="t-n">6</span>
+<span class="t-k">assert</span> mean([<span class="t-n">2</span>, <span class="t-n">4</span>]) == <span class="t-n">3</span>
+<span class="t-b">print</span>(<span class="t-s">"All tests passed."</span>)
+</code></pre></div></div><div class="check" hidden data-check="assert mean([1, 2, 6]) == 3, &quot;The mean of 1, 2 and 6 is 3.&quot;"></div><details class="hint"><summary>Hint 1</summary><p><code class="docutils literal notranslate"><span class="pre">return</span></code> ends the function. After how many values does this happen?</p>
+</details></div>
+<div class="exercise lv-star docutils container" id="ex-cleanrts">
+<p class="ex-head"><span class="badge badge-star" title="Intermediate and Advanced">★</span><span class="ex-no">Exercise 4.7</span> <strong>Clean the data</strong></p><p>Write <code class="docutils literal notranslate"><span class="pre">clean_rts(rts,</span> <span class="pre">fastest=150,</span> <span class="pre">slowest=1500)</span></code>. It gives back a list with only the valid reaction times. <code class="docutils literal notranslate"><span class="pre">None</span></code> can be in the list: leave it out too. Write a docstring.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> clean_rts(rts, fastest=<span class="t-n">150</span>, slowest=<span class="t-n">1500</span>):
+</code></pre></div></div><div class="check" hidden data-check="assert clean_rts([512, 90, 478, 1903]) == [512, 478], &quot;Only 512 and 478 are valid.&quot;
+assert clean_rts([512, None, 478]) == [512, 478], &quot;Leave out `None`. Check that first.&quot;
+assert clean_rts([1800], slowest=2000) == [1800], &quot;Use the parameters, not the numbers 150 and 1500.&quot;
+assert clean_rts([]) == [], &quot;An empty list gives an empty list.&quot;
+assert clean_rts.__doc__, &quot;The docstring is missing.&quot;"></div><details class="hint"><summary>Hint 1</summary><p>You cannot compare <code class="docutils literal notranslate"><span class="pre">None</span></code> with a number. Ask <code class="docutils literal notranslate"><span class="pre">rt</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">None</span> <span class="pre">and</span> <span class="pre">...</span></code>: if the first part is <code class="docutils literal notranslate"><span class="pre">False</span></code>, Python does not look at the second part.</p>
+</details></div>
+<div class="exercise lv-star docutils container" id="ex-describe">
+<p class="ex-head"><span class="badge badge-star" title="Intermediate and Advanced">★</span><span class="ex-no">Exercise 4.8</span> <strong>Mean and range</strong></p><p>Write <code class="docutils literal notranslate"><span class="pre">describe(values)</span></code> that gives back three values: the mean, the lowest and the highest.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> describe(values):
+
+
+mean, low, high = describe([<span class="t-n">4</span>, <span class="t-n">9</span>, <span class="t-n">5</span>])
+<span class="t-b">print</span>(mean, low, high)
+</code></pre></div></div><div class="check" hidden data-check="assert tuple(describe([4, 9, 5])) == (6, 4, 9), &quot;The mean is 6, the lowest 4, the highest 9, in this order.&quot;"></div></div>
+<div class="exercise lv-star docutils container" id="ex-aucfunction">
+<p class="ex-head"><span class="badge badge-star" title="Intermediate and Advanced">★</span><span class="ex-no">Exercise 4.9</span> <strong>Area under the curve</strong></p><p>In Chapter 2 you calculated the area under the curve for three measurements. Now write <code class="docutils literal notranslate"><span class="pre">area(times,</span> <span class="pre">values)</span></code> that works for any number of measurements. Every two neighbours add one part: the mean of the two values, times the time between them.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> area(times, values):
+
+
+<span class="t-b">print</span>(area([<span class="t-n">0</span>, <span class="t-n">20</span>, <span class="t-n">50</span>], [<span class="t-n">8.0</span>, <span class="t-n">14.0</span>, <span class="t-n">9.0</span>]))
+</code></pre></div></div><div class="check" hidden data-check="assert area([0, 20, 50], [8.0, 14.0, 9.0]) == 565, &quot;The area from Chapter 2 was 565.&quot;
+assert area([0, 10], [5, 5]) == 50, &quot;A flat line of 5 during 10 minutes is 50.&quot;
+assert area([0, 10, 20, 40], [0, 10, 10, 0]) == 250, &quot;Your function must work for 4 measurements too.&quot;"></div><details class="hint"><summary>Hint 1</summary><p>Use a position: <code class="docutils literal notranslate"><span class="pre">for</span> <span class="pre">i</span> <span class="pre">in</span> <span class="pre">range(1,</span> <span class="pre">len(times)):</span></code>. The neighbours are then at <code class="docutils literal notranslate"><span class="pre">i</span> <span class="pre">-</span> <span class="pre">1</span></code> and <code class="docutils literal notranslate"><span class="pre">i</span></code>: <code class="docutils literal notranslate"><span class="pre">values[i</span> <span class="pre">-</span> <span class="pre">1]</span></code> and <code class="docutils literal notranslate"><span class="pre">values[i]</span></code>.</p>
+</details></div>
+<div class="exercise lv-star2 docutils container" id="ex-sd">
+<p class="ex-head"><span class="badge badge-star2" title="Advanced">★★</span><span class="ex-no">Exercise 4.10</span> <strong>Standard deviation</strong></p><p>Write <code class="docutils literal notranslate"><span class="pre">sd(values,</span> <span class="pre">ddof=1)</span></code>. Divide the sum of the squared differences by <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">-</span> <span class="pre">ddof</span></code>. With <code class="docutils literal notranslate"><span class="pre">ddof=1</span></code> you estimate the standard deviation of the population, with <code class="docutils literal notranslate"><span class="pre">ddof=0</span></code> you describe only this group. Compare your answers with <code class="docutils literal notranslate"><span class="pre">statistics.stdev</span></code> and <code class="docutils literal notranslate"><span class="pre">statistics.pstdev</span></code>.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> sd(values, ddof=<span class="t-n">1</span>):
+</code></pre></div></div><div class="check" hidden data-check="import math
+import statistics
+data = [4.0, 9.0, 5.0, 7.5]
+assert math.isclose(sd(data), statistics.stdev(data)), &quot;With `ddof=1` it should be the same as `statistics.stdev`.&quot;
+assert math.isclose(sd(data, ddof=0), statistics.pstdev(data)), &quot;With `ddof=0` it should be the same as `statistics.pstdev`.&quot;"></div></div>
+<div class="exercise lv-star2 docutils container" id="ex-dprime">
+<p class="ex-head"><span class="badge badge-star2" title="Advanced">★★</span><span class="ex-no">Exercise 4.11</span> <strong>A safer d'</strong></p><p>Write <code class="docutils literal notranslate"><span class="pre">safe_d_prime(hits,</span> <span class="pre">signals,</span> <span class="pre">false_alarms,</span> <span class="pre">noise)</span></code>. It gets <em>numbers of trials</em>, not proportions. Add 0.5 to the hits and to the false alarms, and add 1 to the number of signal trials and noise trials. Then it also works for a perfect participant.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">from</span> statistics <span class="t-k">import</span> NormalDist
+
+<span class="t-k">def</span> safe_d_prime(hits, signals, false_alarms, noise):
+
+
+<span class="t-b">print</span>(safe_d_prime(<span class="t-n">50</span>, <span class="t-n">50</span>, <span class="t-n">0</span>, <span class="t-n">50</span>))
+</code></pre></div></div><div class="check" hidden data-check="assert abs(safe_d_prime(50, 50, 0, 50) - 4.661) &lt; 0.01, &quot;For a perfect participant with 50 + 50 trials d&#x27; is about 4.66.&quot;
+assert abs(safe_d_prime(25, 50, 25, 50)) &lt; 1e-9, &quot;Someone who guesses has a d&#x27; of 0.&quot;"></div></div>
+<div class="exercise lv-star2 docutils container" id="ex-psychometric">
+<p class="ex-head"><span class="badge badge-star2" title="Advanced">★★</span><span class="ex-no">Exercise 4.12</span> <strong>A function that makes a function</strong></p><p>The picture at the top of this chapter shows <em>psychometric functions</em>. The probability of “I see it” at intensity <code class="docutils literal notranslate"><span class="pre">x</span></code> is <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">(1</span> <span class="pre">+</span> <span class="pre">exp(-slope</span> <span class="pre">*</span> <span class="pre">(x</span> <span class="pre">-</span> <span class="pre">threshold)))</span></code>.</p>
+<p>Write <code class="docutils literal notranslate"><span class="pre">make_observer(threshold,</span> <span class="pre">slope)</span></code> that gives back a <em>function</em>. That function takes one argument, the intensity, and gives back the probability.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> math
+
+<span class="t-k">def</span> make_observer(threshold, slope):
+
+
+sharp = make_observer(threshold=<span class="t-n">10</span>, slope=<span class="t-n">2</span>)
+<span class="t-b">print</span>(sharp(<span class="t-n">10</span>), sharp(<span class="t-n">12</span>))
+</code></pre></div></div><div class="check" hidden data-check="assert callable(make_observer(10, 2)), &quot;`make_observer` should give back a function.&quot;
+assert abs(make_observer(10, 2)(10) - 0.5) &lt; 1e-9, &quot;At the threshold the probability is 0.5.&quot;
+assert make_observer(10, 2)(12) &gt; make_observer(10, 1)(12), &quot;With a steeper slope the probability rises faster.&quot;"></div><details class="hint"><summary>Hint 1</summary><p>You can write a <code class="docutils literal notranslate"><span class="pre">def</span></code> inside a <code class="docutils literal notranslate"><span class="pre">def</span></code>. The inner function remembers <code class="docutils literal notranslate"><span class="pre">threshold</span></code> and <code class="docutils literal notranslate"><span class="pre">slope</span></code>. Give it back without brackets.</p>
+</details></div>
+</section>
+<section id="sources">
+<h2>Sources<a class="headerlink" href="#sources" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Stanislaw, H., &amp; Todorov, N. (1999). Calculation of signal detection theory measures. <em>Behavior Research Methods, Instruments, &amp; Computers, 31</em>(1), 137-149. <a class="reference external" href="https://doi.org/10.3758/BF03207704">doi.org/10.3758/BF03207704</a></p></li>
+</ol>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="ch05_recursion.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">5. Recursion</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="ch03_program-flow.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">3. Program flow</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; Peter Wentworth, Jeffrey Elkner, Allen B. Downey and Chris Meyers; edition 2026-2027: Mark Span
+            </div>
+            Made with 
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">4. Functions</a><ul>
+<li><a class="reference internal" href="#the-problem-with-copying">4.1 The problem with copying</a></li>
+<li><a class="reference internal" href="#you-already-use-functions">4.2 You already use functions</a></li>
+<li><a class="reference internal" href="#write-your-own">4.3 Write your own</a></li>
+<li><a class="reference internal" href="#return-is-not-print">4.4 <code class="docutils literal notranslate"><span class="pre">return</span></code> is not <code class="docutils literal notranslate"><span class="pre">print</span></code></a></li>
+<li><a class="reference internal" href="#default-values-and-names">4.5 Default values and names</a></li>
+<li><a class="reference internal" href="#what-if-something-is-missing">4.6 What if something is missing?</a></li>
+<li><a class="reference internal" href="#say-what-it-does-the-docstring">4.7 Say what it does: the docstring</a></li>
+<li><a class="reference internal" href="#build-in-small-steps-and-test">4.8 Build in small steps, and test</a></li>
+<li><a class="reference internal" href="#what-happens-inside-stays-inside">4.9 What happens inside stays inside</a></li>
+<li><a class="reference internal" href="#functions-that-use-functions">4.10 Functions that use functions</a></li>
+<li><a class="reference internal" href="#when-it-goes-wrong">4.11 When it goes wrong</a></li>
+<li><a class="reference internal" href="#more-than-one-result">4.12 <span class="badge badge-star" title="Intermediate and Advanced">★</span> More than one result</a></li>
+<li><a class="reference internal" href="#docstrings-for-science">4.13 <span class="badge badge-star" title="Intermediate and Advanced">★</span> Docstrings for science</a></li>
+<li><a class="reference internal" href="#can-you-see-it-or-do-you-guess">4.14 <span class="badge badge-star2" title="Advanced">★★</span> Can you see it, or do you guess?</a></li>
+<li><a class="reference internal" href="#tools-for-larger-programs">4.15 <span class="badge badge-star2" title="Advanced">★★</span> Tools for larger programs</a></li>
+<li><a class="reference internal" href="#in-short">4.16 In short</a></li>
+<li><a class="reference internal" href="#exercises">4.17 Exercises</a></li>
+<li><a class="reference internal" href="#sources">Sources</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script>window.P4P = {"flow": {"for": "rep", "while": "rep", "in": "rep", "break": "rep", "continue": "rep", "if": "cho", "elif": "cho", "else": "cho"}, "key": ["False", "None", "True", "and", "as", "assert", "class", "def", "del", "except", "finally", "from", "global", "import", "is", "lambda", "nonlocal", "not", "or", "pass", "raise", "return", "try", "with", "yield"], "fn": ["abs", "all", "any", "bool", "dict", "enumerate", "float", "help", "input", "int", "isinstance", "len", "list", "max", "min", "open", "print", "range", "repr", "reversed", "round", "set", "sorted", "str", "sum", "tuple", "type", "zip"]};</script>
+    <script src="_static/documentation_options.js?v=7f41d439"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/book.js?v=785dfff1"></script>
+    </body>
+</html>

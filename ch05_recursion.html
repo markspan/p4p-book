@@ -1,0 +1,777 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="author" title="About these documents" href="about.html"><link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="6. Text, lists, dictionaries and sets" href="ch06_collections.html"><link rel="prev" title="4. Functions" href="ch04_functions.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>5. Recursion - Programming for Psychologists</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/book.css?v=62bbe3ed" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --ink: #17202e;
+  --ink-2: #55617a;
+  --paper: #ffffff;
+  --panel: #f3f6fb;
+  --line: #dbe2ee;
+  --line-2: #b9c4d8;
+  --rep: #2a62c9;
+  --rep-text: #1f51b0;
+  --rep-solid: #2459bd;
+  --rep-soft: #e8f0fe;
+  --cho: #d9600f;
+  --cho-text: #a94400;
+  --cho-solid: #b84d06;
+  --cho-soft: #fdeee2;
+  --hero: #f3f6fb;
+  --lab: #eef3ee;
+  --now: #d9e6fd;
+  --select: #bcd2fb;
+  --focus: #7aa5f2;
+  --good: #1f7a45;
+  --good-text: #17613a;
+  --good-soft: #e4f4ea;
+  --bad: #c0303d;
+  --bad-text: #a8232f;
+  --bad-soft: #fdeaec;
+  --code-str: #17613a;
+  --code-num: #7a3aa0;
+  --code-fn: #3c4a63;
+  --ink-red: #cf2436;
+  --ink-green: #1a7f37;
+  --ink-blue: #1c5fd0;
+  --font-stack: "Atkinson Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-stack--monospace: "Atkinson Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --color-brand-primary: #1f51b0;
+  --color-brand-content: #1f51b0;
+  --color-brand-visited: #1f51b0;
+  --color-foreground-primary: #17202e;
+  --color-foreground-secondary: #55617a;
+  --color-foreground-muted: #55617a;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f3f6fb;
+  --color-background-border: #dbe2ee;
+  --color-sidebar-background: #f3f6fb;
+  --color-sidebar-background-border: #dbe2ee;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --ink: #e8ecf4;
+  --ink-2: #a4b0c6;
+  --paper: #10151f;
+  --panel: #171e2b;
+  --line: #283245;
+  --line-2: #42506a;
+  --rep: #4a86ec;
+  --rep-text: #8ab4ff;
+  --rep-solid: #2f66cc;
+  --rep-soft: #18263f;
+  --cho: #d9701f;
+  --cho-text: #ffa868;
+  --cho-solid: #b2530f;
+  --cho-soft: #33210f;
+  --hero: #131a27;
+  --lab: #16241d;
+  --now: #22365b;
+  --select: #34528a;
+  --focus: #6d9cf5;
+  --good: #46b877;
+  --good-text: #7ad7a0;
+  --good-soft: #12291d;
+  --bad: #ef6a76;
+  --bad-text: #ff9aa3;
+  --bad-soft: #331a1f;
+  --code-str: #8fd6a8;
+  --code-num: #d0a5ee;
+  --code-fn: #c3cde0;
+  --ink-red: #ff7b86;
+  --ink-green: #5fd08a;
+  --ink-blue: #7fb0ff;
+  --font-stack: "Atkinson Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-stack--monospace: "Atkinson Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --color-brand-primary: #8ab4ff;
+  --color-brand-content: #8ab4ff;
+  --color-brand-visited: #8ab4ff;
+  --color-foreground-primary: #e8ecf4;
+  --color-foreground-secondary: #a4b0c6;
+  --color-foreground-muted: #a4b0c6;
+  --color-background-primary: #10151f;
+  --color-background-secondary: #171e2b;
+  --color-background-border: #283245;
+  --color-sidebar-background: #171e2b;
+  --color-sidebar-background-border: #283245;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --ink: #e8ecf4;
+  --ink-2: #a4b0c6;
+  --paper: #10151f;
+  --panel: #171e2b;
+  --line: #283245;
+  --line-2: #42506a;
+  --rep: #4a86ec;
+  --rep-text: #8ab4ff;
+  --rep-solid: #2f66cc;
+  --rep-soft: #18263f;
+  --cho: #d9701f;
+  --cho-text: #ffa868;
+  --cho-solid: #b2530f;
+  --cho-soft: #33210f;
+  --hero: #131a27;
+  --lab: #16241d;
+  --now: #22365b;
+  --select: #34528a;
+  --focus: #6d9cf5;
+  --good: #46b877;
+  --good-text: #7ad7a0;
+  --good-soft: #12291d;
+  --bad: #ef6a76;
+  --bad-text: #ff9aa3;
+  --bad-soft: #331a1f;
+  --code-str: #8fd6a8;
+  --code-num: #d0a5ee;
+  --code-fn: #c3cde0;
+  --ink-red: #ff7b86;
+  --ink-green: #5fd08a;
+  --ink-blue: #7fb0ff;
+  --font-stack: "Atkinson Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-stack--monospace: "Atkinson Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --color-brand-primary: #8ab4ff;
+  --color-brand-content: #8ab4ff;
+  --color-brand-visited: #8ab4ff;
+  --color-foreground-primary: #e8ecf4;
+  --color-foreground-secondary: #a4b0c6;
+  --color-foreground-muted: #a4b0c6;
+  --color-background-primary: #10151f;
+  --color-background-secondary: #171e2b;
+  --color-background-border: #283245;
+  --color-sidebar-background: #171e2b;
+  --color-sidebar-background-border: #283245;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">Programming for Psychologists</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  
+  <span class="sidebar-brand-text">Programming for Psychologists</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Read</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_first-program.html">1. Your first program</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_values-and-variables.html">2. Values and variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_program-flow.html">3. Program flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_functions.html">4. Functions</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">5. Recursion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_collections.html">6. Text, lists, dictionaries and sets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_plotting.html">7. Plotting with matplotlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_numpy.html">8. NumPy: whole tables at once</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_fitting.html">9. Fitting a model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_files.html">10. Files</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Work with the data</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="work01_first-numbers.html">Meeting 1: first numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="work02_all-rows.html">Meeting 2: all rows at once</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Look up</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="reference.html">Quick reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="next.html">After this course</a></li>
+<li class="toctree-l1"><a class="reference internal" href="about.html">About this book</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contrib.html">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gfdl.html">GNU Free Documentation License</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="recursion">
+<span id="5-recursion"></span><h1>5. Recursion<a class="headerlink" href="#recursion" title="Link to this heading">¶</a></h1>
+<header class="hero"><div class="hero-art" aria-hidden="true"><svg preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420"><defs><marker id="hero_05-i" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--ink-2)"/></marker><marker id="hero_05-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--rep)"/></marker><marker id="hero_05-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--cho)"/></marker></defs><path opacity=".75" d="M742 257 L740 272 M742 257 L733 266 M733 246 L722 254 M733 246 L719 244 M728 240 L718 251 M728 240 L714 243 M728 224 L714 226 M728 224 L718 214 M727 213 L717 225 M727 213 L713 212 M728 201 L715 200 M728 201 L719 192 M732 179 L717 177 M732 179 L721 169 M744 169 L734 156 M744 169 L746 154 M727 184 L715 192 M727 184 L712 182 M729 170 L714 169 M729 170 L720 159 M738 154 L723 154 M738 154 L728 142 M748 147 L740 136 M748 147 L748 133 M752 144 L735 144 M752 144 L740 132 M762 134 L751 124 M762 134 L762 120 M781 123 L771 111 M781 123 L781 108 M795 122 L795 106 M795 122 L807 112 M761 155 L749 166 M761 155 L746 153 M764 143 L749 143 M764 143 L755 133 M766 128 L750 131 M766 128 L753 118 M779 115 L767 101 M779 115 L781 98 M786 118 L772 121 M786 118 L776 109 M794 107 L781 98 M794 107 L793 91 M816 95 L806 82 M816 95 L818 80 M830 98 L831 83 M830 98 L840 89 M792 99 L774 101 M792 99 L778 85 M803 88 L788 77 M803 88 L801 69 M820 82 L806 73 M820 82 L818 64 M838 81 L839 63 M838 81 L850 68 M843 77 L829 67 M843 77 L843 61 M859 72 L856 53 M859 72 L871 59 M875 83 L875 67 M875 83 L886 71 M886 92 L896 79 M886 92 L900 89 M791 133 L780 145 M791 133 L774 129 M795 117 L780 114 M795 117 L785 102 M804 98 L785 97 M804 98 L794 83 M817 88 L806 73 M817 88 L819 70 M829 88 L814 87 M829 88 L820 76 M842 79 L832 68 M842 79 L844 66 M861 71 L853 56 M861 71 L866 56 M873 74 L877 59 M873 74 L884 65 M831 73 L813 72 M831 73 L820 59 M846 63 L836 51 M846 63 L846 47 M865 50 L853 34 M865 50 L867 32 M881 51 L884 33 M881 51 L895 38 M883 58 L868 49 M883 58 L880 42 M900 55 L899 38 M900 55 L913 42 M923 64 L924 47 M923 64 L936 52 M933 76 L945 67 M933 76 L950 78 M874 90 L859 90 M874 90 L865 80 M884 80 L875 69 M884 80 L886 65 M894 78 L883 70 M894 78 L893 64 M906 75 L905 62 M906 75 L914 63 M911 62 L898 52 M911 62 L906 45 M926 59 L924 41 M926 59 L935 45 M945 66 L942 52 M945 66 L955 53 M958 74 L967 59 M958 74 L976 72 M936 75 L922 66 M936 75 L933 59 M954 74 L954 58 M954 74 L964 62 M973 80 L972 64 M973 80 L984 66 M982 90 L992 79 M982 90 L997 89 M979 90 L975 76 M979 90 L986 76 M994 97 L1005 84 M994 97 L1010 95 M1003 111 L1012 96 M1003 111 L1017 106 M1007 124 L1020 121 M1007 124 L1019 132 M860 133 L847 145 M860 133 L844 133 M862 117 L845 118 M862 117 L850 104 M870 96 L853 95 M870 96 L857 83 M885 84 L875 67 M885 84 L889 65 M892 89 L875 88 M892 89 L880 77 M904 79 L894 68 M904 79 L902 64 M925 72 L915 62 M925 72 L925 58 M940 74 L942 59 M940 74 L953 65 M943 67 L928 60 M943 67 L937 52 M954 61 L945 46 M954 61 L958 45 M972 66 L965 53 M972 66 L977 54 M985 67 L990 52 M985 67 L998 61 M985 62 L972 50 M985 62 L986 46 M1003 62 L1006 44 M1003 62 L1017 48 M1017 79 L1020 64 M1017 79 L1030 70 M1025 89 L1037 78 M1025 89 L1039 92 M968 78 L955 73 M968 78 L961 65 M982 67 L975 51 M982 67 L990 51 M998 66 L988 53 M998 66 L1002 49 M1012 71 L1017 57 M1012 71 L1024 63 M1023 76 L1014 63 M1023 76 L1028 60 M1039 78 L1043 63 M1039 78 L1053 67 M1056 96 L1062 82 M1056 96 L1068 91 M1063 110 L1076 104 M1063 110 L1076 117 M1053 82 L1043 67 M1053 82 L1059 66 M1071 87 L1077 70 M1071 87 L1086 82 M1083 99 L1087 83 M1083 99 L1098 91 M1094 111 L1109 100 M1094 111 L1111 115 M1088 123 L1091 109 M1088 123 L1100 115 M1096 135 L1108 127 M1096 135 L1110 140 M1100 146 L1112 136 M1100 146 L1115 148 M1101 160 L1117 159 M1101 160 L1111 172 M997 89 L980 86 M997 89 L985 76 M1012 80 L1005 68 M1012 80 L1015 66 M1023 73 L1013 61 M1023 73 L1023 55 M1039 71 L1038 53 M1039 71 L1049 59 M1049 73 L1039 59 M1049 73 L1052 57 M1062 73 L1061 57 M1062 73 L1072 61 M1084 81 L1084 64 M1084 81 L1097 68 M1095 95 L1107 85 M1095 95 L1111 96 M1073 83 L1062 70 M1073 83 L1074 64 M1086 86 L1086 71 M1086 86 L1097 75 M1110 94 L1112 77 M1110 94 L1120 83 M1122 106 L1133 94 M1122 106 L1138 106 M1123 112 L1123 95 M1123 112 L1134 100 M1133 122 L1144 110 M1133 122 L1150 122 M1140 145 L1154 136 M1140 145 L1157 148 M1138 158 L1153 160 M1138 158 L1148 170 M1098 132 L1089 120 M1098 132 L1099 117 M1113 134 L1117 120 M1113 134 L1126 126 M1127 144 L1132 130 M1127 144 L1141 137 M1132 153 L1141 145 M1132 153 L1145 155 M1146 151 L1148 134 M1146 151 L1159 140 M1155 166 L1166 156 M1155 166 L1171 169 M1157 180 L1168 170 M1157 180 L1170 182 M1159 192 L1176 192 M1159 192 L1171 203 M1143 182 L1144 169 M1143 182 L1154 174 M1149 190 L1158 182 M1149 190 L1161 190 M1159 207 L1173 197 M1159 207 L1174 209 M1157 221 L1171 223 M1157 221 L1165 233 M1156 223 L1165 212 M1156 223 L1170 224 M1154 234 L1166 233 M1154 234 L1164 242 M1154 254 L1170 252 M1154 254 L1168 265 M1145 264 L1158 275 M1145 264 L1147 279" fill="none" stroke="var(--rep)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".75" d="M750 242 L742 257 M750 242 L733 246 M744 230 L728 240 M744 230 L728 224 M743 206 L727 213 M743 206 L728 201 M749 188 L732 179 M749 188 L744 169 M746 180 L727 184 M746 180 L729 170 M755 164 L738 154 M755 164 L748 147 M770 150 L752 144 M770 150 L762 134 M787 140 L781 123 M787 140 L795 122 M780 149 L761 155 M780 149 L764 143 M786 134 L766 128 M786 134 L779 115 M803 123 L786 118 M803 123 L794 107 M822 114 L816 95 M822 114 L830 98 M814 107 L792 99 M814 107 L803 88 M831 101 L820 82 M831 101 L838 81 M853 95 L843 77 M853 95 L859 72 M870 102 L875 83 M870 102 L886 92 M813 126 L791 133 M813 126 L795 117 M823 109 L804 98 M823 109 L817 88 M846 96 L829 88 M846 96 L842 79 M863 91 L861 71 M863 91 L873 74 M852 82 L831 73 M852 82 L846 63 M872 71 L865 50 M872 71 L881 51 M894 76 L883 58 M894 76 L900 55 M914 84 L923 64 M914 84 L933 76 M889 97 L874 90 M889 97 L884 80 M903 92 L894 78 M903 92 L906 75 M922 80 L911 62 M922 80 L926 59 M941 85 L945 66 M941 85 L958 74 M947 92 L936 75 M947 92 L954 74 M966 98 L973 80 M966 98 L982 90 M978 108 L979 90 M978 108 L994 97 M988 122 L1003 111 M988 122 L1007 124 M880 126 L860 133 M880 126 L862 117 M890 107 L870 96 M890 107 L885 84 M911 96 L892 89 M911 96 L904 79 M930 90 L925 72 M930 90 L940 74 M957 82 L943 67 M957 82 L954 61 M974 83 L972 66 M974 83 L985 67 M991 81 L985 62 M991 81 L1003 62 M1007 94 L1017 79 M1007 94 L1025 89 M984 89 L968 78 M984 89 L982 67 M1001 87 L998 66 M1001 87 L1012 71 M1027 94 L1023 76 M1027 94 L1039 78 M1044 109 L1056 96 M1044 109 L1063 110 M1056 103 L1053 82 M1056 103 L1071 87 M1072 115 L1083 99 M1072 115 L1094 111 M1078 137 L1088 123 M1078 137 L1096 135 M1083 153 L1100 146 M1083 153 L1101 160 M1015 98 L997 89 M1015 98 L1012 80 M1031 91 L1023 73 M1031 91 L1039 71 M1055 93 L1049 73 M1055 93 L1062 73 M1075 101 L1084 81 M1075 101 L1095 95 M1079 104 L1073 83 M1079 104 L1086 86 M1101 113 L1110 94 M1101 113 L1122 106 M1114 130 L1123 112 M1114 130 L1133 122 M1120 149 L1140 145 M1120 149 L1138 158 M1104 150 L1098 132 M1104 150 L1113 134 M1117 159 L1127 144 M1117 159 L1132 153 M1136 170 L1146 151 M1136 170 L1155 166 M1140 186 L1157 180 M1140 186 L1159 192 M1134 197 L1143 182 M1134 197 L1149 190 M1141 213 L1159 207 M1141 213 L1157 221 M1139 229 L1156 223 M1139 229 L1154 234 M1136 246 L1154 254 M1136 246 L1145 264" fill="none" stroke="var(--rep)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".75" d="M766 228 L750 242 M766 228 L744 230 M765 207 L743 206 M765 207 L749 188 M771 181 L746 180 M771 181 L755 164 M786 165 L770 150 M786 165 L787 140 M803 151 L780 149 M803 151 L786 134 M819 138 L803 123 M819 138 L822 114 M834 125 L814 107 M834 125 L831 101 M855 122 L853 95 M855 122 L870 102 M838 129 L813 126 M838 129 L823 109 M859 114 L846 96 M859 114 L863 91 M870 100 L852 82 M870 100 L872 71 M896 102 L894 76 M896 102 L914 84 M904 111 L889 97 M904 111 L903 92 M926 105 L922 80 M926 105 L941 85 M950 116 L947 92 M950 116 L966 98 M966 127 L978 108 M966 127 L988 122 M907 127 L880 126 M907 127 L890 107 M928 114 L911 96 M928 114 L930 90 M968 104 L957 82 M968 104 L974 83 M987 108 L991 81 M987 108 L1007 94 M997 111 L984 89 M997 111 L1001 87 M1022 118 L1027 94 M1022 118 L1044 109 M1049 128 L1056 103 M1049 128 L1072 115 M1059 150 L1078 137 M1059 150 L1083 153 M1030 117 L1015 98 M1030 117 L1031 91 M1055 117 L1055 93 M1055 117 L1075 101 M1079 129 L1079 104 M1079 129 L1101 113 M1095 146 L1114 130 M1095 146 L1120 149 M1100 171 L1104 150 M1100 171 L1117 159 M1116 186 L1136 170 M1116 186 L1140 186 M1119 210 L1134 197 M1119 210 L1141 213 M1118 229 L1139 229 M1118 229 L1136 246" fill="none" stroke="var(--rep)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".75" d="M791 217 L766 228 M791 217 L765 207 M800 192 L771 181 M800 192 L786 165 M828 165 L803 151 M828 165 L819 138 M848 153 L834 125 M848 153 L855 122 M866 142 L838 129 M866 142 L859 114 M886 131 L870 100 M886 131 L896 102 M917 134 L904 111 M917 134 L926 105 M942 143 L950 116 M942 143 L966 127 M936 141 L907 127 M936 141 L928 114 M970 134 L968 104 M970 134 L987 108 M1005 140 L997 111 M1005 140 L1022 118 M1031 156 L1049 128 M1031 156 L1059 150 M1040 146 L1030 117 M1040 146 L1055 117 M1065 158 L1079 129 M1065 158 L1095 146 M1086 194 L1100 171 M1086 194 L1116 186 M1093 217 L1119 210 M1093 217 L1118 229" fill="none" stroke="var(--rep)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".75" d="M827 215 L791 217 M827 215 L800 192 M852 189 L828 165 M852 189 L848 153 M889 171 L866 142 M889 171 L886 131 M919 170 L917 134 M919 170 L942 143 M961 169 L936 141 M961 169 L970 134 M998 176 L1005 140 M998 176 L1031 156 M1035 185 L1040 146 M1035 185 L1065 158 M1056 214 L1086 194 M1056 214 L1093 217" fill="none" stroke="var(--rep)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".75" d="M870 228 L827 215 M870 228 L852 189 M906 213 L889 171 M906 213 L919 170 M972 214 L961 169 M972 214 L998 176 M1012 229 L1035 185 M1012 229 L1056 214" fill="none" stroke="var(--rep)" stroke-width="6.0" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".75" d="M907 267 L870 228 M907 267 L906 213 M964 269 L972 214 M964 269 L1012 229" fill="none" stroke="var(--rep)" stroke-width="6.9" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".75" d="M930 333 L907 267 M930 333 L964 269" fill="none" stroke="var(--rep)" stroke-width="7.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".75" d="M930 425 L930 333" fill="none" stroke="var(--rep)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".75" d="M459 280 L445 288 M459 280 L444 277 M460 268 L445 269 M460 268 L449 256 M469 248 L451 247 M469 248 L459 235 M482 237 L470 223 M482 237 L486 220 M481 240 L464 243 M481 240 L466 229 M493 227 L482 216 M493 227 L490 212 M510 218 L496 208 M510 218 L506 203 M529 213 L529 194 M529 213 L541 198 M497 225 L477 226 M497 225 L482 214 M510 212 L497 198 M510 212 L509 193 M524 203 L511 191 M524 203 L522 184 M541 201 L541 183 M541 201 L552 186 M547 204 L531 195 M547 204 L540 186 M564 201 L561 186 M564 201 L570 188 M590 203 L589 185 M590 203 L602 189 M604 218 L614 205 M604 218 L621 219 M555 232 L538 234 M555 232 L542 223 M563 222 L550 213 M563 222 L559 206 M584 211 L571 200 M584 211 L584 195 M595 210 L593 195 M595 210 L603 199 M606 206 L592 194 M606 206 L606 189 M623 205 L623 187 M623 205 L637 192 M638 213 L636 198 M638 213 L648 200 M651 221 L663 207 M651 221 L669 217 M650 232 L641 220 M650 232 L650 216 M661 235 L661 221 M661 235 L671 224 M681 243 L685 227 M681 243 L693 234 M688 252 L700 242 M688 252 L704 253 M703 254 L706 236 M703 254 L717 244 M711 267 L723 257 M711 267 L726 267 M719 288 L734 275 M719 288 L736 290 M718 305 L737 306 M718 305 L731 318" fill="none" stroke="var(--rep)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".75" d="M479 276 L459 280 M479 276 L460 268 M487 257 L469 248 M487 257 L482 237 M503 245 L481 240 M503 245 L493 227 M521 235 L510 218 M521 235 L529 213 M519 233 L497 225 M519 233 L510 212 M534 223 L524 203 M534 223 L541 201 M561 221 L547 204 M561 221 L564 201 M584 226 L590 203 M584 226 L604 218 M574 238 L555 232 M574 238 L563 222 M591 228 L584 211 M591 228 L595 210 M615 225 L606 206 M615 225 L623 205 M632 231 L638 213 M632 231 L651 221 M655 250 L650 232 M655 250 L661 235 M670 258 L681 243 M670 258 L688 252 M692 274 L703 254 M692 274 L711 267 M697 295 L719 288 M697 295 L718 305" fill="none" stroke="var(--rep)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".75" d="M505 278 L479 276 M505 278 L487 257 M523 261 L503 245 M523 261 L521 235 M539 250 L519 233 M539 250 L534 223 M566 247 L561 221 M566 247 L584 226 M594 252 L574 238 M594 252 L591 228 M617 251 L615 225 M617 251 L632 231 M654 272 L655 250 M654 272 L670 258 M671 290 L692 274 M671 290 L697 295" fill="none" stroke="var(--rep)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".75" d="M536 291 L505 278 M536 291 L523 261 M557 278 L539 250 M557 278 L566 247 M608 282 L594 252 M608 282 L617 251 M639 297 L654 272 M639 297 L671 290" fill="none" stroke="var(--rep)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".75" d="M566 319 L536 291 M566 319 L557 278 M610 322 L608 282 M610 322 L639 297" fill="none" stroke="var(--rep)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".75" d="M590 365 L566 319 M590 365 L610 322" fill="none" stroke="var(--rep)" stroke-width="6.0" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".75" d="M590 425 L590 365" fill="none" stroke="var(--rep)" stroke-width="6.9" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".75" d="M1035 316 L1025 325 M1035 316 L1020 315 M1034 302 L1019 305 M1034 302 L1024 293 M1033 290 L1017 294 M1033 290 L1017 282 M1040 275 L1027 265 M1040 275 L1035 259 M1054 271 L1038 274 M1054 271 L1040 262 M1062 260 L1050 250 M1062 260 L1058 245 M1078 245 L1066 236 M1078 245 L1075 231 M1091 242 L1089 226 M1091 242 L1102 228 M1084 252 L1067 254 M1084 252 L1073 241 M1095 242 L1085 229 M1095 242 L1095 227 M1106 235 L1093 224 M1106 235 L1105 220 M1121 234 L1119 219 M1121 234 L1131 221 M1132 234 L1124 224 M1132 234 L1134 219 M1145 235 L1145 219 M1145 235 L1156 226 M1156 243 L1156 229 M1156 243 L1165 233 M1166 250 L1175 241 M1166 250 L1179 249 M1120 235 L1103 234 M1120 235 L1106 225 M1131 223 L1120 210 M1131 223 L1129 205 M1159 221 L1152 207 M1159 221 L1163 207 M1175 222 L1180 206 M1175 222 L1190 215 M1185 221 L1178 206 M1185 221 L1191 206 M1199 223 L1203 204 M1199 223 L1213 213 M1209 232 L1210 216 M1209 232 L1221 221 M1222 242 L1234 231 M1222 242 L1242 241 M1168 227 L1153 220 M1168 227 L1160 211 M1182 220 L1176 202 M1182 220 L1188 204 M1206 222 L1203 204 M1206 222 L1215 207 M1220 230 L1229 215 M1220 230 L1235 224 M1241 235 L1238 214 M1241 235 L1254 219 M1253 249 L1265 235 M1253 249 L1270 249 M1257 267 L1269 254 M1257 267 L1273 263 M1261 281 L1278 277 M1261 281 L1276 290" fill="none" stroke="var(--cho)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".75" d="M1052 308 L1035 316 M1052 308 L1034 302 M1053 292 L1033 290 M1053 292 L1040 275 M1072 274 L1054 271 M1072 274 L1062 260 M1087 263 L1078 245 M1087 263 L1091 242 M1102 259 L1084 252 M1102 259 L1095 242 M1115 253 L1106 235 M1115 253 L1121 234 M1138 252 L1132 234 M1138 252 L1145 235 M1151 258 L1156 243 M1151 258 L1166 250 M1140 242 L1120 235 M1140 242 L1131 223 M1163 239 L1159 221 M1163 239 L1175 222 M1188 241 L1185 221 M1188 241 L1199 223 M1202 250 L1209 232 M1202 250 L1222 242 M1182 241 L1168 227 M1182 241 L1182 220 M1204 244 L1206 222 M1204 244 L1220 230 M1234 259 L1241 235 M1234 259 L1253 249 M1240 277 L1257 267 M1240 277 L1261 281" fill="none" stroke="var(--cho)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".75" d="M1074 305 L1052 308 M1074 305 L1053 292 M1089 287 L1072 274 M1089 287 L1087 263 M1117 276 L1102 259 M1117 276 L1115 253 M1137 274 L1138 252 M1137 274 L1151 258 M1158 262 L1140 242 M1158 262 L1163 239 M1182 266 L1188 241 M1182 266 L1202 250 M1192 265 L1182 241 M1192 265 L1204 244 M1216 281 L1234 259 M1216 281 L1240 277" fill="none" stroke="var(--cho)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".75" d="M1104 312 L1074 305 M1104 312 L1089 287 M1128 300 L1117 276 M1128 300 L1137 274 M1166 292 L1158 262 M1166 292 L1182 266 M1188 298 L1192 265 M1188 298 L1216 281" fill="none" stroke="var(--cho)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".75" d="M1131 334 L1104 312 M1131 334 L1128 300 M1165 330 L1166 292 M1165 330 L1188 298" fill="none" stroke="var(--cho)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".75" d="M1150 373 L1131 334 M1150 373 L1165 330" fill="none" stroke="var(--cho)" stroke-width="6.0" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".75" d="M1150 425 L1150 373" fill="none" stroke="var(--cho)" stroke-width="6.9" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="hero-text"><p class="hero-kicker">Chapter 5</p><p class="hero-title">Recursion</p><p class="hero-lead">Solve a large problem with a smaller version of the same problem.</p><ul class="hero-meta"><li>For meeting 3</li><li>Reading and trying: about 45 minutes</li><li>Needs: Chapter 4</li></ul><a class="hero-button" href="ch05_recursion.ipynb" download>Download as Jupyter notebook</a></div></header><p>Look closely at a branch of one of the trees above. It is a small tree itself. And <em>its</em> branches are trees again. The rule for drawing the whole forest is only a few lines long: <em>draw a branch, and then draw two smaller trees at the end of it.</em> The rule uses itself. That is <strong>recursion</strong>.</p>
+<p>You find this pattern in nature, in the branches of a nerve cell, and in language.</p>
+<div class="box box-goals docutils container">
+<p class="box-title">After this chapter you can</p><ul class="simple">
+<li><p>explain what recursion is, with an example from daily life</p></li>
+<li><p>write a function that calls itself, and make sure that it stops</p></li>
+<li><p>follow a recursive call step by step</p></li>
+<li><p>go through data that are nested: lists inside lists</p></li>
+<li><p>decide when a loop is the better choice</p></li>
+</ul>
+</div>
+<section id="a-sentence-in-a-sentence">
+<span id="51-a-sentence-in-a-sentence"></span><h2>5.1 A sentence in a sentence<a class="headerlink" href="#a-sentence-in-a-sentence" title="Link to this heading">¶</a></h2>
+<blockquote>
+<div><p>The dog slept.</p>
+<p>The dog <strong>that chased the cat</strong> slept.</p>
+<p>The dog that chased the cat <strong>that ate the fish</strong> slept.</p>
+</div></blockquote>
+<p>A sentence can contain a sentence, which can contain a sentence. With a few rules and a small number of words you can make sentences without end. Some researchers think that this ability is the core of human language [1].</p>
+<p>People have limits, though. <em>The fish the cat the dog chased ate was fresh</em> is a correct English sentence, but hardly anyone understands it at once. We lose track of what still has to be finished. Python does not: it keeps a perfect list of unfinished business. You will see that list in this chapter.</p>
+</section>
+<section id="a-function-that-calls-itself">
+<span id="52-a-function-that-calls-itself"></span><h2>5.2 A function that calls itself<a class="headerlink" href="#a-function-that-calls-itself" title="Link to this heading">¶</a></h2>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> countdown(n):
+    <span class="t-cho">if</span> n == <span class="t-n">0</span>:
+        <span class="t-b">print</span>(<span class="t-s">"Start!"</span>)
+    <span class="t-cho">else</span>:
+        <span class="t-b">print</span>(n)
+        countdown(n - <span class="t-n">1</span>)
+
+countdown(<span class="t-n">3</span>)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>3
+2
+1
+Start!
+</pre></div></div><p>The last line of the function calls the function again, with a smaller number. Step through it. Watch what happens to <code class="docutils literal notranslate"><span class="pre">n</span></code>: every call has its own.</p>
+<figure class="trace deep" data-names="[]" data-steps="[{&quot;line&quot;: 1, &quot;text&quot;: &quot;Python reads the function `countdown` and remembers it. The body does not run yet.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: []}]}, {&quot;line&quot;: 1, &quot;text&quot;: &quot;Python jumps into `countdown`. `n` gets `2`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: []}, {&quot;name&quot;: &quot;countdown&quot;, &quot;vars&quot;: [[&quot;n&quot;, &quot;2&quot;, true]]}]}, {&quot;line&quot;: 2, &quot;text&quot;: &quot;Is `n == 0`? `2 == 0` is **False**. Python skips the indented lines.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: []}, {&quot;name&quot;: &quot;countdown&quot;, &quot;vars&quot;: [[&quot;n&quot;, &quot;2&quot;, false]]}]}, {&quot;line&quot;: 5, &quot;text&quot;: &quot;Python prints: `2`&quot;, &quot;out&quot;: &quot;2\n&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: []}, {&quot;name&quot;: &quot;countdown&quot;, &quot;vars&quot;: [[&quot;n&quot;, &quot;2&quot;, false]]}]}, {&quot;line&quot;: 1, &quot;text&quot;: &quot;Python jumps into `countdown`. `n` gets `1`.&quot;, &quot;out&quot;: &quot;2\n&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: []}, {&quot;name&quot;: &quot;countdown&quot;, &quot;vars&quot;: [[&quot;n&quot;, &quot;2&quot;, false]]}, {&quot;name&quot;: &quot;countdown&quot;, &quot;vars&quot;: [[&quot;n&quot;, &quot;1&quot;, true]]}]}, {&quot;line&quot;: 2, &quot;text&quot;: &quot;Is `n == 0`? `1 == 0` is **False**. Python skips the indented lines.&quot;, &quot;out&quot;: &quot;2\n&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: []}, {&quot;name&quot;: &quot;countdown&quot;, &quot;vars&quot;: [[&quot;n&quot;, &quot;2&quot;, false]]}, {&quot;name&quot;: &quot;countdown&quot;, &quot;vars&quot;: [[&quot;n&quot;, &quot;1&quot;, false]]}]}, {&quot;line&quot;: 5, &quot;text&quot;: &quot;Python prints: `1`&quot;, &quot;out&quot;: &quot;2\n1\n&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: []}, {&quot;name&quot;: &quot;countdown&quot;, &quot;vars&quot;: [[&quot;n&quot;, &quot;2&quot;, false]]}, {&quot;name&quot;: &quot;countdown&quot;, &quot;vars&quot;: [[&quot;n&quot;, &quot;1&quot;, false]]}]}, {&quot;line&quot;: 1, &quot;text&quot;: &quot;Python jumps into `countdown`. `n` gets `0`.&quot;, &quot;out&quot;: &quot;2\n1\n&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: []}, {&quot;name&quot;: &quot;countdown&quot;, &quot;vars&quot;: [[&quot;n&quot;, &quot;2&quot;, false]]}, {&quot;name&quot;: &quot;countdown&quot;, &quot;vars&quot;: [[&quot;n&quot;, &quot;1&quot;, false]]}, {&quot;name&quot;: &quot;countdown&quot;, &quot;vars&quot;: [[&quot;n&quot;, &quot;0&quot;, true]]}]}, {&quot;line&quot;: 2, &quot;text&quot;: &quot;Is `n == 0`? `0 == 0` is **True**. Python runs the indented lines.&quot;, &quot;out&quot;: &quot;2\n1\n&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: []}, {&quot;name&quot;: &quot;countdown&quot;, &quot;vars&quot;: [[&quot;n&quot;, &quot;2&quot;, false]]}, {&quot;name&quot;: &quot;countdown&quot;, &quot;vars&quot;: [[&quot;n&quot;, &quot;1&quot;, false]]}, {&quot;name&quot;: &quot;countdown&quot;, &quot;vars&quot;: [[&quot;n&quot;, &quot;0&quot;, false]]}]}, {&quot;line&quot;: 3, &quot;text&quot;: &quot;Python prints: `Start!`&quot;, &quot;out&quot;: &quot;2\n1\nStart!\n&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: []}, {&quot;name&quot;: &quot;countdown&quot;, &quot;vars&quot;: [[&quot;n&quot;, &quot;2&quot;, false]]}, {&quot;name&quot;: &quot;countdown&quot;, &quot;vars&quot;: [[&quot;n&quot;, &quot;1&quot;, false]]}, {&quot;name&quot;: &quot;countdown&quot;, &quot;vars&quot;: [[&quot;n&quot;, &quot;0&quot;, false]]}]}, {&quot;line&quot;: 3, &quot;text&quot;: &quot;`countdown` is finished. There is no `return`, so it gives back `None`.&quot;, &quot;out&quot;: &quot;2\n1\nStart!\n&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: []}, {&quot;name&quot;: &quot;countdown&quot;, &quot;vars&quot;: [[&quot;n&quot;, &quot;2&quot;, false]]}, {&quot;name&quot;: &quot;countdown&quot;, &quot;vars&quot;: [[&quot;n&quot;, &quot;1&quot;, false]]}, {&quot;name&quot;: &quot;countdown&quot;, &quot;vars&quot;: [[&quot;n&quot;, &quot;0&quot;, false]]}]}, {&quot;line&quot;: 6, &quot;text&quot;: &quot;`countdown` is finished. Python goes on after the call.&quot;, &quot;out&quot;: &quot;2\n1\nStart!\n&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: []}, {&quot;name&quot;: &quot;countdown&quot;, &quot;vars&quot;: [[&quot;n&quot;, &quot;2&quot;, false]]}, {&quot;name&quot;: &quot;countdown&quot;, &quot;vars&quot;: [[&quot;n&quot;, &quot;1&quot;, false]]}]}, {&quot;line&quot;: 6, &quot;text&quot;: &quot;`countdown` is finished. There is no `return`, so it gives back `None`.&quot;, &quot;out&quot;: &quot;2\n1\nStart!\n&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: []}, {&quot;name&quot;: &quot;countdown&quot;, &quot;vars&quot;: [[&quot;n&quot;, &quot;2&quot;, false]]}, {&quot;name&quot;: &quot;countdown&quot;, &quot;vars&quot;: [[&quot;n&quot;, &quot;1&quot;, false]]}]}, {&quot;line&quot;: 6, &quot;text&quot;: &quot;`countdown` is finished. Python goes on after the call.&quot;, &quot;out&quot;: &quot;2\n1\nStart!\n&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: []}, {&quot;name&quot;: &quot;countdown&quot;, &quot;vars&quot;: [[&quot;n&quot;, &quot;2&quot;, false]]}]}, {&quot;line&quot;: 6, &quot;text&quot;: &quot;`countdown` is finished. There is no `return`, so it gives back `None`.&quot;, &quot;out&quot;: &quot;2\n1\nStart!\n&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: []}, {&quot;name&quot;: &quot;countdown&quot;, &quot;vars&quot;: [[&quot;n&quot;, &quot;2&quot;, false]]}]}, {&quot;line&quot;: 8, &quot;text&quot;: &quot;`countdown` is finished. Python goes on after the call.&quot;, &quot;out&quot;: &quot;2\n1\nStart!\n&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: []}]}]"><figcaption><span class="trace-title">Every call has its own n</span><span class="trace-count"></span></figcaption><div class="trace-main"><pre class="hl trace-code" tabindex="0"><code><span class="ln" data-l="1"><span class="t-k">def</span> countdown(n):
+</span><span class="ln" data-l="2">    <span class="t-cho">if</span> n == <span class="t-n">0</span>:
+</span><span class="ln" data-l="3">        <span class="t-b">print</span>(<span class="t-s">"Start!"</span>)
+</span><span class="ln" data-l="4">    <span class="t-cho">else</span>:
+</span><span class="ln" data-l="5">        <span class="t-b">print</span>(n)
+</span><span class="ln" data-l="6">        countdown(n - <span class="t-n">1</span>)
+</span><span class="ln" data-l="7"> 
+</span><span class="ln" data-l="8">countdown(<span class="t-n">2</span>)
+</span></code></pre><div class="trace-state"><p class="trace-text" aria-live="polite"></p><div class="trace-vars"></div><div class="trace-out"><span class="out-label">Output</span><pre></pre></div></div></div><div class="trace-bar"></div><details class="trace-table"><summary>All steps in one table</summary><div class="table-wrap"><table><thead><tr><th>Step</th><th>Line</th><th>What happens</th><th>Where</th><th>Variables there</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>Python reads the function <code class="literal">countdown</code> and remembers it. The body does not run yet.</td><td>main program</td><td></td></tr><tr><td>2</td><td>1</td><td>Python jumps into <code class="literal">countdown</code>. <code class="literal">n</code> gets <code class="literal">2</code>.</td><td><code class="literal">countdown</code></td><td><code class="literal">n = 2</code></td></tr><tr><td>3</td><td>2</td><td>Is <code class="literal">n == 0</code>? <code class="literal">2 == 0</code> is <strong>False</strong>. Python skips the indented lines.</td><td><code class="literal">countdown</code></td><td><code class="literal">n = 2</code></td></tr><tr><td>4</td><td>5</td><td>Python prints: <code class="literal">2</code></td><td><code class="literal">countdown</code></td><td><code class="literal">n = 2</code></td></tr><tr><td>5</td><td>1</td><td>Python jumps into <code class="literal">countdown</code>. <code class="literal">n</code> gets <code class="literal">1</code>.</td><td><code class="literal">countdown</code></td><td><code class="literal">n = 1</code></td></tr><tr><td>6</td><td>2</td><td>Is <code class="literal">n == 0</code>? <code class="literal">1 == 0</code> is <strong>False</strong>. Python skips the indented lines.</td><td><code class="literal">countdown</code></td><td><code class="literal">n = 1</code></td></tr><tr><td>7</td><td>5</td><td>Python prints: <code class="literal">1</code></td><td><code class="literal">countdown</code></td><td><code class="literal">n = 1</code></td></tr><tr><td>8</td><td>1</td><td>Python jumps into <code class="literal">countdown</code>. <code class="literal">n</code> gets <code class="literal">0</code>.</td><td><code class="literal">countdown</code></td><td><code class="literal">n = 0</code></td></tr><tr><td>9</td><td>2</td><td>Is <code class="literal">n == 0</code>? <code class="literal">0 == 0</code> is <strong>True</strong>. Python runs the indented lines.</td><td><code class="literal">countdown</code></td><td><code class="literal">n = 0</code></td></tr><tr><td>10</td><td>3</td><td>Python prints: <code class="literal">Start!</code></td><td><code class="literal">countdown</code></td><td><code class="literal">n = 0</code></td></tr><tr><td>11</td><td>3</td><td><code class="literal">countdown</code> is finished. There is no <code class="literal">return</code>, so it gives back <code class="literal">None</code>.</td><td><code class="literal">countdown</code></td><td><code class="literal">n = 0</code></td></tr><tr><td>12</td><td>6</td><td><code class="literal">countdown</code> is finished. Python goes on after the call.</td><td><code class="literal">countdown</code></td><td><code class="literal">n = 1</code></td></tr><tr><td>13</td><td>6</td><td><code class="literal">countdown</code> is finished. There is no <code class="literal">return</code>, so it gives back <code class="literal">None</code>.</td><td><code class="literal">countdown</code></td><td><code class="literal">n = 1</code></td></tr><tr><td>14</td><td>6</td><td><code class="literal">countdown</code> is finished. Python goes on after the call.</td><td><code class="literal">countdown</code></td><td><code class="literal">n = 2</code></td></tr><tr><td>15</td><td>6</td><td><code class="literal">countdown</code> is finished. There is no <code class="literal">return</code>, so it gives back <code class="literal">None</code>.</td><td><code class="literal">countdown</code></td><td><code class="literal">n = 2</code></td></tr><tr><td>16</td><td>8</td><td><code class="literal">countdown</code> is finished. Python goes on after the call.</td><td>main program</td><td></td></tr></tbody></table></div></details></figure><p>When <code class="docutils literal notranslate"><span class="pre">countdown(0)</span></code> is finished, Python goes back to the place where it was called, inside <code class="docutils literal notranslate"><span class="pre">countdown(1)</span></code>. That one is now finished too, and so on. The boxes disappear one by one.</p>
+<p>Every recursive function has two parts:</p>
+<ol class="arabic simple">
+<li><p>The <strong>base case</strong>: a problem so small that you know the answer directly. Here: <code class="docutils literal notranslate"><span class="pre">n</span></code> is 0.</p></li>
+<li><p>The <strong>recursive case</strong>: do one small step, and let the function do the rest, with a <em>smaller</em> problem.</p></li>
+</ol>
+<div class="box box-watchout docutils container">
+<p class="box-title">Without a base case it never stops</p><p>Did you forget the base case? Or does the problem not get smaller? Then the function calls itself again and again. After about a thousand calls Python stops it with a <code class="docutils literal notranslate"><span class="pre">RecursionError</span></code>.</p>
+</div>
+<div class="errors"><div class="err"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> countdown(n):
+    <span class="t-b">print</span>(n)
+    countdown(n - <span class="t-n">1</span>)
+
+countdown(<span class="t-n">3</span>)
+</code></pre></div><p class="err-msg">RecursionError: maximum recursion depth exceeded</p><p><strong>What it means.</strong> The function goes on with -1, -2, -3 and so on. There is no base case.</p><p><strong>What to do.</strong> Start the function with the question: when do I know the answer directly?</p></div></div><div class="quiz"><span class="kicker">Check yourself</span><p>What does this program print?</p><pre class="hl"><code><span class="t-k">def</span> mystery(n):
+    <span class="t-cho">if</span> n &gt; <span class="t-n">0</span>:
+        mystery(n - <span class="t-n">1</span>)
+        <span class="t-b">print</span>(n, end=<span class="t-s">" "</span>)
+
+mystery(<span class="t-n">3</span>)</code></pre><ul><li><button type="button" data-right="0"><span class="mark" aria-hidden="true"></span><span>3 2 1</span></button><p class="why" hidden>Look at the order: the call comes before the <code class="literal">print</code>.</p></li><li><button type="button" data-right="1"><span class="mark" aria-hidden="true"></span><span>1 2 3</span></button><p class="why" hidden>Right. Every call first waits for the smaller one. So the smallest number is printed first.</p></li><li><button type="button" data-right="0"><span class="mark" aria-hidden="true"></span><span>0 1 2 3</span></button><p class="why" hidden>With <code class="literal">n</code> is 0 nothing is printed, because <code class="literal">0 &gt; 0</code> is <code class="literal">False</code>.</p></li></ul><p class="sr" role="status"></p></div></section>
+<section id="give-something-back">
+<span id="53-give-something-back"></span><h2>5.3 Give something back<a class="headerlink" href="#give-something-back" title="Link to this heading">¶</a></h2>
+<p>Let us add up a list without a loop. The idea: the total of a list is the first value, plus the total of the rest.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> total(values):
+    <span class="t-cho">if</span> values == []:
+        <span class="t-k">return</span> <span class="t-n">0</span>
+    <span class="t-k">return</span> values[<span class="t-n">0</span>] + total(values[<span class="t-n">1</span>:])
+
+<span class="t-b">print</span>(total([<span class="t-n">4</span>, <span class="t-n">2</span>, <span class="t-n">7</span>]))
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>13
+</pre></div></div><p><code class="docutils literal notranslate"><span class="pre">values[0]</span></code> is the first value. <code class="docutils literal notranslate"><span class="pre">values[1:]</span></code> is the list without the first value. The base case is the empty list: its total is 0.</p>
+<figure class="drawing"><div class="drawing-in"><svg role="img" aria-label="Four calls below each other. total of 4, 2, 7 waits for total of 2, 7, which waits for total of 7, which waits for total of the empty list. That is the base case. It gives back 0, then 7, then 9." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 270" width="780" height="270"><defs><marker id="call_stack-i" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--ink-2)"/></marker><marker id="call_stack-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--rep)"/></marker><marker id="call_stack-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--cho)"/></marker></defs><rect x="24" y="20" width="430" height="48" rx="10" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="2"/><text x="40" y="50" font-size="17" fill="var(--ink)" text-anchor="start" font-weight="650" font-family="var(--font-stack--monospace)" xml:space="preserve" >total([4, 2, 7])</text><text x="438" y="50" font-size="16" fill="var(--ink-2)" text-anchor="end" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >4 + total([2, 7])</text><rect x="70" y="82" width="430" height="48" rx="10" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="2"/><text x="86" y="112" font-size="17" fill="var(--ink)" text-anchor="start" font-weight="650" font-family="var(--font-stack--monospace)" xml:space="preserve" >total([2, 7])</text><text x="484" y="112" font-size="16" fill="var(--ink-2)" text-anchor="end" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >2 + total([7])</text><path d="M48 69 V106 H65" fill="none" stroke="var(--rep)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#call_stack-r)"/><path d="M502 106 H522 Q532 106 532 96 V54 Q532 44 522 44 H460" fill="none" stroke="var(--cho)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#call_stack-c)"/><text x="544" y="80" font-size="15" fill="var(--ink-2)" text-anchor="start" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >gives back 9</text><rect x="116" y="144" width="430" height="48" rx="10" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="2"/><text x="132" y="174" font-size="17" fill="var(--ink)" text-anchor="start" font-weight="650" font-family="var(--font-stack--monospace)" xml:space="preserve" >total([7])</text><text x="530" y="174" font-size="16" fill="var(--ink-2)" text-anchor="end" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >7 + total([])</text><path d="M94 131 V168 H111" fill="none" stroke="var(--rep)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#call_stack-r)"/><path d="M548 168 H568 Q578 168 578 158 V116 Q578 106 568 106 H506" fill="none" stroke="var(--cho)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#call_stack-c)"/><text x="590" y="142" font-size="15" fill="var(--ink-2)" text-anchor="start" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >gives back 7</text><rect x="162" y="206" width="430" height="48" rx="10" fill="var(--cho-soft)" stroke="var(--cho)" stroke-width="2"/><text x="178" y="236" font-size="17" fill="var(--ink)" text-anchor="start" font-weight="650" font-family="var(--font-stack--monospace)" xml:space="preserve" >total([])</text><text x="576" y="236" font-size="16" fill="var(--ink-2)" text-anchor="end" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >base case</text><path d="M140 193 V230 H157" fill="none" stroke="var(--rep)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#call_stack-r)"/><path d="M594 230 H614 Q624 230 624 220 V178 Q624 168 614 168 H552" fill="none" stroke="var(--cho)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#call_stack-c)"/><text x="636" y="204" font-size="15" fill="var(--ink-2)" text-anchor="start" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >gives back 0</text></svg></div><figcaption>Down the stairs: every call waits for a smaller one. Back up: every call adds its own value.</figcaption></figure><figure class="trace deep" data-names="[&quot;answer&quot;]" data-steps="[{&quot;line&quot;: 1, &quot;text&quot;: &quot;Python reads the function `total` and remembers it. The body does not run yet.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;answer&quot;, &quot;&quot;, false]]}]}, {&quot;line&quot;: 1, &quot;text&quot;: &quot;Python jumps into `total`. `values` gets `[4, 2]`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;answer&quot;, &quot;&quot;, false]]}, {&quot;name&quot;: &quot;total&quot;, &quot;vars&quot;: [[&quot;values&quot;, &quot;[4, 2]&quot;, true]]}]}, {&quot;line&quot;: 2, &quot;text&quot;: &quot;Is `values == []`? That is **False**. Python skips the indented lines.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;answer&quot;, &quot;&quot;, false]]}, {&quot;name&quot;: &quot;total&quot;, &quot;vars&quot;: [[&quot;values&quot;, &quot;[4, 2]&quot;, false]]}]}, {&quot;line&quot;: 1, &quot;text&quot;: &quot;Python jumps into `total`. `values` gets `[2]`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;answer&quot;, &quot;&quot;, false]]}, {&quot;name&quot;: &quot;total&quot;, &quot;vars&quot;: [[&quot;values&quot;, &quot;[4, 2]&quot;, false]]}, {&quot;name&quot;: &quot;total&quot;, &quot;vars&quot;: [[&quot;values&quot;, &quot;[2]&quot;, true]]}]}, {&quot;line&quot;: 2, &quot;text&quot;: &quot;Is `values == []`? That is **False**. Python skips the indented lines.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;answer&quot;, &quot;&quot;, false]]}, {&quot;name&quot;: &quot;total&quot;, &quot;vars&quot;: [[&quot;values&quot;, &quot;[4, 2]&quot;, false]]}, {&quot;name&quot;: &quot;total&quot;, &quot;vars&quot;: [[&quot;values&quot;, &quot;[2]&quot;, false]]}]}, {&quot;line&quot;: 1, &quot;text&quot;: &quot;Python jumps into `total`. `values` gets `[]`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;answer&quot;, &quot;&quot;, false]]}, {&quot;name&quot;: &quot;total&quot;, &quot;vars&quot;: [[&quot;values&quot;, &quot;[4, 2]&quot;, false]]}, {&quot;name&quot;: &quot;total&quot;, &quot;vars&quot;: [[&quot;values&quot;, &quot;[2]&quot;, false]]}, {&quot;name&quot;: &quot;total&quot;, &quot;vars&quot;: [[&quot;values&quot;, &quot;[]&quot;, true]]}]}, {&quot;line&quot;: 2, &quot;text&quot;: &quot;Is `values == []`? That is **True**. Python runs the indented lines.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;answer&quot;, &quot;&quot;, false]]}, {&quot;name&quot;: &quot;total&quot;, &quot;vars&quot;: [[&quot;values&quot;, &quot;[4, 2]&quot;, false]]}, {&quot;name&quot;: &quot;total&quot;, &quot;vars&quot;: [[&quot;values&quot;, &quot;[2]&quot;, false]]}, {&quot;name&quot;: &quot;total&quot;, &quot;vars&quot;: [[&quot;values&quot;, &quot;[]&quot;, false]]}]}, {&quot;line&quot;: 3, &quot;text&quot;: &quot;`total` gives back `0`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;answer&quot;, &quot;&quot;, false]]}, {&quot;name&quot;: &quot;total&quot;, &quot;vars&quot;: [[&quot;values&quot;, &quot;[4, 2]&quot;, false]]}, {&quot;name&quot;: &quot;total&quot;, &quot;vars&quot;: [[&quot;values&quot;, &quot;[2]&quot;, false]]}, {&quot;name&quot;: &quot;total&quot;, &quot;vars&quot;: [[&quot;values&quot;, &quot;[]&quot;, false]]}]}, {&quot;line&quot;: 4, &quot;text&quot;: &quot;`total` gives back `values[0] + total(values[1:])`. That is `2`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;answer&quot;, &quot;&quot;, false]]}, {&quot;name&quot;: &quot;total&quot;, &quot;vars&quot;: [[&quot;values&quot;, &quot;[4, 2]&quot;, false]]}, {&quot;name&quot;: &quot;total&quot;, &quot;vars&quot;: [[&quot;values&quot;, &quot;[2]&quot;, false]]}]}, {&quot;line&quot;: 4, &quot;text&quot;: &quot;`total` gives back `values[0] + total(values[1:])`. That is `6`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;answer&quot;, &quot;&quot;, false]]}, {&quot;name&quot;: &quot;total&quot;, &quot;vars&quot;: [[&quot;values&quot;, &quot;[4, 2]&quot;, false]]}]}, {&quot;line&quot;: 6, &quot;text&quot;: &quot;`answer` becomes `total([4, 2])`. That is `6`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;answer&quot;, &quot;6&quot;, true]]}]}]"><figcaption><span class="trace-title">Down and back up</span><span class="trace-count"></span></figcaption><div class="trace-main"><pre class="hl trace-code" tabindex="0"><code><span class="ln" data-l="1"><span class="t-k">def</span> total(values):
+</span><span class="ln" data-l="2">    <span class="t-cho">if</span> values == []:
+</span><span class="ln" data-l="3">        <span class="t-k">return</span> <span class="t-n">0</span>
+</span><span class="ln" data-l="4">    <span class="t-k">return</span> values[<span class="t-n">0</span>] + total(values[<span class="t-n">1</span>:])
+</span><span class="ln" data-l="5"> 
+</span><span class="ln" data-l="6">answer = total([<span class="t-n">4</span>, <span class="t-n">2</span>])
+</span></code></pre><div class="trace-state"><p class="trace-text" aria-live="polite"></p><div class="trace-vars"></div><div class="trace-out"><span class="out-label">Output</span><pre></pre></div></div></div><div class="trace-bar"></div><details class="trace-table"><summary>All steps in one table</summary><div class="table-wrap"><table><thead><tr><th>Step</th><th>Line</th><th>What happens</th><th>Where</th><th>Variables there</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>Python reads the function <code class="literal">total</code> and remembers it. The body does not run yet.</td><td>main program</td><td></td></tr><tr><td>2</td><td>1</td><td>Python jumps into <code class="literal">total</code>. <code class="literal">values</code> gets <code class="literal">[4, 2]</code>.</td><td><code class="literal">total</code></td><td><code class="literal">values = [4, 2]</code></td></tr><tr><td>3</td><td>2</td><td>Is <code class="literal">values == []</code>? That is <strong>False</strong>. Python skips the indented lines.</td><td><code class="literal">total</code></td><td><code class="literal">values = [4, 2]</code></td></tr><tr><td>4</td><td>1</td><td>Python jumps into <code class="literal">total</code>. <code class="literal">values</code> gets <code class="literal">[2]</code>.</td><td><code class="literal">total</code></td><td><code class="literal">values = [2]</code></td></tr><tr><td>5</td><td>2</td><td>Is <code class="literal">values == []</code>? That is <strong>False</strong>. Python skips the indented lines.</td><td><code class="literal">total</code></td><td><code class="literal">values = [2]</code></td></tr><tr><td>6</td><td>1</td><td>Python jumps into <code class="literal">total</code>. <code class="literal">values</code> gets <code class="literal">[]</code>.</td><td><code class="literal">total</code></td><td><code class="literal">values = []</code></td></tr><tr><td>7</td><td>2</td><td>Is <code class="literal">values == []</code>? That is <strong>True</strong>. Python runs the indented lines.</td><td><code class="literal">total</code></td><td><code class="literal">values = []</code></td></tr><tr><td>8</td><td>3</td><td><code class="literal">total</code> gives back <code class="literal">0</code>.</td><td><code class="literal">total</code></td><td><code class="literal">values = []</code></td></tr><tr><td>9</td><td>4</td><td><code class="literal">total</code> gives back <code class="literal">values[0] + total(values[1:])</code>. That is <code class="literal">2</code>.</td><td><code class="literal">total</code></td><td><code class="literal">values = [2]</code></td></tr><tr><td>10</td><td>4</td><td><code class="literal">total</code> gives back <code class="literal">values[0] + total(values[1:])</code>. That is <code class="literal">6</code>.</td><td><code class="literal">total</code></td><td><code class="literal">values = [4, 2]</code></td></tr><tr><td>11</td><td>6</td><td><code class="literal">answer</code> becomes <code class="literal">total([4, 2])</code>. That is <code class="literal">6</code>.</td><td>main program</td><td><code class="literal">answer = 6</code></td></tr></tbody></table></div></details></figure><p>It helps to <em>trust</em> the function. Do not follow all the calls in your head. Ask yourself only three questions:</p>
+<ol class="arabic simple">
+<li><p>Is the answer right for the smallest case?</p></li>
+<li><p>Does every call make the problem smaller?</p></li>
+<li><p><em>If</em> the smaller call gives the right answer, is my answer right too?</p></li>
+</ol>
+<p>Three times yes? Then it works.</p>
+</section>
+<section id="when-do-you-need-this">
+<span id="54-when-do-you-need-this"></span><h2>5.4 When do you need this?<a class="headerlink" href="#when-do-you-need-this" title="Link to this heading">¶</a></h2>
+<p>To be honest: for a countdown or a list of numbers, a loop is better. It is shorter, faster, and everybody understands it at once.</p>
+<p>Recursion is the right tool when your data are <strong>nested</strong>: when a thing can contain things of the same kind, and you do not know how deep it goes.</p>
+<ul class="simple">
+<li><p>A folder contains folders.</p></li>
+<li><p>A family tree contains family trees.</p></li>
+<li><p>An experiment has sessions, with blocks, with trials.</p></li>
+</ul>
+<p>Here are the reaction times of one participant. Some blocks have parts, others have not:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>session = [[<span class="t-n">512</span>, <span class="t-n">478</span>], [<span class="t-n">455</span>, [<span class="t-n">610</span>, <span class="t-n">590</span>], <span class="t-n">498</span>], <span class="t-n">530</span>]
+
+<span class="t-k">def</span> count_trials(data):
+    <span class="t-s">"""Return how many numbers there are, at any depth."""</span>
+    count = <span class="t-n">0</span>
+    <span class="t-rep">for</span> item <span class="t-rep">in</span> data:
+        <span class="t-cho">if</span> <span class="t-b">isinstance</span>(item, <span class="t-b">list</span>):
+            count += count_trials(item)
+        <span class="t-cho">else</span>:
+            count += <span class="t-n">1</span>
+    <span class="t-k">return</span> count
+
+<span class="t-b">print</span>(count_trials(session))
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>7
+</pre></div></div><p><code class="docutils literal notranslate"><span class="pre">isinstance(item,</span> <span class="pre">list)</span></code> asks: is this item a list? If it is, the function calls itself on that inner list. If it is not, it is a number: the base case. With loops only, you would need one loop for every level, and you would have to know how many levels there are.</p>
+<div class="parsons" data-answer="{&quot;indent&quot;: [0, 1, 1, 2, 3, 2, 3, 1], &quot;free&quot;: [], &quot;out&quot;: &quot;&quot;, &quot;done&quot;: &quot;Right. This finds the highest number in lists inside lists.&quot;}"><span class="kicker">Put the lines in order</span><p>Drag the lines, or use the arrows. Indent a line with <span class="key">⇥</span>.</p><ol><li data-i="6" draggable="true"><code>best = item</code></li><li data-i="7" draggable="true"><code><span class="t-k">return</span> best</code></li><li data-i="2" draggable="true"><code><span class="t-rep">for</span> item <span class="t-rep">in</span> data:</code></li><li data-i="4" draggable="true"><code>item = highest(item)</code></li><li data-i="0" draggable="true"><code><span class="t-k">def</span> highest(data):</code></li><li data-i="3" draggable="true"><code><span class="t-cho">if</span> <span class="t-b">isinstance</span>(item, <span class="t-b">list</span>):</code></li><li data-i="1" draggable="true"><code>best = <span class="t-n">0</span></code></li><li data-i="5" draggable="true"><code><span class="t-cho">if</span> item &gt; best:</code></li></ol><p class="sr result" role="status"></p></div></section>
+<section id="draw-a-tree">
+<span id="55--draw-a-tree"></span><h2>5.5 <span class="badge badge-star" title="Intermediate and Advanced">★</span> Draw a tree<a class="headerlink" href="#draw-a-tree" title="Link to this heading">¶</a></h2>
+<p>Now the forest at the top of the chapter. To draw <code class="docutils literal notranslate"><span class="pre">tree(5)</span></code>, draw a branch and then two times <code class="docutils literal notranslate"><span class="pre">tree(4)</span></code>, each turned a little.</p>
+<figure class="drawing"><div class="drawing-in"><svg role="img" aria-label="Five trees. tree(1) is one line. tree(2) is a line with two lines at the end. Each next tree is a line with two copies of the tree before it, up to tree(5)." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 224" width="760" height="224"><defs><marker id="tree_levels-i" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--ink-2)"/></marker><marker id="tree_levels-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--rep)"/></marker><marker id="tree_levels-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--cho)"/></marker></defs><path d="M75.0 182.0 L75.0 124.0" fill="none" stroke="var(--cho)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="75" y="210" font-size="16" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >tree(1)</text><path d="M225.0 182.0 L225.0 124.0" fill="none" stroke="var(--cho)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M225.0 124.0 L205.5 88.4" fill="none" stroke="var(--rep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M225.0 124.0 L244.5 88.4" fill="none" stroke="var(--rep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="225" y="210" font-size="16" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >tree(2)</text><path d="M375.0 182.0 L375.0 124.0" fill="none" stroke="var(--cho)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M375.0 124.0 L355.5 88.4" fill="none" stroke="var(--rep)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M355.5 88.4 L331.6 73.0" fill="none" stroke="var(--rep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M355.5 88.4 L355.5 60.0" fill="none" stroke="var(--rep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M375.0 124.0 L394.5 88.4" fill="none" stroke="var(--rep)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M394.5 88.4 L394.5 60.0" fill="none" stroke="var(--rep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M394.5 88.4 L418.4 73.0" fill="none" stroke="var(--rep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="375" y="210" font-size="16" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >tree(3)</text><path d="M525.0 182.0 L525.0 124.0" fill="none" stroke="var(--cho)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M525.0 124.0 L505.5 88.4" fill="none" stroke="var(--rep)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M505.5 88.4 L481.6 73.0" fill="none" stroke="var(--rep)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M481.6 73.0 L461.8 71.6" fill="none" stroke="var(--rep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M481.6 73.0 L472.1 55.6" fill="none" stroke="var(--rep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M505.5 88.4 L505.5 60.0" fill="none" stroke="var(--rep)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M505.5 60.0 L496.0 42.5" fill="none" stroke="var(--rep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M505.5 60.0 L515.1 42.5" fill="none" stroke="var(--rep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M525.0 124.0 L544.5 88.4" fill="none" stroke="var(--rep)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M544.5 88.4 L544.5 60.0" fill="none" stroke="var(--rep)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M544.5 60.0 L534.9 42.5" fill="none" stroke="var(--rep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M544.5 60.0 L554.0 42.5" fill="none" stroke="var(--rep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M544.5 88.4 L568.4 73.0" fill="none" stroke="var(--rep)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M568.4 73.0 L577.9 55.6" fill="none" stroke="var(--rep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M568.4 73.0 L588.2 71.6" fill="none" stroke="var(--rep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="525" y="210" font-size="16" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >tree(4)</text><path d="M675.0 182.0 L675.0 124.0" fill="none" stroke="var(--cho)" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M675.0 124.0 L655.5 88.4" fill="none" stroke="var(--rep)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M655.5 88.4 L631.6 73.0" fill="none" stroke="var(--rep)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M631.6 73.0 L611.8 71.6" fill="none" stroke="var(--rep)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M611.8 71.6 L599.1 77.4" fill="none" stroke="var(--rep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M611.8 71.6 L600.1 64.1" fill="none" stroke="var(--rep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M631.6 73.0 L622.1 55.6" fill="none" stroke="var(--rep)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M622.1 55.6 L610.4 48.0" fill="none" stroke="var(--rep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M622.1 55.6 L622.1 41.6" fill="none" stroke="var(--rep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M655.5 88.4 L655.5 60.0" fill="none" stroke="var(--rep)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M655.5 60.0 L646.0 42.5" fill="none" stroke="var(--rep)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M646.0 42.5 L634.3 35.0" fill="none" stroke="var(--rep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M646.0 42.5 L646.0 28.6" fill="none" stroke="var(--rep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M655.5 60.0 L665.1 42.5" fill="none" stroke="var(--rep)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M665.1 42.5 L665.1 28.6" fill="none" stroke="var(--rep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M665.1 42.5 L676.8 35.0" fill="none" stroke="var(--rep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M675.0 124.0 L694.5 88.4" fill="none" stroke="var(--rep)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M694.5 88.4 L694.5 60.0" fill="none" stroke="var(--rep)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M694.5 60.0 L684.9 42.5" fill="none" stroke="var(--rep)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M684.9 42.5 L673.2 35.0" fill="none" stroke="var(--rep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M684.9 42.5 L684.9 28.6" fill="none" stroke="var(--rep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M694.5 60.0 L704.0 42.5" fill="none" stroke="var(--rep)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M704.0 42.5 L704.0 28.6" fill="none" stroke="var(--rep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M704.0 42.5 L715.7 35.0" fill="none" stroke="var(--rep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M694.5 88.4 L718.4 73.0" fill="none" stroke="var(--rep)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M718.4 73.0 L727.9 55.6" fill="none" stroke="var(--rep)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M727.9 55.6 L727.9 41.6" fill="none" stroke="var(--rep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M727.9 55.6 L739.6 48.0" fill="none" stroke="var(--rep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M718.4 73.0 L738.2 71.6" fill="none" stroke="var(--rep)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M738.2 71.6 L749.9 64.1" fill="none" stroke="var(--rep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M738.2 71.6 L750.9 77.4" fill="none" stroke="var(--rep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="675" y="210" font-size="16" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >tree(5)</text></svg></div><figcaption>The orange branch is the step that a call does itself. The blue parts come from the smaller calls.</figcaption></figure><p>The drawing is made with matplotlib. You learn about it in Chapter 7. For now you only have to know that <code class="docutils literal notranslate"><span class="pre">ax.plot([x,</span> <span class="pre">x2],</span> <span class="pre">[y,</span> <span class="pre">y2])</span></code> draws a line between two points.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> math
+<span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt
+
+<span class="t-k">def</span> tree(ax, x, y, length, angle, depth):
+    <span class="t-s">"""Draw a branch, and then two smaller trees at its end."""</span>
+    <span class="t-cho">if</span> depth == <span class="t-n">0</span>:
+        <span class="t-k">return</span>
+    x2 = x + length * math.cos(angle)
+    y2 = y + length * math.sin(angle)
+    ax.plot([x, x2], [y, y2], color=<span class="t-s">"tab:blue"</span>, linewidth=depth / <span class="t-n">2</span>)
+    tree(ax, x2, y2, length * <span class="t-n">0.75</span>, angle - <span class="t-n">0.4</span>, depth - <span class="t-n">1</span>)
+    tree(ax, x2, y2, length * <span class="t-n">0.75</span>, angle + <span class="t-n">0.4</span>, depth - <span class="t-n">1</span>)
+
+fig, ax = plt.subplots(figsize=(<span class="t-n">6</span>, <span class="t-n">4</span>))
+tree(ax, <span class="t-n">0</span>, <span class="t-n">0</span>, <span class="t-n">1</span>, math.pi / <span class="t-n">2</span>, <span class="t-n">8</span>)
+ax.set_aspect(<span class="t-s">"equal"</span>)
+ax.axis(<span class="t-s">"off"</span>)
+plt.show()
+</code></pre></div><div class="plots"><img src="_images/plot-d7330cee84241313.png" alt="A symmetric tree with eight levels of branches, in blue" loading="lazy"></div></div><p>Play with it. What does 0.75 do? What happens if the two angles are different? Make one angle <code class="docutils literal notranslate"><span class="pre">random.uniform(0.2,</span> <span class="pre">0.6)</span></code>, and no two trees are the same. Nerve cells branch in this way too: with the right numbers you get something that looks like the dendrites of a neuron.</p>
+<div class="box box-note docutils container">
+<p class="box-title">How deep can you go?</p><p>Every level doubles the number of branches. With 8 levels you draw 255 lines. With 20 levels it would be more than a million. Start small.</p>
+</div>
+</section>
+<section id="do-not-do-the-same-work-twice">
+<span id="56--do-not-do-the-same-work-twice"></span><h2>5.6 <span class="badge badge-star2" title="Advanced">★★</span> Do not do the same work twice<a class="headerlink" href="#do-not-do-the-same-work-twice" title="Link to this heading">¶</a></h2>
+<p>Elegant recursion can be very slow. The numbers of Fibonacci are a famous example: every number is the sum of the two before it. This version counts its own calls:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>calls = <span class="t-n">0</span>
+
+<span class="t-k">def</span> fib(n):
+    <span class="t-k">global</span> calls
+    calls += <span class="t-n">1</span>
+    <span class="t-cho">if</span> n &lt; <span class="t-n">2</span>:
+        <span class="t-k">return</span> n
+    <span class="t-k">return</span> fib(n - <span class="t-n">1</span>) + fib(n - <span class="t-n">2</span>)
+
+<span class="t-b">print</span>(fib(<span class="t-n">20</span>), <span class="t-s">"in"</span>, calls, <span class="t-s">"calls"</span>)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>6765 in 21891 calls
+</pre></div></div><p>Why so many? <code class="docutils literal notranslate"><span class="pre">fib(20)</span></code> needs <code class="docutils literal notranslate"><span class="pre">fib(18)</span></code>, and so does <code class="docutils literal notranslate"><span class="pre">fib(19)</span></code>. All that work is done twice, and at the next level again. The solution is to <em>remember</em> the answers. Python has a ready-made tool for that. One line above the function is enough:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">from</span> functools <span class="t-k">import</span> lru_cache
+
+calls = <span class="t-n">0</span>
+
+@lru_cache
+<span class="t-k">def</span> fib(n):
+    <span class="t-k">global</span> calls
+    calls += <span class="t-n">1</span>
+    <span class="t-cho">if</span> n &lt; <span class="t-n">2</span>:
+        <span class="t-k">return</span> n
+    <span class="t-k">return</span> fib(n - <span class="t-n">1</span>) + fib(n - <span class="t-n">2</span>)
+
+<span class="t-b">print</span>(fib(<span class="t-n">20</span>), <span class="t-s">"in"</span>, calls, <span class="t-s">"calls"</span>)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>6765 in 21 calls
+</pre></div></div><div class="video"><a href="https://www.youtube.com/watch?v=kt1ZxWFeTxs" target="_blank" rel="noopener"><svg viewBox="0 0 48 34" aria-hidden="true"><rect width="48" height="34" rx="9"/><path d="M19 9.5 L32 17 L19 24.5 z"/></svg><span><span class="video-title">Using caching and memoization to optimize Python performance</span><span class="video-about">Video · Sebastiaan Mathôt · 17 minutes · YouTube</span></span></a><p><span class="badge badge-star2" title="Advanced">★★</span> How this memory works, how to build it yourself, and when it helps.</p></div></section>
+<section id="a-puzzle-from-the-clinic">
+<span id="57--a-puzzle-from-the-clinic"></span><h2>5.7 <span class="badge badge-star2" title="Advanced">★★</span> A puzzle from the clinic<a class="headerlink" href="#a-puzzle-from-the-clinic" title="Link to this heading">¶</a></h2>
+<p>In the <em>Tower of Hanoi</em> you move a tower of discs from one peg to another. You move one disc at a time, and a large disc may never lie on a smaller one. Psychologists use a related puzzle, the Tower of London, to study planning. Shallice developed it for patients with damage to the frontal lobes, who have difficulty with it [2].</p>
+<p>With recursion, planning is easy. To move a tower of <code class="docutils literal notranslate"><span class="pre">n</span></code> discs: first move the smaller tower on top out of the way, then move the largest disc, then put the smaller tower back on it.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> hanoi(n, start, goal, other):
+    <span class="t-s">"""Print the moves for a tower of n discs."""</span>
+    <span class="t-cho">if</span> n == <span class="t-n">0</span>:
+        <span class="t-k">return</span>
+    hanoi(n - <span class="t-n">1</span>, start, other, goal)
+    <span class="t-b">print</span>(<span class="t-s">f"disc {n}: {start} to {goal}"</span>, end=<span class="t-s">"   "</span>)
+    hanoi(n - <span class="t-n">1</span>, other, goal, start)
+
+hanoi(<span class="t-n">3</span>, <span class="t-s">"left"</span>, <span class="t-s">"right"</span>, <span class="t-s">"middle"</span>)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>disc 1: left to right   disc 2: left to middle   disc 1: right to middle   disc 3: left to right   disc 1: middle to left   disc 2: middle to right   disc 1: left to right   </pre></div></div><p>Nothing in this function says <em>how</em> to move the smaller tower. It trusts itself to know.</p>
+</section>
+<section id="in-short">
+<span id="58-in-short"></span><h2>5.8 In short<a class="headerlink" href="#in-short" title="Link to this heading">¶</a></h2>
+<div class="patterns wide"><div class="pattern p-cho"><div><h4>Recursive function</h4><p>First the smallest case, then one step.</p></div><pre class="hl"><code><span class="t-k">def</span> total(values):
+    <span class="t-cho">if</span> values == []:
+        <span class="t-k">return</span> <span class="t-n">0</span>
+    <span class="t-k">return</span> values[<span class="t-n">0</span>] + total(values[<span class="t-n">1</span>:])</code></pre></div><div class="pattern p-rep"><div><h4>Nested data</h4><p>A list in a list? Call yourself.</p></div><pre class="hl"><code><span class="t-k">def</span> add_all(data):
+    result = <span class="t-n">0</span>
+    <span class="t-rep">for</span> item <span class="t-rep">in</span> data:
+        <span class="t-cho">if</span> <span class="t-b">isinstance</span>(item, <span class="t-b">list</span>):
+            item = add_all(item)
+        result += item
+    <span class="t-k">return</span> result</code></pre></div></div><p><strong>Words to know</strong></p>
+<dl class="simple myst">
+<dt>Recursion</dt><dd><p>A function that calls itself.</p>
+</dd>
+<dt>Base case</dt><dd><p>A problem so small that you know the answer directly.</p>
+</dd>
+<dt>Recursive case</dt><dd><p>One step, and a call with a smaller problem.</p>
+</dd>
+<dt>Nested</dt><dd><p>A thing inside a thing of the same kind.</p>
+</dd>
+<dt>Call stack</dt><dd><p>Python’s list of calls that are waiting for an answer.</p>
+</dd>
+</dl>
+</section>
+<section id="exercises">
+<span id="59-exercises"></span><h2>5.9 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">¶</a></h2>
+<div class="exercise lv-core docutils container" id="ex-breathe">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 5.1</span> <strong>Breathe</strong></p><p>Write a recursive function <code class="docutils literal notranslate"><span class="pre">breathe(times)</span></code> that prints this for <code class="docutils literal notranslate"><span class="pre">breathe(3)</span></code>. Do not use a loop.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> breathe(times):
+
+
+breathe(<span class="t-n">3</span>)
+</code></pre></div></div><div class="expect" data-expect="in ... out
+in ... out
+in ... out
+Well done."><span class="out-label">Your output should be</span><pre>in ... out
+in ... out
+in ... out
+Well done.</pre></div><details class="hint"><summary>Hint 1</summary><p>It looks like <code class="docutils literal notranslate"><span class="pre">countdown</span></code>. The base case prints <code class="docutils literal notranslate"><span class="pre">Well</span> <span class="pre">done.</span></code></p>
+</details></div>
+<div class="exercise lv-core docutils container" id="ex-repair5">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 5.2</span> <strong>Repair it</strong></p><p>This function should count how many values are in a list. It never stops. Find out which of the two parts is wrong.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> count(values):
+    <span class="t-cho">if</span> values == []:
+        <span class="t-k">return</span> <span class="t-n">0</span>
+    <span class="t-k">return</span> <span class="t-n">1</span> + count(values)
+
+<span class="t-b">print</span>(count([<span class="t-n">512</span>, <span class="t-n">478</span>, <span class="t-n">455</span>]))
+</code></pre></div></div><div class="expect" data-expect="3"><span class="out-label">Your output should be</span><pre>3</pre></div><details class="hint"><summary>Hint 1</summary><p>Does the problem become smaller at every call?</p>
+</details></div>
+<div class="exercise lv-core docutils container" id="ex-sumnested">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 5.3</span> <strong>How many in total?</strong></p><p>Write <code class="docutils literal notranslate"><span class="pre">add_all(data)</span></code> that adds up all numbers in a nested list, at any depth.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> add_all(data):
+
+
+<span class="t-b">print</span>(add_all([<span class="t-n">1</span>, [<span class="t-n">2</span>, <span class="t-n">3</span>], [<span class="t-n">4</span>, [<span class="t-n">5</span>]]]))
+</code></pre></div></div><div class="check" hidden data-check="assert add_all([1, 2]) == 3, &quot;It should also work for a simple list.&quot;
+assert add_all([1, [2, 3], [4, [5]]]) == 15, &quot;The answer should be 15.&quot;
+assert add_all([]) == 0 and add_all([[], [[]]]) == 0, &quot;An empty list adds up to 0.&quot;"></div><details class="hint"><summary>Hint 1</summary><p>Start from <code class="docutils literal notranslate"><span class="pre">count_trials</span></code> in section 5.4. Change what you add.</p>
+</details></div>
+<div class="exercise lv-star docutils container" id="ex-depth">
+<p class="ex-head"><span class="badge badge-star" title="Intermediate and Advanced">★</span><span class="ex-no">Exercise 5.4</span> <strong>How deep?</strong></p><p>Write <code class="docutils literal notranslate"><span class="pre">depth(data)</span></code>. A number has depth 0. A list with only numbers has depth 1. A list with such lists has depth 2, and so on.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> depth(data):
+
+
+<span class="t-b">print</span>(depth([<span class="t-n">1</span>, [<span class="t-n">2</span>, [<span class="t-n">3</span>]]]))
+</code></pre></div></div><div class="check" hidden data-check="assert depth(5) == 0, &quot;A number has depth 0. This is the base case.&quot;
+assert depth([1, 2]) == 1, &quot;A list with only numbers has depth 1.&quot;
+assert depth([1, [2, [3]]]) == 3, &quot;This list has depth 3.&quot;
+assert depth([]) == 1, &quot;An empty list is also a list: depth 1.&quot;"></div><details class="hint"><summary>Hint 1</summary><p>Find the deepest item in the list, and add 1.</p>
+</details></div>
+<div class="exercise lv-star docutils container" id="ex-flat">
+<p class="ex-head"><span class="badge badge-star" title="Intermediate and Advanced">★</span><span class="ex-no">Exercise 5.5</span> <strong>Make it flat</strong></p><p>Write <code class="docutils literal notranslate"><span class="pre">flatten(data)</span></code> that gives back one simple list with all values, in the same order.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> flatten(data):
+
+
+<span class="t-b">print</span>(flatten([[<span class="t-n">512</span>, <span class="t-n">478</span>], [<span class="t-n">455</span>, [<span class="t-n">610</span>, <span class="t-n">590</span>]], <span class="t-n">530</span>]))
+</code></pre></div></div><div class="check" hidden data-check="assert flatten([1, [2, [3, 4]], 5]) == [1, 2, 3, 4, 5], &quot;The values should be in one list, in the same order.&quot;
+assert flatten([]) == [] and flatten([[], []]) == [], &quot;Without values you get an empty list.&quot;"></div><details class="hint"><summary>Hint 1</summary><p>Start with an empty list. For a value: <code class="docutils literal notranslate"><span class="pre">append</span></code>. For a list: add the flattened list with <code class="docutils literal notranslate"><span class="pre">+=</span></code>.</p>
+</details></div>
+<div class="exercise lv-star docutils container" id="ex-koch">
+<p class="ex-head"><span class="badge badge-star" title="Intermediate and Advanced">★</span><span class="ex-no">Exercise 5.6</span> <strong>A snowflake</strong></p><p>The <em>Koch curve</em> replaces every line by four shorter ones, with a bump in the middle. How many lines do you get after <code class="docutils literal notranslate"><span class="pre">n</span></code> rounds? Write <code class="docutils literal notranslate"><span class="pre">koch_lines(n)</span></code> with recursion. After 0 rounds there is 1 line.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> koch_lines(n):
+
+
+<span class="t-b">print</span>(koch_lines(<span class="t-n">3</span>))
+</code></pre></div></div><div class="check" hidden data-check="assert koch_lines(0) == 1, &quot;After 0 rounds there is one line.&quot;
+assert koch_lines(1) == 4 and koch_lines(3) == 64, &quot;Every round makes four lines of every line.&quot;"></div></div>
+<div class="exercise lv-star2 docutils container" id="ex-orders">
+<p class="ex-head"><span class="badge badge-star2" title="Advanced">★★</span><span class="ex-no">Exercise 5.7</span> <strong>All orders</strong></p><p>Three tasks, A, B and C. In which orders can you give them? Write <code class="docutils literal notranslate"><span class="pre">orders(tasks)</span></code> that gives back a list with all orders. Every order is a list. Do not use <code class="docutils literal notranslate"><span class="pre">itertools</span></code>.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> orders(tasks):
+
+
+<span class="t-rep">for</span> order <span class="t-rep">in</span> orders([<span class="t-s">"A"</span>, <span class="t-s">"B"</span>, <span class="t-s">"C"</span>]):
+    <span class="t-b">print</span>(order)
+</code></pre></div></div><div class="check" hidden data-check="assert orders([&quot;A&quot;]) == [[&quot;A&quot;]], &quot;With one task there is one order: [[&#x27;A&#x27;]].&quot;
+found = sorted(&quot;&quot;.join(o) for o in orders([&quot;A&quot;, &quot;B&quot;, &quot;C&quot;]))
+assert found == [&quot;ABC&quot;, &quot;ACB&quot;, &quot;BAC&quot;, &quot;BCA&quot;, &quot;CAB&quot;, &quot;CBA&quot;], &quot;With three tasks there are six different orders.&quot;
+assert len(orders([1, 2, 3, 4, 5])) == 120, &quot;With five tasks there are 120 orders.&quot;"></div><details class="hint"><summary>Hint 1</summary><p>Choose a first task. Then you need all orders of the <em>other</em> tasks. That is the smaller problem.</p>
+</details><details class="hint"><summary>Hint 2</summary><p>The other tasks are <code class="docutils literal notranslate"><span class="pre">tasks[:i]</span> <span class="pre">+</span> <span class="pre">tasks[i</span> <span class="pre">+</span> <span class="pre">1:]</span></code>. What is the answer for an empty list? One order, with nothing in it: <code class="docutils literal notranslate"><span class="pre">[[]]</span></code>.</p>
+</details></div>
+<div class="exercise lv-star2 docutils container" id="ex-hanoimoves">
+<p class="ex-head"><span class="badge badge-star2" title="Advanced">★★</span><span class="ex-no">Exercise 5.8</span> <strong>How many moves?</strong></p><p>Write <code class="docutils literal notranslate"><span class="pre">moves(n)</span></code> that gives back how many moves the Tower of Hanoi needs for <code class="docutils literal notranslate"><span class="pre">n</span></code> discs. Use recursion, without printing the moves. Then find out: for how many discs do you need more than a million moves? Store that in <code class="docutils literal notranslate"><span class="pre">discs</span></code>.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> moves(n):
+
+
+<span class="t-b">print</span>(moves(<span class="t-n">3</span>))
+</code></pre></div></div><div class="check" hidden data-check="assert [moves(n) for n in (0, 1, 2, 3, 10)] == [0, 1, 3, 7, 1023], &quot;For 0, 1, 2 and 3 discs you need 0, 1, 3 and 7 moves.&quot;
+assert discs == 20, &quot;Let a `while` loop search for the number of discs.&quot;"></div></div>
+</section>
+<section id="sources">
+<h2>Sources<a class="headerlink" href="#sources" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Hauser, M. D., Chomsky, N., &amp; Fitch, W. T. (2002). The faculty of language: What is it, who has it, and how did it evolve? <em>Science, 298</em>(5598), 1569-1579. <a class="reference external" href="https://doi.org/10.1126/science.298.5598.1569">doi.org/10.1126/science.298.5598.1569</a></p></li>
+<li><p>Shallice, T. (1982). Specific impairments of planning. <em>Philosophical Transactions of the Royal Society of London. B, Biological Sciences, 298</em>(1089), 199-209. <a class="reference external" href="https://doi.org/10.1098/rstb.1982.0082">doi.org/10.1098/rstb.1982.0082</a></p></li>
+</ol>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="ch06_collections.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">6. Text, lists, dictionaries and sets</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="ch04_functions.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">4. Functions</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; Peter Wentworth, Jeffrey Elkner, Allen B. Downey and Chris Meyers; edition 2026-2027: Mark Span
+            </div>
+            Made with 
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">5. Recursion</a><ul>
+<li><a class="reference internal" href="#a-sentence-in-a-sentence">5.1 A sentence in a sentence</a></li>
+<li><a class="reference internal" href="#a-function-that-calls-itself">5.2 A function that calls itself</a></li>
+<li><a class="reference internal" href="#give-something-back">5.3 Give something back</a></li>
+<li><a class="reference internal" href="#when-do-you-need-this">5.4 When do you need this?</a></li>
+<li><a class="reference internal" href="#draw-a-tree">5.5 <span class="badge badge-star" title="Intermediate and Advanced">★</span> Draw a tree</a></li>
+<li><a class="reference internal" href="#do-not-do-the-same-work-twice">5.6 <span class="badge badge-star2" title="Advanced">★★</span> Do not do the same work twice</a></li>
+<li><a class="reference internal" href="#a-puzzle-from-the-clinic">5.7 <span class="badge badge-star2" title="Advanced">★★</span> A puzzle from the clinic</a></li>
+<li><a class="reference internal" href="#in-short">5.8 In short</a></li>
+<li><a class="reference internal" href="#exercises">5.9 Exercises</a></li>
+<li><a class="reference internal" href="#sources">Sources</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script>window.P4P = {"flow": {"for": "rep", "while": "rep", "in": "rep", "break": "rep", "continue": "rep", "if": "cho", "elif": "cho", "else": "cho"}, "key": ["False", "None", "True", "and", "as", "assert", "class", "def", "del", "except", "finally", "from", "global", "import", "is", "lambda", "nonlocal", "not", "or", "pass", "raise", "return", "try", "with", "yield"], "fn": ["abs", "all", "any", "bool", "dict", "enumerate", "float", "help", "input", "int", "isinstance", "len", "list", "max", "min", "open", "print", "range", "repr", "reversed", "round", "set", "sorted", "str", "sum", "tuple", "type", "zip"]};</script>
+    <script src="_static/documentation_options.js?v=7f41d439"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/book.js?v=785dfff1"></script>
+    </body>
+</html>

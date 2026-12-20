@@ -1,0 +1,952 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="author" title="About these documents" href="about.html"><link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="9. Fitting a model" href="ch09_fitting.html"><link rel="prev" title="7. Plotting with matplotlib" href="ch07_plotting.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>8. NumPy: whole tables at once - Programming for Psychologists</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/book.css?v=62bbe3ed" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --ink: #17202e;
+  --ink-2: #55617a;
+  --paper: #ffffff;
+  --panel: #f3f6fb;
+  --line: #dbe2ee;
+  --line-2: #b9c4d8;
+  --rep: #2a62c9;
+  --rep-text: #1f51b0;
+  --rep-solid: #2459bd;
+  --rep-soft: #e8f0fe;
+  --cho: #d9600f;
+  --cho-text: #a94400;
+  --cho-solid: #b84d06;
+  --cho-soft: #fdeee2;
+  --hero: #f3f6fb;
+  --lab: #eef3ee;
+  --now: #d9e6fd;
+  --select: #bcd2fb;
+  --focus: #7aa5f2;
+  --good: #1f7a45;
+  --good-text: #17613a;
+  --good-soft: #e4f4ea;
+  --bad: #c0303d;
+  --bad-text: #a8232f;
+  --bad-soft: #fdeaec;
+  --code-str: #17613a;
+  --code-num: #7a3aa0;
+  --code-fn: #3c4a63;
+  --ink-red: #cf2436;
+  --ink-green: #1a7f37;
+  --ink-blue: #1c5fd0;
+  --font-stack: "Atkinson Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-stack--monospace: "Atkinson Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --color-brand-primary: #1f51b0;
+  --color-brand-content: #1f51b0;
+  --color-brand-visited: #1f51b0;
+  --color-foreground-primary: #17202e;
+  --color-foreground-secondary: #55617a;
+  --color-foreground-muted: #55617a;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f3f6fb;
+  --color-background-border: #dbe2ee;
+  --color-sidebar-background: #f3f6fb;
+  --color-sidebar-background-border: #dbe2ee;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --ink: #e8ecf4;
+  --ink-2: #a4b0c6;
+  --paper: #10151f;
+  --panel: #171e2b;
+  --line: #283245;
+  --line-2: #42506a;
+  --rep: #4a86ec;
+  --rep-text: #8ab4ff;
+  --rep-solid: #2f66cc;
+  --rep-soft: #18263f;
+  --cho: #d9701f;
+  --cho-text: #ffa868;
+  --cho-solid: #b2530f;
+  --cho-soft: #33210f;
+  --hero: #131a27;
+  --lab: #16241d;
+  --now: #22365b;
+  --select: #34528a;
+  --focus: #6d9cf5;
+  --good: #46b877;
+  --good-text: #7ad7a0;
+  --good-soft: #12291d;
+  --bad: #ef6a76;
+  --bad-text: #ff9aa3;
+  --bad-soft: #331a1f;
+  --code-str: #8fd6a8;
+  --code-num: #d0a5ee;
+  --code-fn: #c3cde0;
+  --ink-red: #ff7b86;
+  --ink-green: #5fd08a;
+  --ink-blue: #7fb0ff;
+  --font-stack: "Atkinson Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-stack--monospace: "Atkinson Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --color-brand-primary: #8ab4ff;
+  --color-brand-content: #8ab4ff;
+  --color-brand-visited: #8ab4ff;
+  --color-foreground-primary: #e8ecf4;
+  --color-foreground-secondary: #a4b0c6;
+  --color-foreground-muted: #a4b0c6;
+  --color-background-primary: #10151f;
+  --color-background-secondary: #171e2b;
+  --color-background-border: #283245;
+  --color-sidebar-background: #171e2b;
+  --color-sidebar-background-border: #283245;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --ink: #e8ecf4;
+  --ink-2: #a4b0c6;
+  --paper: #10151f;
+  --panel: #171e2b;
+  --line: #283245;
+  --line-2: #42506a;
+  --rep: #4a86ec;
+  --rep-text: #8ab4ff;
+  --rep-solid: #2f66cc;
+  --rep-soft: #18263f;
+  --cho: #d9701f;
+  --cho-text: #ffa868;
+  --cho-solid: #b2530f;
+  --cho-soft: #33210f;
+  --hero: #131a27;
+  --lab: #16241d;
+  --now: #22365b;
+  --select: #34528a;
+  --focus: #6d9cf5;
+  --good: #46b877;
+  --good-text: #7ad7a0;
+  --good-soft: #12291d;
+  --bad: #ef6a76;
+  --bad-text: #ff9aa3;
+  --bad-soft: #331a1f;
+  --code-str: #8fd6a8;
+  --code-num: #d0a5ee;
+  --code-fn: #c3cde0;
+  --ink-red: #ff7b86;
+  --ink-green: #5fd08a;
+  --ink-blue: #7fb0ff;
+  --font-stack: "Atkinson Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-stack--monospace: "Atkinson Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --color-brand-primary: #8ab4ff;
+  --color-brand-content: #8ab4ff;
+  --color-brand-visited: #8ab4ff;
+  --color-foreground-primary: #e8ecf4;
+  --color-foreground-secondary: #a4b0c6;
+  --color-foreground-muted: #a4b0c6;
+  --color-background-primary: #10151f;
+  --color-background-secondary: #171e2b;
+  --color-background-border: #283245;
+  --color-sidebar-background: #171e2b;
+  --color-sidebar-background-border: #283245;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">Programming for Psychologists</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  
+  <span class="sidebar-brand-text">Programming for Psychologists</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Read</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_first-program.html">1. Your first program</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_values-and-variables.html">2. Values and variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_program-flow.html">3. Program flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_functions.html">4. Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_recursion.html">5. Recursion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_collections.html">6. Text, lists, dictionaries and sets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_plotting.html">7. Plotting with matplotlib</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">8. NumPy: whole tables at once</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_fitting.html">9. Fitting a model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_files.html">10. Files</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Work with the data</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="work01_first-numbers.html">Meeting 1: first numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="work02_all-rows.html">Meeting 2: all rows at once</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Look up</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="reference.html">Quick reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="next.html">After this course</a></li>
+<li class="toctree-l1"><a class="reference internal" href="about.html">About this book</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contrib.html">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gfdl.html">GNU Free Documentation License</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="numpy-whole-tables-at-once">
+<span id="8-numpy-whole-tables-at-once"></span><h1>8. NumPy: whole tables at once<a class="headerlink" href="#numpy-whole-tables-at-once" title="Link to this heading">¶</a></h1>
+<header class="hero"><div class="hero-art" aria-hidden="true"><svg preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420"><defs><marker id="hero_08-i" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--ink-2)"/></marker><marker id="hero_08-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--rep)"/></marker><marker id="hero_08-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--cho)"/></marker></defs><path d="M69.1 10 h1.8M89.1 10 h1.8M109.1 10 h1.8M129.1 10 h1.8M149.1 10 h1.8M249.1 10 h1.8M269.1 10 h1.8M289.1 10 h1.8M309.1 10 h1.8M409.1 10 h1.8M429.1 10 h1.8M449.1 10 h1.8M469.1 10 h1.8M489.1 10 h1.8M589.1 10 h1.8M609.1 10 h1.8M629.1 10 h1.8M649.1 10 h1.8M768.6 10 a1.4 1.4 0 1 0 2.7 0 a1.4 1.4 0 1 0 -2.7 0M787.5 10 a2.5 2.5 0 1 0 4.9 0 a2.5 2.5 0 1 0 -4.9 0M807.7 10 a2.3 2.3 0 1 0 4.6 0 a2.3 2.3 0 1 0 -4.6 0M829.2 10 a0.8 0.8 0 1 0 1.7 0 a0.8 0.8 0 1 0 -1.7 0M929.1 10 h1.8M948.2 10 a1.8 1.8 0 1 0 3.7 0 a1.8 1.8 0 1 0 -3.7 0M968.0 10 a2.0 2.0 0 1 0 3.9 0 a2.0 2.0 0 1 0 -3.9 0M988.9 10 a1.1 1.1 0 1 0 2.2 0 a1.1 1.1 0 1 0 -2.2 0M1109.1 10 h1.8M1129.1 10 h1.8M1149.1 10 h1.8M1169.1 10 h1.8M69.1 30 h1.8M89.1 30 h1.8M109.1 30 h1.8M129.1 30 h1.8M229.1 30 h1.8M249.1 30 h1.8M269.1 30 h1.8M289.1 30 h1.8M309.1 30 h1.8M409.1 30 h1.8M429.1 30 h1.8M449.1 30 h1.8M469.1 30 h1.8M569.1 30 h1.8M589.1 30 h1.8M609.1 30 h1.8M629.1 30 h1.8M649.1 30 h1.8M749.2 30 a0.8 0.8 0 1 0 1.5 0 a0.8 0.8 0 1 0 -1.5 0M767.5 30 a2.5 2.5 0 1 0 5.0 0 a2.5 2.5 0 1 0 -5.0 0M786.9 30 a3.1 3.1 0 1 0 6.2 0 a3.1 3.1 0 1 0 -6.2 0M808.0 30 a2.0 2.0 0 1 0 4.1 0 a2.0 2.0 0 1 0 -4.1 0M928.2 30 a1.8 1.8 0 1 0 3.7 0 a1.8 1.8 0 1 0 -3.7 0M947.2 30 a2.8 2.8 0 1 0 5.6 0 a2.8 2.8 0 1 0 -5.6 0M967.8 30 a2.2 2.2 0 1 0 4.4 0 a2.2 2.2 0 1 0 -4.4 0M989.3 30 a0.7 0.7 0 1 0 1.4 0 a0.7 0.7 0 1 0 -1.4 0M1089.1 30 h1.8M1109.1 30 h1.8M1129.1 30 h1.8M1149.1 30 h1.8M1169.1 30 h1.8M49.1 50 h1.8M69.1 50 h1.8M89.1 50 h1.8M109.1 50 h1.8M129.1 50 h1.8M229.1 50 h1.8M249.1 50 h1.8M269.1 50 h1.8M289.1 50 h1.8M389.1 50 h1.8M409.1 50 h1.8M429.1 50 h1.8M449.1 50 h1.8M469.1 50 h1.8M569.1 50 h1.8M589.1 50 h1.8M609.1 50 h1.8M629.1 50 h1.8M748.0 50 a2.0 2.0 0 1 0 4.0 0 a2.0 2.0 0 1 0 -4.0 0M766.5 50 a3.5 3.5 0 1 0 7.1 0 a3.5 3.5 0 1 0 -7.1 0M786.7 50 a3.3 3.3 0 1 0 6.6 0 a3.3 3.3 0 1 0 -6.6 0M809.0 50 a1.0 1.0 0 1 0 2.1 0 a1.0 1.0 0 1 0 -2.1 0M908.8 50 a1.2 1.2 0 1 0 2.3 0 a1.2 1.2 0 1 0 -2.3 0M926.7 50 a3.3 3.3 0 1 0 6.7 0 a3.3 3.3 0 1 0 -6.7 0M946.5 50 a3.5 3.5 0 1 0 7.0 0 a3.5 3.5 0 1 0 -7.0 0M968.0 50 a2.0 2.0 0 1 0 3.9 0 a2.0 2.0 0 1 0 -3.9 0M1089.1 50 h1.8M1109.1 50 h1.8M1129.1 50 h1.8M1149.1 50 h1.8M49.1 70 h1.8M69.1 70 h1.8M89.1 70 h1.8M109.1 70 h1.8M209.1 70 h1.8M229.1 70 h1.8M249.1 70 h1.8M269.1 70 h1.8M289.1 70 h1.8M389.1 70 h1.8M409.1 70 h1.8M429.1 70 h1.8M449.1 70 h1.8M549.1 70 h1.8M569.1 70 h1.8M589.1 70 h1.8M609.1 70 h1.8M629.1 70 h1.8M728.9 70 a1.1 1.1 0 1 0 2.3 0 a1.1 1.1 0 1 0 -2.3 0M746.6 70 a3.4 3.4 0 1 0 6.8 0 a3.4 3.4 0 1 0 -6.8 0M765.8 70 a4.2 4.2 0 1 0 8.4 0 a4.2 4.2 0 1 0 -8.4 0M787.3 70 a2.7 2.7 0 1 0 5.3 0 a2.7 2.7 0 1 0 -5.3 0M906.8 70 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0M925.3 70 a4.7 4.7 0 1 0 9.4 0 a4.7 4.7 0 1 0 -9.4 0M946.3 70 a3.7 3.7 0 1 0 7.3 0 a3.7 3.7 0 1 0 -7.3 0M968.9 70 a1.1 1.1 0 1 0 2.1 0 a1.1 1.1 0 1 0 -2.1 0M1069.1 70 h1.8M1089.1 70 a0.9 0.9 0 1 0 1.7 0 a0.9 0.9 0 1 0 -1.7 0M1109.2 70 a0.8 0.8 0 1 0 1.5 0 a0.8 0.8 0 1 0 -1.5 0M1129.1 70 h1.8M29.1 90 h1.8M49.1 90 h1.8M69.1 90 h1.8M89.1 90 h1.8M209.1 90 h1.8M229.1 90 h1.8M249.1 90 h1.8M269.1 90 h1.8M369.1 90 h1.8M389.1 90 h1.8M409.1 90 h1.8M429.1 90 h1.8M449.1 90 h1.8M549.1 90 h1.8M569.1 90 h1.8M589.1 90 h1.8M609.1 90 h1.8M709.1 90 h1.8M727.4 90 a2.6 2.6 0 1 0 5.3 0 a2.6 2.6 0 1 0 -5.3 0M745.5 90 a4.5 4.5 0 1 0 9.0 0 a4.5 4.5 0 1 0 -9.0 0M765.9 90 a4.1 4.1 0 1 0 8.2 0 a4.1 4.1 0 1 0 -8.2 0M788.9 90 a1.1 1.1 0 1 0 2.2 0 a1.1 1.1 0 1 0 -2.2 0M888.0 90 a2.0 2.0 0 1 0 4.1 0 a2.0 2.0 0 1 0 -4.1 0M904.7 90 a5.3 5.3 0 1 0 10.6 0 a5.3 5.3 0 1 0 -10.6 0M924.5 90 a5.5 5.5 0 1 0 11.1 0 a5.5 5.5 0 1 0 -11.1 0M947.0 90 a3.0 3.0 0 1 0 6.0 0 a3.0 3.0 0 1 0 -6.0 0M1069.0 90 a1.0 1.0 0 1 0 1.9 0 a1.0 1.0 0 1 0 -1.9 0M1088.8 90 a1.2 1.2 0 1 0 2.4 0 a1.2 1.2 0 1 0 -2.4 0M1109.2 90 a0.8 0.8 0 1 0 1.6 0 a0.8 0.8 0 1 0 -1.6 0M1129.1 90 h1.8M29.1 110 h1.8M49.1 110 h1.8M69.1 110 h1.8M89.1 110 h1.8M189.1 110 h1.8M209.1 110 h1.8M229.1 110 h1.8M249.1 110 h1.8M369.1 110 h1.8M389.1 110 h1.8M409.1 110 h1.8M429.1 110 h1.8M529.1 110 h1.8M549.1 110 h1.8M569.1 110 h1.8M589.1 110 h1.8M609.1 110 h1.8M708.5 110 a1.5 1.5 0 1 0 2.9 0 a1.5 1.5 0 1 0 -2.9 0M726.0 110 a4.0 4.0 0 1 0 8.1 0 a4.0 4.0 0 1 0 -8.1 0M745.1 110 a4.9 4.9 0 1 0 9.9 0 a4.9 4.9 0 1 0 -9.9 0M767.0 110 a3.0 3.0 0 1 0 6.0 0 a3.0 3.0 0 1 0 -6.0 0M885.1 110 a4.9 4.9 0 1 0 9.7 0 a4.9 4.9 0 1 0 -9.7 0M903.0 110 a7.0 7.0 0 1 0 14.0 0 a7.0 7.0 0 1 0 -14.0 0M924.6 110 a5.4 5.4 0 1 0 10.7 0 a5.4 5.4 0 1 0 -10.7 0M948.7 110 a1.3 1.3 0 1 0 2.7 0 a1.3 1.3 0 1 0 -2.7 0M1049.1 110 h1.8M1068.4 110 a1.6 1.6 0 1 0 3.2 0 a1.6 1.6 0 1 0 -3.2 0M1088.6 110 a1.4 1.4 0 1 0 2.8 0 a1.4 1.4 0 1 0 -2.8 0M1109.1 110 h1.8M9.1 130 h1.8M29.1 130 h1.8M49.1 130 h1.8M69.1 130 h1.8M189.1 130 h1.8M209.1 130 h1.8M229.1 130 h1.8M249.1 130 h1.8M349.1 130 h1.8M369.1 130 h1.8M389.1 130 h1.8M409.1 130 h1.8M429.1 130 h1.8M529.1 130 h1.8M549.1 130 h1.8M569.1 130 h1.8M589.1 130 h1.8M689.1 130 h1.8M707.0 130 a3.0 3.0 0 1 0 6.0 0 a3.0 3.0 0 1 0 -6.0 0M725.0 130 a5.0 5.0 0 1 0 10.0 0 a5.0 5.0 0 1 0 -10.0 0M745.5 130 a4.5 4.5 0 1 0 8.9 0 a4.5 4.5 0 1 0 -8.9 0M769.0 130 a1.0 1.0 0 1 0 1.9 0 a1.0 1.0 0 1 0 -1.9 0M866.9 130 a3.1 3.1 0 1 0 6.2 0 a3.1 3.1 0 1 0 -6.2 0M882.6 130 a7.4 7.4 0 1 0 14.9 0 a7.4 7.4 0 1 0 -14.9 0M902.4 130 a7.6 7.6 0 1 0 15.2 0 a7.6 7.6 0 1 0 -15.2 0M926.0 130 a4.0 4.0 0 1 0 7.9 0 a4.0 4.0 0 1 0 -7.9 0M1048.3 130 a1.7 1.7 0 1 0 3.4 0 a1.7 1.7 0 1 0 -3.4 0M1067.9 130 a2.1 2.1 0 1 0 4.1 0 a2.1 2.1 0 1 0 -4.1 0M1088.7 130 a1.3 1.3 0 1 0 2.6 0 a1.3 1.3 0 1 0 -2.6 0M1109.1 130 h1.8M9.1 150 h1.8M29.1 150 h1.8M49.1 150 h1.8M69.1 150 h1.8M169.1 150 h1.8M189.1 150 h1.8M209.1 150 h1.8M229.1 150 h1.8M349.1 150 h1.8M369.1 150 h1.8M389.1 150 h1.8M409.1 150 h1.8M509.1 150 h1.8M529.1 150 h1.8M549.1 150 h1.8M569.1 150 h1.8M589.1 150 h1.8M688.4 150 a1.6 1.6 0 1 0 3.3 0 a1.6 1.6 0 1 0 -3.3 0M705.8 150 a4.2 4.2 0 1 0 8.5 0 a4.2 4.2 0 1 0 -8.5 0M724.9 150 a5.1 5.1 0 1 0 10.2 0 a5.1 5.1 0 1 0 -10.2 0M747.0 150 a3.0 3.0 0 1 0 6.0 0 a3.0 3.0 0 1 0 -6.0 0M849.1 150 h1.8M863.5 150 a6.5 6.5 0 1 0 12.9 0 a6.5 6.5 0 1 0 -12.9 0M880.9 150 a9.1 9.1 0 1 0 18.1 0 a9.1 9.1 0 1 0 -18.1 0M903.2 150 a6.8 6.8 0 1 0 13.7 0 a6.8 6.8 0 1 0 -13.7 0M928.6 150 a1.4 1.4 0 1 0 2.9 0 a1.4 1.4 0 1 0 -2.9 0M1028.8 150 a1.2 1.2 0 1 0 2.5 0 a1.2 1.2 0 1 0 -2.5 0M1047.4 150 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0M1067.8 150 a2.2 2.2 0 1 0 4.4 0 a2.2 2.2 0 1 0 -4.4 0M1089.0 150 a1.0 1.0 0 1 0 2.0 0 a1.0 1.0 0 1 0 -2.0 0M9.1 170 h1.8M29.1 170 h1.8M49.1 170 h1.8M169.1 170 h1.8M189.1 170 h1.8M209.1 170 h1.8M229.1 170 h1.8M329.1 170 h1.8M349.1 170 h1.8M369.1 170 h1.8M389.1 170 h1.8M509.1 170 h1.8M529.1 170 h1.8M549.1 170 h1.8M569.1 170 h1.8M669.1 170 h1.8M687.0 170 a3.0 3.0 0 1 0 5.9 0 a3.0 3.0 0 1 0 -5.9 0M705.1 170 a4.9 4.9 0 1 0 9.7 0 a4.9 4.9 0 1 0 -9.7 0M725.7 170 a4.3 4.3 0 1 0 8.6 0 a4.3 4.3 0 1 0 -8.6 0M749.1 170 h1.8M845.9 170 a4.1 4.1 0 1 0 8.2 0 a4.1 4.1 0 1 0 -8.2 0M860.9 170 a9.1 9.1 0 1 0 18.2 0 a9.1 9.1 0 1 0 -18.2 0M880.8 170 a9.2 9.2 0 1 0 18.4 0 a9.2 9.2 0 1 0 -18.4 0M905.4 170 a4.6 4.6 0 1 0 9.2 0 a4.6 4.6 0 1 0 -9.2 0M1027.4 170 a2.6 2.6 0 1 0 5.3 0 a2.6 2.6 0 1 0 -5.3 0M1046.9 170 a3.1 3.1 0 1 0 6.2 0 a3.1 3.1 0 1 0 -6.2 0M1068.0 170 a2.0 2.0 0 1 0 4.0 0 a2.0 2.0 0 1 0 -4.0 0M1089.1 170 h1.8M1189.1 170 h1.8M9.1 190 h1.8M29.1 190 h1.8M49.1 190 h1.8M149.1 190 h1.8M169.1 190 h1.8M189.1 190 h1.8M209.1 190 h1.8M329.1 190 h1.8M349.1 190 h1.8M369.1 190 h1.8M389.1 190 h1.8M489.1 190 h1.8M509.1 190 h1.8M529.1 190 h1.8M549.1 190 h1.8M569.1 190 h1.8M668.4 190 a1.6 1.6 0 1 0 3.2 0 a1.6 1.6 0 1 0 -3.2 0M686.1 190 a3.9 3.9 0 1 0 7.8 0 a3.9 3.9 0 1 0 -7.8 0M705.4 190 a4.6 4.6 0 1 0 9.3 0 a4.6 4.6 0 1 0 -9.3 0M727.4 190 a2.6 2.6 0 1 0 5.1 0 a2.6 2.6 0 1 0 -5.1 0M829.2 190 a0.8 0.8 0 1 0 1.6 0 a0.8 0.8 0 1 0 -1.6 0M842.5 190 a7.5 7.5 0 1 0 15.0 0 a7.5 7.5 0 1 0 -15.0 0M859.7 190 a10.3 10.3 0 1 0 20.7 0 a10.3 10.3 0 1 0 -20.7 0M882.3 190 a7.7 7.7 0 1 0 15.3 0 a7.7 7.7 0 1 0 -15.3 0M908.7 190 a1.3 1.3 0 1 0 2.5 0 a1.3 1.3 0 1 0 -2.5 0M1008.1 190 a1.9 1.9 0 1 0 3.8 0 a1.9 1.9 0 1 0 -3.8 0M1026.3 190 a3.7 3.7 0 1 0 7.4 0 a3.7 3.7 0 1 0 -7.4 0M1046.9 190 a3.1 3.1 0 1 0 6.3 0 a3.1 3.1 0 1 0 -6.3 0M1068.7 190 a1.3 1.3 0 1 0 2.7 0 a1.3 1.3 0 1 0 -2.7 0M1189.1 190 h1.8M9.1 210 h1.8M29.1 210 h1.8M149.1 210 h1.8M169.1 210 h1.8M189.1 210 h1.8M209.1 210 h1.8M309.1 210 h1.8M329.1 210 h1.8M349.1 210 h1.8M369.1 210 h1.8M489.1 210 h1.8M509.1 210 h1.8M529.1 210 h1.8M549.1 210 h1.8M649.1 210 h1.8M667.4 210 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0M685.8 210 a4.2 4.2 0 1 0 8.3 0 a4.2 4.2 0 1 0 -8.3 0M706.4 210 a3.6 3.6 0 1 0 7.2 0 a3.6 3.6 0 1 0 -7.2 0M729.1 210 h1.8M825.4 210 a4.6 4.6 0 1 0 9.3 0 a4.6 4.6 0 1 0 -9.3 0M840.2 210 a9.8 9.8 0 1 0 19.5 0 a9.8 9.8 0 1 0 -19.5 0M860.2 210 a9.8 9.8 0 1 0 19.5 0 a9.8 9.8 0 1 0 -19.5 0M885.4 210 a4.6 4.6 0 1 0 9.3 0 a4.6 4.6 0 1 0 -9.3 0M989.1 210 h1.8M1006.4 210 a3.6 3.6 0 1 0 7.2 0 a3.6 3.6 0 1 0 -7.2 0M1025.8 210 a4.2 4.2 0 1 0 8.3 0 a4.2 4.2 0 1 0 -8.3 0M1047.4 210 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0M1069.1 210 h1.8M1169.1 210 h1.8M1189.1 210 h1.8M9.1 230 h1.8M29.1 230 h1.8M129.1 230 h1.8M149.1 230 h1.8M169.1 230 h1.8M189.1 230 h1.8M309.1 230 h1.8M329.1 230 h1.8M349.1 230 h1.8M369.1 230 h1.8M469.1 230 h1.8M489.1 230 h1.8M509.1 230 h1.8M529.1 230 h1.8M648.7 230 a1.3 1.3 0 1 0 2.7 0 a1.3 1.3 0 1 0 -2.7 0M666.9 230 a3.1 3.1 0 1 0 6.3 0 a3.1 3.1 0 1 0 -6.3 0M686.3 230 a3.7 3.7 0 1 0 7.4 0 a3.7 3.7 0 1 0 -7.4 0M708.1 230 a1.9 1.9 0 1 0 3.8 0 a1.9 1.9 0 1 0 -3.8 0M808.7 230 a1.3 1.3 0 1 0 2.5 0 a1.3 1.3 0 1 0 -2.5 0M822.3 230 a7.7 7.7 0 1 0 15.3 0 a7.7 7.7 0 1 0 -15.3 0M839.7 230 a10.3 10.3 0 1 0 20.7 0 a10.3 10.3 0 1 0 -20.7 0M862.5 230 a7.5 7.5 0 1 0 15.0 0 a7.5 7.5 0 1 0 -15.0 0M889.2 230 a0.8 0.8 0 1 0 1.6 0 a0.8 0.8 0 1 0 -1.6 0M987.4 230 a2.6 2.6 0 1 0 5.1 0 a2.6 2.6 0 1 0 -5.1 0M1005.4 230 a4.6 4.6 0 1 0 9.3 0 a4.6 4.6 0 1 0 -9.3 0M1026.1 230 a3.9 3.9 0 1 0 7.8 0 a3.9 3.9 0 1 0 -7.8 0M1048.4 230 a1.6 1.6 0 1 0 3.2 0 a1.6 1.6 0 1 0 -3.2 0M1149.1 230 h1.8M1169.1 230 h1.8M1189.1 230 h1.8M9.1 250 h1.8M109.1 250 h1.8M129.1 250 h1.8M149.1 250 h1.8M169.1 250 h1.8M189.1 250 h1.8M289.1 250 h1.8M309.1 250 h1.8M329.1 250 h1.8M349.1 250 h1.8M469.1 250 h1.8M489.1 250 h1.8M509.1 250 h1.8M529.1 250 h1.8M629.1 250 h1.8M648.0 250 a2.0 2.0 0 1 0 4.0 0 a2.0 2.0 0 1 0 -4.0 0M666.9 250 a3.1 3.1 0 1 0 6.2 0 a3.1 3.1 0 1 0 -6.2 0M687.4 250 a2.6 2.6 0 1 0 5.3 0 a2.6 2.6 0 1 0 -5.3 0M805.4 250 a4.6 4.6 0 1 0 9.2 0 a4.6 4.6 0 1 0 -9.2 0M820.8 250 a9.2 9.2 0 1 0 18.4 0 a9.2 9.2 0 1 0 -18.4 0M840.9 250 a9.1 9.1 0 1 0 18.2 0 a9.1 9.1 0 1 0 -18.2 0M865.9 250 a4.1 4.1 0 1 0 8.2 0 a4.1 4.1 0 1 0 -8.2 0M969.1 250 h1.8M985.7 250 a4.3 4.3 0 1 0 8.6 0 a4.3 4.3 0 1 0 -8.6 0M1005.1 250 a4.9 4.9 0 1 0 9.7 0 a4.9 4.9 0 1 0 -9.7 0M1027.0 250 a3.0 3.0 0 1 0 5.9 0 a3.0 3.0 0 1 0 -5.9 0M1049.1 250 h1.8M1149.1 250 h1.8M1169.1 250 h1.8M1189.1 250 h1.8M9.1 270 h1.8M109.1 270 h1.8M129.1 270 h1.8M149.1 270 h1.8M169.1 270 h1.8M289.1 270 h1.8M309.1 270 h1.8M329.1 270 h1.8M349.1 270 h1.8M449.1 270 h1.8M469.1 270 h1.8M489.1 270 h1.8M509.1 270 h1.8M629.0 270 a1.0 1.0 0 1 0 2.0 0 a1.0 1.0 0 1 0 -2.0 0M647.8 270 a2.2 2.2 0 1 0 4.4 0 a2.2 2.2 0 1 0 -4.4 0M667.4 270 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0M688.8 270 a1.2 1.2 0 1 0 2.5 0 a1.2 1.2 0 1 0 -2.5 0M788.6 270 a1.4 1.4 0 1 0 2.9 0 a1.4 1.4 0 1 0 -2.9 0M803.2 270 a6.8 6.8 0 1 0 13.7 0 a6.8 6.8 0 1 0 -13.7 0M820.9 270 a9.1 9.1 0 1 0 18.1 0 a9.1 9.1 0 1 0 -18.1 0M843.5 270 a6.5 6.5 0 1 0 12.9 0 a6.5 6.5 0 1 0 -12.9 0M869.1 270 h1.8M967.0 270 a3.0 3.0 0 1 0 6.0 0 a3.0 3.0 0 1 0 -6.0 0M984.9 270 a5.1 5.1 0 1 0 10.2 0 a5.1 5.1 0 1 0 -10.2 0M1005.8 270 a4.2 4.2 0 1 0 8.5 0 a4.2 4.2 0 1 0 -8.5 0M1028.4 270 a1.6 1.6 0 1 0 3.3 0 a1.6 1.6 0 1 0 -3.3 0M1129.1 270 h1.8M1149.1 270 h1.8M1169.1 270 h1.8M1189.1 270 h1.8M89.1 290 h1.8M109.1 290 h1.8M129.1 290 h1.8M149.1 290 h1.8M169.1 290 h1.8M269.1 290 h1.8M289.1 290 h1.8M309.1 290 h1.8M329.1 290 h1.8M449.1 290 h1.8M469.1 290 h1.8M489.1 290 h1.8M509.1 290 h1.8M609.1 290 h1.8M628.7 290 a1.3 1.3 0 1 0 2.6 0 a1.3 1.3 0 1 0 -2.6 0M647.9 290 a2.1 2.1 0 1 0 4.1 0 a2.1 2.1 0 1 0 -4.1 0M668.3 290 a1.7 1.7 0 1 0 3.4 0 a1.7 1.7 0 1 0 -3.4 0M786.0 290 a4.0 4.0 0 1 0 7.9 0 a4.0 4.0 0 1 0 -7.9 0M802.4 290 a7.6 7.6 0 1 0 15.2 0 a7.6 7.6 0 1 0 -15.2 0M822.6 290 a7.4 7.4 0 1 0 14.9 0 a7.4 7.4 0 1 0 -14.9 0M846.9 290 a3.1 3.1 0 1 0 6.2 0 a3.1 3.1 0 1 0 -6.2 0M949.0 290 a1.0 1.0 0 1 0 1.9 0 a1.0 1.0 0 1 0 -1.9 0M965.5 290 a4.5 4.5 0 1 0 8.9 0 a4.5 4.5 0 1 0 -8.9 0M985.0 290 a5.0 5.0 0 1 0 10.0 0 a5.0 5.0 0 1 0 -10.0 0M1007.0 290 a3.0 3.0 0 1 0 6.0 0 a3.0 3.0 0 1 0 -6.0 0M1029.1 290 h1.8M1129.1 290 h1.8M1149.1 290 h1.8M1169.1 290 h1.8M1189.1 290 h1.8M89.1 310 h1.8M109.1 310 h1.8M129.1 310 h1.8M149.1 310 h1.8M249.1 310 h1.8M269.1 310 h1.8M289.1 310 h1.8M309.1 310 h1.8M329.1 310 h1.8M429.1 310 h1.8M449.1 310 h1.8M469.1 310 h1.8M489.1 310 h1.8M609.1 310 h1.8M628.6 310 a1.4 1.4 0 1 0 2.8 0 a1.4 1.4 0 1 0 -2.8 0M648.4 310 a1.6 1.6 0 1 0 3.2 0 a1.6 1.6 0 1 0 -3.2 0M669.1 310 h1.8M768.7 310 a1.3 1.3 0 1 0 2.7 0 a1.3 1.3 0 1 0 -2.7 0M784.6 310 a5.4 5.4 0 1 0 10.7 0 a5.4 5.4 0 1 0 -10.7 0M803.0 310 a7.0 7.0 0 1 0 14.0 0 a7.0 7.0 0 1 0 -14.0 0M825.1 310 a4.9 4.9 0 1 0 9.7 0 a4.9 4.9 0 1 0 -9.7 0M947.0 310 a3.0 3.0 0 1 0 6.0 0 a3.0 3.0 0 1 0 -6.0 0M965.1 310 a4.9 4.9 0 1 0 9.9 0 a4.9 4.9 0 1 0 -9.9 0M986.0 310 a4.0 4.0 0 1 0 8.1 0 a4.0 4.0 0 1 0 -8.1 0M1008.5 310 a1.5 1.5 0 1 0 2.9 0 a1.5 1.5 0 1 0 -2.9 0M1109.1 310 h1.8M1129.1 310 h1.8M1149.1 310 h1.8M1169.1 310 h1.8M1189.1 310 h1.8M69.1 330 h1.8M89.1 330 h1.8M109.1 330 h1.8M129.1 330 h1.8M149.1 330 h1.8M249.1 330 h1.8M269.1 330 h1.8M289.1 330 h1.8M309.1 330 h1.8M409.1 330 h1.8M429.1 330 h1.8M449.1 330 h1.8M469.1 330 h1.8M489.1 330 h1.8M589.1 330 h1.8M609.2 330 a0.8 0.8 0 1 0 1.6 0 a0.8 0.8 0 1 0 -1.6 0M628.8 330 a1.2 1.2 0 1 0 2.4 0 a1.2 1.2 0 1 0 -2.4 0M649.0 330 a1.0 1.0 0 1 0 1.9 0 a1.0 1.0 0 1 0 -1.9 0M767.0 330 a3.0 3.0 0 1 0 6.0 0 a3.0 3.0 0 1 0 -6.0 0M784.5 330 a5.5 5.5 0 1 0 11.1 0 a5.5 5.5 0 1 0 -11.1 0M804.7 330 a5.3 5.3 0 1 0 10.6 0 a5.3 5.3 0 1 0 -10.6 0M828.0 330 a2.0 2.0 0 1 0 4.1 0 a2.0 2.0 0 1 0 -4.1 0M928.9 330 a1.1 1.1 0 1 0 2.2 0 a1.1 1.1 0 1 0 -2.2 0M945.9 330 a4.1 4.1 0 1 0 8.2 0 a4.1 4.1 0 1 0 -8.2 0M965.5 330 a4.5 4.5 0 1 0 9.0 0 a4.5 4.5 0 1 0 -9.0 0M987.4 330 a2.6 2.6 0 1 0 5.3 0 a2.6 2.6 0 1 0 -5.3 0M1009.1 330 h1.8M1109.1 330 h1.8M1129.1 330 h1.8M1149.1 330 h1.8M1169.1 330 h1.8M69.1 350 h1.8M89.1 350 h1.8M109.1 350 h1.8M129.1 350 h1.8M229.1 350 h1.8M249.1 350 h1.8M269.1 350 h1.8M289.1 350 h1.8M309.1 350 h1.8M409.1 350 h1.8M429.1 350 h1.8M449.1 350 h1.8M469.1 350 h1.8M589.1 350 h1.8M609.2 350 a0.8 0.8 0 1 0 1.5 0 a0.8 0.8 0 1 0 -1.5 0M629.1 350 a0.9 0.9 0 1 0 1.7 0 a0.9 0.9 0 1 0 -1.7 0M649.1 350 h1.8M748.9 350 a1.1 1.1 0 1 0 2.1 0 a1.1 1.1 0 1 0 -2.1 0M766.3 350 a3.7 3.7 0 1 0 7.3 0 a3.7 3.7 0 1 0 -7.3 0M785.3 350 a4.7 4.7 0 1 0 9.4 0 a4.7 4.7 0 1 0 -9.4 0M806.8 350 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0M927.3 350 a2.7 2.7 0 1 0 5.3 0 a2.7 2.7 0 1 0 -5.3 0M945.8 350 a4.2 4.2 0 1 0 8.4 0 a4.2 4.2 0 1 0 -8.4 0M966.6 350 a3.4 3.4 0 1 0 6.8 0 a3.4 3.4 0 1 0 -6.8 0M988.9 350 a1.1 1.1 0 1 0 2.3 0 a1.1 1.1 0 1 0 -2.3 0M1089.1 350 h1.8M1109.1 350 h1.8M1129.1 350 h1.8M1149.1 350 h1.8M1169.1 350 h1.8M49.1 370 h1.8M69.1 370 h1.8M89.1 370 h1.8M109.1 370 h1.8M129.1 370 h1.8M229.1 370 h1.8M249.1 370 h1.8M269.1 370 h1.8M289.1 370 h1.8M389.1 370 h1.8M409.1 370 h1.8M429.1 370 h1.8M449.1 370 h1.8M469.1 370 h1.8M569.1 370 h1.8M589.1 370 h1.8M609.1 370 h1.8M629.1 370 h1.8M748.0 370 a2.0 2.0 0 1 0 3.9 0 a2.0 2.0 0 1 0 -3.9 0M766.5 370 a3.5 3.5 0 1 0 7.0 0 a3.5 3.5 0 1 0 -7.0 0M786.7 370 a3.3 3.3 0 1 0 6.7 0 a3.3 3.3 0 1 0 -6.7 0M808.8 370 a1.2 1.2 0 1 0 2.3 0 a1.2 1.2 0 1 0 -2.3 0M909.0 370 a1.0 1.0 0 1 0 2.1 0 a1.0 1.0 0 1 0 -2.1 0M926.7 370 a3.3 3.3 0 1 0 6.6 0 a3.3 3.3 0 1 0 -6.6 0M946.5 370 a3.5 3.5 0 1 0 7.1 0 a3.5 3.5 0 1 0 -7.1 0M968.0 370 a2.0 2.0 0 1 0 4.0 0 a2.0 2.0 0 1 0 -4.0 0M1089.1 370 h1.8M1109.1 370 h1.8M1129.1 370 h1.8M1149.1 370 h1.8M49.1 390 h1.8M69.1 390 h1.8M89.1 390 h1.8M109.1 390 h1.8M209.1 390 h1.8M229.1 390 h1.8M249.1 390 h1.8M269.1 390 h1.8M289.1 390 h1.8M389.1 390 h1.8M409.1 390 h1.8M429.1 390 h1.8M449.1 390 h1.8M549.1 390 h1.8M569.1 390 h1.8M589.1 390 h1.8M609.1 390 h1.8M629.1 390 h1.8M729.3 390 a0.7 0.7 0 1 0 1.4 0 a0.7 0.7 0 1 0 -1.4 0M747.8 390 a2.2 2.2 0 1 0 4.4 0 a2.2 2.2 0 1 0 -4.4 0M767.2 390 a2.8 2.8 0 1 0 5.6 0 a2.8 2.8 0 1 0 -5.6 0M788.2 390 a1.8 1.8 0 1 0 3.7 0 a1.8 1.8 0 1 0 -3.7 0M908.0 390 a2.0 2.0 0 1 0 4.1 0 a2.0 2.0 0 1 0 -4.1 0M926.9 390 a3.1 3.1 0 1 0 6.2 0 a3.1 3.1 0 1 0 -6.2 0M947.5 390 a2.5 2.5 0 1 0 5.0 0 a2.5 2.5 0 1 0 -5.0 0M969.2 390 a0.8 0.8 0 1 0 1.5 0 a0.8 0.8 0 1 0 -1.5 0M1069.1 390 h1.8M1089.1 390 h1.8M1109.1 390 h1.8M1129.1 390 h1.8M1149.1 390 h1.8M29.1 410 h1.8M49.1 410 h1.8M69.1 410 h1.8M89.1 410 h1.8M209.1 410 h1.8M229.1 410 h1.8M249.1 410 h1.8M269.1 410 h1.8M369.1 410 h1.8M389.1 410 h1.8M409.1 410 h1.8M429.1 410 h1.8M449.1 410 h1.8M549.1 410 h1.8M569.1 410 h1.8M589.1 410 h1.8M609.1 410 h1.8M728.9 410 a1.1 1.1 0 1 0 2.2 0 a1.1 1.1 0 1 0 -2.2 0M748.0 410 a2.0 2.0 0 1 0 3.9 0 a2.0 2.0 0 1 0 -3.9 0M768.2 410 a1.8 1.8 0 1 0 3.7 0 a1.8 1.8 0 1 0 -3.7 0M789.1 410 h1.8M889.2 410 a0.8 0.8 0 1 0 1.7 0 a0.8 0.8 0 1 0 -1.7 0M907.7 410 a2.3 2.3 0 1 0 4.6 0 a2.3 2.3 0 1 0 -4.6 0M927.5 410 a2.5 2.5 0 1 0 4.9 0 a2.5 2.5 0 1 0 -4.9 0M948.6 410 a1.4 1.4 0 1 0 2.7 0 a1.4 1.4 0 1 0 -2.7 0M1069.1 410 h1.8M1089.1 410 h1.8M1109.1 410 h1.8M1129.1 410 h1.8" fill="var(--rep)" stroke="var(--rep)" stroke-width="1.6" opacity=".8"/><path d="M9.1 10 h1.8M29.1 10 h1.8M49.1 10 h1.8M169.1 10 h1.8M189.1 10 h1.8M209.1 10 h1.8M229.1 10 h1.8M329.1 10 h1.8M349.1 10 h1.8M369.1 10 h1.8M389.1 10 h1.8M509.1 10 h1.8M529.1 10 h1.8M549.1 10 h1.8M569.1 10 h1.8M669.1 10 h1.8M689.1 10 a0.9 0.9 0 1 0 1.8 0 a0.9 0.9 0 1 0 -1.8 0M708.6 10 a1.4 1.4 0 1 0 2.8 0 a1.4 1.4 0 1 0 -2.8 0M728.8 10 a1.2 1.2 0 1 0 2.5 0 a1.2 1.2 0 1 0 -2.5 0M749.1 10 h1.8M848.8 10 a1.2 1.2 0 1 0 2.5 0 a1.2 1.2 0 1 0 -2.5 0M867.3 10 a2.7 2.7 0 1 0 5.4 0 a2.7 2.7 0 1 0 -5.4 0M887.3 10 a2.7 2.7 0 1 0 5.4 0 a2.7 2.7 0 1 0 -5.4 0M908.7 10 a1.3 1.3 0 1 0 2.6 0 a1.3 1.3 0 1 0 -2.6 0M1009.1 10 h1.8M1029.2 10 a0.8 0.8 0 1 0 1.6 0 a0.8 0.8 0 1 0 -1.6 0M1049.1 10 a0.9 0.9 0 1 0 1.8 0 a0.9 0.9 0 1 0 -1.8 0M1069.1 10 h1.8M1089.1 10 h1.8M1189.1 10 h1.8M9.1 30 h1.8M29.1 30 h1.8M49.1 30 h1.8M149.1 30 h1.8M169.1 30 h1.8M189.1 30 h1.8M209.1 30 h1.8M329.1 30 h1.8M349.1 30 h1.8M369.1 30 h1.8M389.1 30 h1.8M489.1 30 h1.8M509.1 30 h1.8M529.1 30 h1.8M549.1 30 h1.8M669.1 30 h1.8M688.6 30 a1.4 1.4 0 1 0 2.8 0 a1.4 1.4 0 1 0 -2.8 0M708.3 30 a1.7 1.7 0 1 0 3.3 0 a1.7 1.7 0 1 0 -3.3 0M729.1 30 a0.9 0.9 0 1 0 1.8 0 a0.9 0.9 0 1 0 -1.8 0M829.1 30 h1.8M847.3 30 a2.7 2.7 0 1 0 5.5 0 a2.7 2.7 0 1 0 -5.5 0M866.3 30 a3.7 3.7 0 1 0 7.4 0 a3.7 3.7 0 1 0 -7.4 0M887.3 30 a2.7 2.7 0 1 0 5.4 0 a2.7 2.7 0 1 0 -5.4 0M909.1 30 h1.8M1009.3 30 a0.7 0.7 0 1 0 1.4 0 a0.7 0.7 0 1 0 -1.4 0M1028.7 30 a1.3 1.3 0 1 0 2.7 0 a1.3 1.3 0 1 0 -2.7 0M1048.9 30 a1.1 1.1 0 1 0 2.2 0 a1.1 1.1 0 1 0 -2.2 0M1069.1 30 h1.8M1189.1 30 h1.8M9.1 50 h1.8M29.1 50 h1.8M149.1 50 h1.8M169.1 50 h1.8M189.1 50 h1.8M209.1 50 h1.8M309.1 50 h1.8M329.1 50 h1.8M349.1 50 h1.8M369.1 50 h1.8M489.1 50 h1.8M509.1 50 h1.8M529.1 50 h1.8M549.1 50 h1.8M649.1 50 h1.8M668.8 50 a1.2 1.2 0 1 0 2.3 0 a1.2 1.2 0 1 0 -2.3 0M688.2 50 a1.8 1.8 0 1 0 3.7 0 a1.8 1.8 0 1 0 -3.7 0M708.4 50 a1.6 1.6 0 1 0 3.1 0 a1.6 1.6 0 1 0 -3.1 0M729.1 50 h1.8M827.9 50 a2.1 2.1 0 1 0 4.2 0 a2.1 2.1 0 1 0 -4.2 0M845.7 50 a4.3 4.3 0 1 0 8.7 0 a4.3 4.3 0 1 0 -8.7 0M865.7 50 a4.3 4.3 0 1 0 8.6 0 a4.3 4.3 0 1 0 -8.6 0M888.0 50 a2.0 2.0 0 1 0 4.0 0 a2.0 2.0 0 1 0 -4.0 0M989.1 50 h1.8M1008.4 50 a1.6 1.6 0 1 0 3.2 0 a1.6 1.6 0 1 0 -3.2 0M1028.2 50 a1.8 1.8 0 1 0 3.7 0 a1.8 1.8 0 1 0 -3.7 0M1048.9 50 a1.1 1.1 0 1 0 2.3 0 a1.1 1.1 0 1 0 -2.3 0M1069.1 50 h1.8M1169.1 50 h1.8M1189.1 50 h1.8M9.1 70 h1.8M29.1 70 h1.8M129.1 70 h1.8M149.1 70 h1.8M169.1 70 h1.8M189.1 70 h1.8M309.1 70 h1.8M329.1 70 h1.8M349.1 70 h1.8M369.1 70 h1.8M469.1 70 h1.8M489.1 70 h1.8M509.1 70 h1.8M529.1 70 h1.8M649.3 70 a0.7 0.7 0 1 0 1.5 0 a0.7 0.7 0 1 0 -1.5 0M668.3 70 a1.7 1.7 0 1 0 3.4 0 a1.7 1.7 0 1 0 -3.4 0M688.0 70 a2.0 2.0 0 1 0 4.0 0 a2.0 2.0 0 1 0 -4.0 0M709.0 70 a1.0 1.0 0 1 0 2.0 0 a1.0 1.0 0 1 0 -2.0 0M809.3 70 a0.7 0.7 0 1 0 1.5 0 a0.7 0.7 0 1 0 -1.5 0M825.8 70 a4.2 4.2 0 1 0 8.4 0 a4.2 4.2 0 1 0 -8.4 0M844.4 70 a5.6 5.6 0 1 0 11.2 0 a5.6 5.6 0 1 0 -11.2 0M866.0 70 a4.0 4.0 0 1 0 8.0 0 a4.0 4.0 0 1 0 -8.0 0M889.1 70 h1.8M988.6 70 a1.4 1.4 0 1 0 2.8 0 a1.4 1.4 0 1 0 -2.8 0M1007.5 70 a2.5 2.5 0 1 0 5.1 0 a2.5 2.5 0 1 0 -5.1 0M1027.9 70 a2.1 2.1 0 1 0 4.2 0 a2.1 2.1 0 1 0 -4.2 0M1049.2 70 a0.8 0.8 0 1 0 1.7 0 a0.8 0.8 0 1 0 -1.7 0M1149.1 70 h1.8M1169.1 70 h1.8M1189.1 70 h1.8M9.1 90 h1.8M109.1 90 h1.8M129.1 90 h1.8M149.1 90 h1.8M169.1 90 h1.8M189.1 90 h1.8M289.1 90 h1.8M309.1 90 h1.8M329.1 90 h1.8M349.1 90 h1.8M469.1 90 h1.8M489.1 90 h1.8M509.1 90 h1.8M529.1 90 h1.8M629.1 90 h1.8M648.7 90 a1.3 1.3 0 1 0 2.6 0 a1.3 1.3 0 1 0 -2.6 0M667.9 90 a2.1 2.1 0 1 0 4.1 0 a2.1 2.1 0 1 0 -4.1 0M688.3 90 a1.7 1.7 0 1 0 3.4 0 a1.7 1.7 0 1 0 -3.4 0M806.9 90 a3.1 3.1 0 1 0 6.2 0 a3.1 3.1 0 1 0 -6.2 0M823.9 90 a6.1 6.1 0 1 0 12.3 0 a6.1 6.1 0 1 0 -12.3 0M844.0 90 a6.0 6.0 0 1 0 12.0 0 a6.0 6.0 0 1 0 -12.0 0M867.4 90 a2.6 2.6 0 1 0 5.3 0 a2.6 2.6 0 1 0 -5.3 0M969.1 90 h1.8M987.1 90 a2.9 2.9 0 1 0 5.8 0 a2.9 2.9 0 1 0 -5.8 0M1006.8 90 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0M1028.1 90 a1.9 1.9 0 1 0 3.9 0 a1.9 1.9 0 1 0 -3.9 0M1049.1 90 h1.8M1149.1 90 h1.8M1169.1 90 h1.8M1189.1 90 h1.8M9.1 110 h1.8M109.1 110 h1.8M129.1 110 h1.8M149.1 110 h1.8M169.1 110 h1.8M269.1 110 h1.8M289.1 110 h1.8M309.1 110 h1.8M329.1 110 h1.8M349.1 110 h1.8M449.1 110 h1.8M469.1 110 h1.8M489.1 110 h1.8M509.1 110 h1.8M629.2 110 a0.8 0.8 0 1 0 1.6 0 a0.8 0.8 0 1 0 -1.6 0M648.2 110 a1.8 1.8 0 1 0 3.6 0 a1.8 1.8 0 1 0 -3.6 0M667.9 110 a2.1 2.1 0 1 0 4.2 0 a2.1 2.1 0 1 0 -4.2 0M689.0 110 a1.0 1.0 0 1 0 1.9 0 a1.0 1.0 0 1 0 -1.9 0M788.7 110 a1.3 1.3 0 1 0 2.5 0 a1.3 1.3 0 1 0 -2.5 0M804.4 110 a5.6 5.6 0 1 0 11.3 0 a5.6 5.6 0 1 0 -11.3 0M822.6 110 a7.4 7.4 0 1 0 14.8 0 a7.4 7.4 0 1 0 -14.8 0M844.8 110 a5.2 5.2 0 1 0 10.4 0 a5.2 5.2 0 1 0 -10.4 0M869.1 110 h1.8M967.5 110 a2.5 2.5 0 1 0 5.0 0 a2.5 2.5 0 1 0 -5.0 0M985.8 110 a4.2 4.2 0 1 0 8.4 0 a4.2 4.2 0 1 0 -8.4 0M1006.6 110 a3.4 3.4 0 1 0 6.9 0 a3.4 3.4 0 1 0 -6.9 0M1028.7 110 a1.3 1.3 0 1 0 2.6 0 a1.3 1.3 0 1 0 -2.6 0M1129.1 110 h1.8M1149.1 110 h1.8M1169.1 110 h1.8M1189.1 110 h1.8M89.1 130 h1.8M109.1 130 h1.8M129.1 130 h1.8M149.1 130 h1.8M169.1 130 h1.8M269.1 130 h1.8M289.1 130 h1.8M309.1 130 h1.8M329.1 130 h1.8M449.1 130 h1.8M469.1 130 h1.8M489.1 130 h1.8M509.1 130 h1.8M609.1 130 h1.8M628.7 130 a1.3 1.3 0 1 0 2.7 0 a1.3 1.3 0 1 0 -2.7 0M647.9 130 a2.1 2.1 0 1 0 4.1 0 a2.1 2.1 0 1 0 -4.1 0M668.3 130 a1.7 1.7 0 1 0 3.3 0 a1.7 1.7 0 1 0 -3.3 0M786.0 130 a4.0 4.0 0 1 0 8.1 0 a4.0 4.0 0 1 0 -8.1 0M802.4 130 a7.6 7.6 0 1 0 15.3 0 a7.6 7.6 0 1 0 -15.3 0M822.6 130 a7.4 7.4 0 1 0 14.8 0 a7.4 7.4 0 1 0 -14.8 0M847.0 130 a3.0 3.0 0 1 0 6.0 0 a3.0 3.0 0 1 0 -6.0 0M948.9 130 a1.1 1.1 0 1 0 2.1 0 a1.1 1.1 0 1 0 -2.1 0M965.5 130 a4.5 4.5 0 1 0 9.0 0 a4.5 4.5 0 1 0 -9.0 0M985.0 130 a5.0 5.0 0 1 0 9.9 0 a5.0 5.0 0 1 0 -9.9 0M1007.1 130 a2.9 2.9 0 1 0 5.9 0 a2.9 2.9 0 1 0 -5.9 0M1029.1 130 h1.8M1129.1 130 h1.8M1149.1 130 h1.8M1169.1 130 h1.8M1189.1 130 h1.8M89.1 150 h1.8M109.1 150 h1.8M129.1 150 h1.8M149.1 150 h1.8M249.1 150 h1.8M269.1 150 h1.8M289.1 150 h1.8M309.1 150 h1.8M329.1 150 h1.8M429.1 150 h1.8M449.1 150 h1.8M469.1 150 h1.8M489.1 150 h1.8M609.2 150 a0.8 0.8 0 1 0 1.6 0 a0.8 0.8 0 1 0 -1.6 0M628.3 150 a1.7 1.7 0 1 0 3.4 0 a1.7 1.7 0 1 0 -3.4 0M648.1 150 a1.9 1.9 0 1 0 3.9 0 a1.9 1.9 0 1 0 -3.9 0M669.2 150 a0.8 0.8 0 1 0 1.6 0 a0.8 0.8 0 1 0 -1.6 0M768.3 150 a1.7 1.7 0 1 0 3.5 0 a1.7 1.7 0 1 0 -3.5 0M783.4 150 a6.6 6.6 0 1 0 13.3 0 a6.6 6.6 0 1 0 -13.3 0M801.4 150 a8.6 8.6 0 1 0 17.1 0 a8.6 8.6 0 1 0 -17.1 0M824.1 150 a5.9 5.9 0 1 0 11.7 0 a5.9 5.9 0 1 0 -11.7 0M946.2 150 a3.8 3.8 0 1 0 7.6 0 a3.8 3.8 0 1 0 -7.6 0M963.9 150 a6.1 6.1 0 1 0 12.2 0 a6.1 6.1 0 1 0 -12.2 0M985.1 150 a4.9 4.9 0 1 0 9.8 0 a4.9 4.9 0 1 0 -9.8 0M1008.3 150 a1.7 1.7 0 1 0 3.5 0 a1.7 1.7 0 1 0 -3.5 0M1109.1 150 h1.8M1129.1 150 h1.8M1149.1 150 h1.8M1169.1 150 h1.8M1189.1 150 h1.8M69.1 170 h1.8M89.1 170 h1.8M109.1 170 h1.8M129.1 170 h1.8M149.1 170 h1.8M249.1 170 h1.8M269.1 170 h1.8M289.1 170 h1.8M309.1 170 h1.8M409.1 170 h1.8M429.1 170 h1.8M449.1 170 h1.8M469.1 170 h1.8M489.1 170 h1.8M589.1 170 h1.8M608.8 170 a1.2 1.2 0 1 0 2.4 0 a1.2 1.2 0 1 0 -2.4 0M628.2 170 a1.8 1.8 0 1 0 3.6 0 a1.8 1.8 0 1 0 -3.6 0M648.6 170 a1.4 1.4 0 1 0 2.8 0 a1.4 1.4 0 1 0 -2.8 0M765.4 170 a4.6 4.6 0 1 0 9.1 0 a4.6 4.6 0 1 0 -9.1 0M781.6 170 a8.4 8.4 0 1 0 16.7 0 a8.4 8.4 0 1 0 -16.7 0M802.1 170 a7.9 7.9 0 1 0 15.9 0 a7.9 7.9 0 1 0 -15.9 0M827.0 170 a3.0 3.0 0 1 0 5.9 0 a3.0 3.0 0 1 0 -5.9 0M928.2 170 a1.8 1.8 0 1 0 3.6 0 a1.8 1.8 0 1 0 -3.6 0M943.8 170 a6.2 6.2 0 1 0 12.5 0 a6.2 6.2 0 1 0 -12.5 0M963.3 170 a6.7 6.7 0 1 0 13.5 0 a6.7 6.7 0 1 0 -13.5 0M986.1 170 a3.9 3.9 0 1 0 7.8 0 a3.9 3.9 0 1 0 -7.8 0M1009.1 170 h1.8M1109.1 170 h1.8M1129.1 170 a0.9 0.9 0 1 0 1.8 0 a0.9 0.9 0 1 0 -1.8 0M1149.1 170 h1.8M1169.1 170 h1.8M69.1 190 h1.8M89.1 190 h1.8M109.1 190 h1.8M129.1 190 h1.8M229.1 190 h1.8M249.1 190 h1.8M269.1 190 h1.8M289.1 190 h1.8M309.1 190 h1.8M409.1 190 h1.8M429.1 190 h1.8M449.1 190 h1.8M469.1 190 h1.8M589.1 190 h1.8M608.6 190 a1.4 1.4 0 1 0 2.8 0 a1.4 1.4 0 1 0 -2.8 0M628.4 190 a1.6 1.6 0 1 0 3.1 0 a1.6 1.6 0 1 0 -3.1 0M649.1 190 h1.8M748.0 190 a2.0 2.0 0 1 0 4.1 0 a2.0 2.0 0 1 0 -4.1 0M763.2 190 a6.8 6.8 0 1 0 13.7 0 a6.8 6.8 0 1 0 -13.7 0M781.3 190 a8.7 8.7 0 1 0 17.4 0 a8.7 8.7 0 1 0 -17.4 0M804.2 190 a5.8 5.8 0 1 0 11.6 0 a5.8 5.8 0 1 0 -11.6 0M925.0 190 a5.0 5.0 0 1 0 10.0 0 a5.0 5.0 0 1 0 -10.0 0M942.2 190 a7.8 7.8 0 1 0 15.5 0 a7.8 7.8 0 1 0 -15.5 0M963.8 190 a6.2 6.2 0 1 0 12.4 0 a6.2 6.2 0 1 0 -12.4 0M988.0 190 a2.0 2.0 0 1 0 4.1 0 a2.0 2.0 0 1 0 -4.1 0M1089.1 190 h1.8M1108.9 190 a1.1 1.1 0 1 0 2.2 0 a1.1 1.1 0 1 0 -2.2 0M1129.0 190 a1.0 1.0 0 1 0 2.0 0 a1.0 1.0 0 1 0 -2.0 0M1149.1 190 h1.8M1169.1 190 h1.8M49.1 210 h1.8M69.1 210 h1.8M89.1 210 h1.8M109.1 210 h1.8M129.1 210 h1.8M229.1 210 h1.8M249.1 210 h1.8M269.1 210 h1.8M289.1 210 h1.8M389.1 210 h1.8M409.1 210 h1.8M429.1 210 h1.8M449.1 210 h1.8M469.1 210 h1.8M569.1 210 h1.8M589.1 210 a0.9 0.9 0 1 0 1.8 0 a0.9 0.9 0 1 0 -1.8 0M608.6 210 a1.4 1.4 0 1 0 2.7 0 a1.4 1.4 0 1 0 -2.7 0M629.0 210 a1.0 1.0 0 1 0 2.1 0 a1.0 1.0 0 1 0 -2.1 0M745.5 210 a4.5 4.5 0 1 0 9.0 0 a4.5 4.5 0 1 0 -9.0 0M762.0 210 a8.0 8.0 0 1 0 16.0 0 a8.0 8.0 0 1 0 -16.0 0M782.5 210 a7.5 7.5 0 1 0 15.0 0 a7.5 7.5 0 1 0 -15.0 0M807.5 210 a2.5 2.5 0 1 0 5.0 0 a2.5 2.5 0 1 0 -5.0 0M907.5 210 a2.5 2.5 0 1 0 5.0 0 a2.5 2.5 0 1 0 -5.0 0M922.5 210 a7.5 7.5 0 1 0 15.0 0 a7.5 7.5 0 1 0 -15.0 0M942.0 210 a8.0 8.0 0 1 0 16.0 0 a8.0 8.0 0 1 0 -16.0 0M965.5 210 a4.5 4.5 0 1 0 9.0 0 a4.5 4.5 0 1 0 -9.0 0M1089.0 210 a1.0 1.0 0 1 0 2.1 0 a1.0 1.0 0 1 0 -2.1 0M1108.6 210 a1.4 1.4 0 1 0 2.7 0 a1.4 1.4 0 1 0 -2.7 0M1129.1 210 a0.9 0.9 0 1 0 1.8 0 a0.9 0.9 0 1 0 -1.8 0M1149.1 210 h1.8M49.1 230 h1.8M69.1 230 h1.8M89.1 230 h1.8M109.1 230 h1.8M209.1 230 h1.8M229.1 230 h1.8M249.1 230 h1.8M269.1 230 h1.8M289.1 230 h1.8M389.1 230 h1.8M409.1 230 h1.8M429.1 230 h1.8M449.1 230 h1.8M549.1 230 h1.8M569.1 230 h1.8M589.0 230 a1.0 1.0 0 1 0 2.0 0 a1.0 1.0 0 1 0 -2.0 0M608.9 230 a1.1 1.1 0 1 0 2.2 0 a1.1 1.1 0 1 0 -2.2 0M629.1 230 h1.8M728.0 230 a2.0 2.0 0 1 0 4.1 0 a2.0 2.0 0 1 0 -4.1 0M743.8 230 a6.2 6.2 0 1 0 12.4 0 a6.2 6.2 0 1 0 -12.4 0M762.2 230 a7.8 7.8 0 1 0 15.5 0 a7.8 7.8 0 1 0 -15.5 0M785.0 230 a5.0 5.0 0 1 0 10.0 0 a5.0 5.0 0 1 0 -10.0 0M904.2 230 a5.8 5.8 0 1 0 11.6 0 a5.8 5.8 0 1 0 -11.6 0M921.3 230 a8.7 8.7 0 1 0 17.4 0 a8.7 8.7 0 1 0 -17.4 0M943.2 230 a6.8 6.8 0 1 0 13.7 0 a6.8 6.8 0 1 0 -13.7 0M968.0 230 a2.0 2.0 0 1 0 4.1 0 a2.0 2.0 0 1 0 -4.1 0M1069.1 230 h1.8M1088.4 230 a1.6 1.6 0 1 0 3.1 0 a1.6 1.6 0 1 0 -3.1 0M1108.6 230 a1.4 1.4 0 1 0 2.8 0 a1.4 1.4 0 1 0 -2.8 0M1129.1 230 h1.8M29.1 250 h1.8M49.1 250 h1.8M69.1 250 h1.8M89.1 250 h1.8M209.1 250 h1.8M229.1 250 h1.8M249.1 250 h1.8M269.1 250 h1.8M369.1 250 h1.8M389.1 250 h1.8M409.1 250 h1.8M429.1 250 h1.8M449.1 250 h1.8M549.1 250 h1.8M569.1 250 h1.8M589.1 250 a0.9 0.9 0 1 0 1.8 0 a0.9 0.9 0 1 0 -1.8 0M609.1 250 h1.8M709.1 250 h1.8M726.1 250 a3.9 3.9 0 1 0 7.8 0 a3.9 3.9 0 1 0 -7.8 0M743.3 250 a6.7 6.7 0 1 0 13.5 0 a6.7 6.7 0 1 0 -13.5 0M763.8 250 a6.2 6.2 0 1 0 12.5 0 a6.2 6.2 0 1 0 -12.5 0M788.2 250 a1.8 1.8 0 1 0 3.6 0 a1.8 1.8 0 1 0 -3.6 0M887.0 250 a3.0 3.0 0 1 0 5.9 0 a3.0 3.0 0 1 0 -5.9 0M902.1 250 a7.9 7.9 0 1 0 15.9 0 a7.9 7.9 0 1 0 -15.9 0M921.6 250 a8.4 8.4 0 1 0 16.7 0 a8.4 8.4 0 1 0 -16.7 0M945.4 250 a4.6 4.6 0 1 0 9.1 0 a4.6 4.6 0 1 0 -9.1 0M1068.6 250 a1.4 1.4 0 1 0 2.8 0 a1.4 1.4 0 1 0 -2.8 0M1088.2 250 a1.8 1.8 0 1 0 3.6 0 a1.8 1.8 0 1 0 -3.6 0M1108.8 250 a1.2 1.2 0 1 0 2.4 0 a1.2 1.2 0 1 0 -2.4 0M1129.1 250 h1.8M29.1 270 h1.8M49.1 270 h1.8M69.1 270 h1.8M89.1 270 h1.8M189.1 270 h1.8M209.1 270 h1.8M229.1 270 h1.8M249.1 270 h1.8M269.1 270 h1.8M369.1 270 h1.8M389.1 270 h1.8M409.1 270 h1.8M429.1 270 h1.8M529.1 270 h1.8M549.1 270 h1.8M569.1 270 h1.8M589.1 270 h1.8M609.1 270 h1.8M708.3 270 a1.7 1.7 0 1 0 3.5 0 a1.7 1.7 0 1 0 -3.5 0M725.1 270 a4.9 4.9 0 1 0 9.8 0 a4.9 4.9 0 1 0 -9.8 0M743.9 270 a6.1 6.1 0 1 0 12.2 0 a6.1 6.1 0 1 0 -12.2 0M766.2 270 a3.8 3.8 0 1 0 7.6 0 a3.8 3.8 0 1 0 -7.6 0M884.1 270 a5.9 5.9 0 1 0 11.7 0 a5.9 5.9 0 1 0 -11.7 0M901.4 270 a8.6 8.6 0 1 0 17.1 0 a8.6 8.6 0 1 0 -17.1 0M923.4 270 a6.6 6.6 0 1 0 13.3 0 a6.6 6.6 0 1 0 -13.3 0M948.3 270 a1.7 1.7 0 1 0 3.5 0 a1.7 1.7 0 1 0 -3.5 0M1049.2 270 a0.8 0.8 0 1 0 1.6 0 a0.8 0.8 0 1 0 -1.6 0M1068.1 270 a1.9 1.9 0 1 0 3.9 0 a1.9 1.9 0 1 0 -3.9 0M1088.3 270 a1.7 1.7 0 1 0 3.4 0 a1.7 1.7 0 1 0 -3.4 0M1109.2 270 a0.8 0.8 0 1 0 1.6 0 a0.8 0.8 0 1 0 -1.6 0M9.1 290 h1.8M29.1 290 h1.8M49.1 290 h1.8M69.1 290 h1.8M189.1 290 h1.8M209.1 290 h1.8M229.1 290 h1.8M249.1 290 h1.8M349.1 290 h1.8M369.1 290 h1.8M389.1 290 h1.8M409.1 290 h1.8M429.1 290 h1.8M529.1 290 h1.8M549.1 290 h1.8M569.1 290 h1.8M589.1 290 h1.8M689.1 290 h1.8M707.1 290 a2.9 2.9 0 1 0 5.9 0 a2.9 2.9 0 1 0 -5.9 0M725.0 290 a5.0 5.0 0 1 0 9.9 0 a5.0 5.0 0 1 0 -9.9 0M745.5 290 a4.5 4.5 0 1 0 9.0 0 a4.5 4.5 0 1 0 -9.0 0M768.9 290 a1.1 1.1 0 1 0 2.1 0 a1.1 1.1 0 1 0 -2.1 0M867.0 290 a3.0 3.0 0 1 0 6.0 0 a3.0 3.0 0 1 0 -6.0 0M882.6 290 a7.4 7.4 0 1 0 14.8 0 a7.4 7.4 0 1 0 -14.8 0M902.4 290 a7.6 7.6 0 1 0 15.3 0 a7.6 7.6 0 1 0 -15.3 0M926.0 290 a4.0 4.0 0 1 0 8.1 0 a4.0 4.0 0 1 0 -8.1 0M1048.3 290 a1.7 1.7 0 1 0 3.3 0 a1.7 1.7 0 1 0 -3.3 0M1067.9 290 a2.1 2.1 0 1 0 4.1 0 a2.1 2.1 0 1 0 -4.1 0M1088.7 290 a1.3 1.3 0 1 0 2.7 0 a1.3 1.3 0 1 0 -2.7 0M1109.1 290 h1.8M9.1 310 h1.8M29.1 310 h1.8M49.1 310 h1.8M69.1 310 h1.8M169.1 310 h1.8M189.1 310 h1.8M209.1 310 h1.8M229.1 310 h1.8M349.1 310 h1.8M369.1 310 h1.8M389.1 310 h1.8M409.1 310 h1.8M509.1 310 h1.8M529.1 310 h1.8M549.1 310 h1.8M569.1 310 h1.8M589.1 310 h1.8M688.7 310 a1.3 1.3 0 1 0 2.6 0 a1.3 1.3 0 1 0 -2.6 0M706.6 310 a3.4 3.4 0 1 0 6.9 0 a3.4 3.4 0 1 0 -6.9 0M725.8 310 a4.2 4.2 0 1 0 8.4 0 a4.2 4.2 0 1 0 -8.4 0M747.5 310 a2.5 2.5 0 1 0 5.0 0 a2.5 2.5 0 1 0 -5.0 0M849.1 310 h1.8M864.8 310 a5.2 5.2 0 1 0 10.4 0 a5.2 5.2 0 1 0 -10.4 0M882.6 310 a7.4 7.4 0 1 0 14.8 0 a7.4 7.4 0 1 0 -14.8 0M904.4 310 a5.6 5.6 0 1 0 11.3 0 a5.6 5.6 0 1 0 -11.3 0M928.7 310 a1.3 1.3 0 1 0 2.5 0 a1.3 1.3 0 1 0 -2.5 0M1029.0 310 a1.0 1.0 0 1 0 1.9 0 a1.0 1.0 0 1 0 -1.9 0M1047.9 310 a2.1 2.1 0 1 0 4.2 0 a2.1 2.1 0 1 0 -4.2 0M1068.2 310 a1.8 1.8 0 1 0 3.6 0 a1.8 1.8 0 1 0 -3.6 0M1089.2 310 a0.8 0.8 0 1 0 1.6 0 a0.8 0.8 0 1 0 -1.6 0M9.1 330 h1.8M29.1 330 h1.8M49.1 330 h1.8M169.1 330 h1.8M189.1 330 h1.8M209.1 330 h1.8M229.1 330 h1.8M329.1 330 h1.8M349.1 330 h1.8M369.1 330 h1.8M389.1 330 h1.8M509.1 330 h1.8M529.1 330 h1.8M549.1 330 h1.8M569.1 330 h1.8M669.1 330 h1.8M688.1 330 a1.9 1.9 0 1 0 3.9 0 a1.9 1.9 0 1 0 -3.9 0M706.8 330 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0M727.1 330 a2.9 2.9 0 1 0 5.8 0 a2.9 2.9 0 1 0 -5.8 0M749.1 330 h1.8M847.4 330 a2.6 2.6 0 1 0 5.3 0 a2.6 2.6 0 1 0 -5.3 0M864.0 330 a6.0 6.0 0 1 0 12.0 0 a6.0 6.0 0 1 0 -12.0 0M883.9 330 a6.1 6.1 0 1 0 12.3 0 a6.1 6.1 0 1 0 -12.3 0M906.9 330 a3.1 3.1 0 1 0 6.2 0 a3.1 3.1 0 1 0 -6.2 0M1028.3 330 a1.7 1.7 0 1 0 3.4 0 a1.7 1.7 0 1 0 -3.4 0M1047.9 330 a2.1 2.1 0 1 0 4.1 0 a2.1 2.1 0 1 0 -4.1 0M1068.7 330 a1.3 1.3 0 1 0 2.6 0 a1.3 1.3 0 1 0 -2.6 0M1089.1 330 h1.8M1189.1 330 h1.8M9.1 350 h1.8M29.1 350 h1.8M49.1 350 h1.8M149.1 350 h1.8M169.1 350 h1.8M189.1 350 h1.8M209.1 350 h1.8M329.1 350 h1.8M349.1 350 h1.8M369.1 350 h1.8M389.1 350 h1.8M489.1 350 h1.8M509.1 350 h1.8M529.1 350 h1.8M549.1 350 h1.8M569.1 350 h1.8M669.2 350 a0.8 0.8 0 1 0 1.7 0 a0.8 0.8 0 1 0 -1.7 0M687.9 350 a2.1 2.1 0 1 0 4.2 0 a2.1 2.1 0 1 0 -4.2 0M707.5 350 a2.5 2.5 0 1 0 5.1 0 a2.5 2.5 0 1 0 -5.1 0M728.6 350 a1.4 1.4 0 1 0 2.8 0 a1.4 1.4 0 1 0 -2.8 0M829.1 350 h1.8M846.0 350 a4.0 4.0 0 1 0 8.0 0 a4.0 4.0 0 1 0 -8.0 0M864.4 350 a5.6 5.6 0 1 0 11.2 0 a5.6 5.6 0 1 0 -11.2 0M885.8 350 a4.2 4.2 0 1 0 8.4 0 a4.2 4.2 0 1 0 -8.4 0M909.3 350 a0.7 0.7 0 1 0 1.5 0 a0.7 0.7 0 1 0 -1.5 0M1009.0 350 a1.0 1.0 0 1 0 2.0 0 a1.0 1.0 0 1 0 -2.0 0M1028.0 350 a2.0 2.0 0 1 0 4.0 0 a2.0 2.0 0 1 0 -4.0 0M1048.3 350 a1.7 1.7 0 1 0 3.4 0 a1.7 1.7 0 1 0 -3.4 0M1069.3 350 a0.7 0.7 0 1 0 1.5 0 a0.7 0.7 0 1 0 -1.5 0M1189.1 350 h1.8M9.1 370 h1.8M29.1 370 h1.8M149.1 370 h1.8M169.1 370 h1.8M189.1 370 h1.8M209.1 370 h1.8M309.1 370 h1.8M329.1 370 h1.8M349.1 370 h1.8M369.1 370 h1.8M489.1 370 h1.8M509.1 370 h1.8M529.1 370 h1.8M549.1 370 h1.8M649.1 370 h1.8M668.9 370 a1.1 1.1 0 1 0 2.3 0 a1.1 1.1 0 1 0 -2.3 0M688.2 370 a1.8 1.8 0 1 0 3.7 0 a1.8 1.8 0 1 0 -3.7 0M708.4 370 a1.6 1.6 0 1 0 3.2 0 a1.6 1.6 0 1 0 -3.2 0M729.1 370 h1.8M828.0 370 a2.0 2.0 0 1 0 4.0 0 a2.0 2.0 0 1 0 -4.0 0M845.7 370 a4.3 4.3 0 1 0 8.6 0 a4.3 4.3 0 1 0 -8.6 0M865.7 370 a4.3 4.3 0 1 0 8.7 0 a4.3 4.3 0 1 0 -8.7 0M887.9 370 a2.1 2.1 0 1 0 4.2 0 a2.1 2.1 0 1 0 -4.2 0M989.1 370 h1.8M1008.4 370 a1.6 1.6 0 1 0 3.1 0 a1.6 1.6 0 1 0 -3.1 0M1028.2 370 a1.8 1.8 0 1 0 3.7 0 a1.8 1.8 0 1 0 -3.7 0M1048.8 370 a1.2 1.2 0 1 0 2.3 0 a1.2 1.2 0 1 0 -2.3 0M1069.1 370 h1.8M1169.1 370 h1.8M1189.1 370 h1.8M9.1 390 h1.8M29.1 390 h1.8M129.1 390 h1.8M149.1 390 h1.8M169.1 390 h1.8M189.1 390 h1.8M309.1 390 h1.8M329.1 390 h1.8M349.1 390 h1.8M369.1 390 h1.8M469.1 390 h1.8M489.1 390 h1.8M509.1 390 h1.8M529.1 390 h1.8M649.1 390 h1.8M668.9 390 a1.1 1.1 0 1 0 2.2 0 a1.1 1.1 0 1 0 -2.2 0M688.7 390 a1.3 1.3 0 1 0 2.7 0 a1.3 1.3 0 1 0 -2.7 0M709.3 390 a0.7 0.7 0 1 0 1.4 0 a0.7 0.7 0 1 0 -1.4 0M809.1 390 h1.8M827.3 390 a2.7 2.7 0 1 0 5.4 0 a2.7 2.7 0 1 0 -5.4 0M846.3 390 a3.7 3.7 0 1 0 7.4 0 a3.7 3.7 0 1 0 -7.4 0M867.3 390 a2.7 2.7 0 1 0 5.5 0 a2.7 2.7 0 1 0 -5.5 0M889.1 390 h1.8M989.1 390 a0.9 0.9 0 1 0 1.8 0 a0.9 0.9 0 1 0 -1.8 0M1008.3 390 a1.7 1.7 0 1 0 3.3 0 a1.7 1.7 0 1 0 -3.3 0M1028.6 390 a1.4 1.4 0 1 0 2.8 0 a1.4 1.4 0 1 0 -2.8 0M1049.1 390 h1.8M1169.1 390 h1.8M1189.1 390 h1.8M9.1 410 h1.8M109.1 410 h1.8M129.1 410 h1.8M149.1 410 h1.8M169.1 410 h1.8M189.1 410 h1.8M289.1 410 h1.8M309.1 410 h1.8M329.1 410 h1.8M349.1 410 h1.8M469.1 410 h1.8M489.1 410 h1.8M509.1 410 h1.8M529.1 410 h1.8M629.1 410 h1.8M649.1 410 h1.8M669.1 410 a0.9 0.9 0 1 0 1.8 0 a0.9 0.9 0 1 0 -1.8 0M689.2 410 a0.8 0.8 0 1 0 1.6 0 a0.8 0.8 0 1 0 -1.6 0M709.1 410 h1.8M808.7 410 a1.3 1.3 0 1 0 2.6 0 a1.3 1.3 0 1 0 -2.6 0M827.3 410 a2.7 2.7 0 1 0 5.4 0 a2.7 2.7 0 1 0 -5.4 0M847.3 410 a2.7 2.7 0 1 0 5.4 0 a2.7 2.7 0 1 0 -5.4 0M868.8 410 a1.2 1.2 0 1 0 2.5 0 a1.2 1.2 0 1 0 -2.5 0M969.1 410 h1.8M988.8 410 a1.2 1.2 0 1 0 2.5 0 a1.2 1.2 0 1 0 -2.5 0M1008.6 410 a1.4 1.4 0 1 0 2.8 0 a1.4 1.4 0 1 0 -2.8 0M1029.1 410 a0.9 0.9 0 1 0 1.8 0 a0.9 0.9 0 1 0 -1.8 0M1049.1 410 h1.8M1149.1 410 h1.8M1169.1 410 h1.8M1189.1 410 h1.8" fill="var(--cho)" stroke="var(--cho)" stroke-width="1.6" opacity=".7"/></svg></div><div class="hero-text"><p class="hero-kicker">Chapter 8</p><p class="hero-title">NumPy: whole tables at once</p><p class="hero-lead">Calculate with a thousand numbers as if they were one.</p><ul class="hero-meta"><li>For meeting 6</li><li>Reading and trying: about 1 hour and 15 minutes</li><li>Needs: Chapters 1 to 7</li></ul><a class="hero-button" href="ch08_numpy.ipynb" download>Download as Jupyter notebook</a></div></header><p>The pattern above is called a <em>Gabor patch</em>. Researchers use it to study how the brain sees edges and directions. For a computer it is only a table of numbers: one number for every point, and the number says how light it is. A photo is a table too. And so are the reaction times of forty people in two hundred trials.</p>
+<p>With lists and loops you can work with such tables, but it takes a lot of code. <strong>NumPy</strong> makes it short and fast. Almost all scientific software in Python is built on it, from brain imaging to the first picture of a black hole [1].</p>
+<div class="box box-goals docutils container">
+<p class="box-title">After this chapter you can</p><ul class="simple">
+<li><p>turn your data into an array, and calculate with all values at once</p></li>
+<li><p>choose rows, columns and parts of a table</p></li>
+<li><p>select data with a mask</p></li>
+<li><p>handle missing values</p></li>
+<li><p>make random numbers for a simulation</p></li>
+</ul>
+</div>
+<section id="lists-do-not-calculate">
+<span id="81-lists-do-not-calculate"></span><h2>8.1 Lists do not calculate<a class="headerlink" href="#lists-do-not-calculate" title="Link to this heading">¶</a></h2>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>rts = [<span class="t-n">512</span>, <span class="t-n">478</span>, <span class="t-n">455</span>]
+<span class="t-b">print</span>(rts * <span class="t-n">2</span>)
+</code></pre></div><details class="reveal"><summary>Show the output</summary><div class="out"><span class="out-label">Output</span><pre>[512, 478, 455, 512, 478, 455]
+</pre></div></details></div><p>A list is a container, not a column of numbers. <code class="docutils literal notranslate"><span class="pre">*</span> <span class="pre">2</span></code> repeats it. An <strong>array</strong> does calculate:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+
+rts = np.array([<span class="t-n">512</span>, <span class="t-n">478</span>, <span class="t-n">455</span>, <span class="t-n">610</span>])
+<span class="t-b">print</span>(rts * <span class="t-n">2</span>)
+<span class="t-b">print</span>(rts / <span class="t-n">1000</span>)
+<span class="t-b">print</span>(rts - <span class="t-n">500</span>)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>[1024  956  910 1220]
+[0.512 0.478 0.455 0.61 ]
+[ 12 -22 -45 110]
+</pre></div></div><p><code class="docutils literal notranslate"><span class="pre">np.array</span></code> makes an array from a list. Everyone gives NumPy the short name <code class="docutils literal notranslate"><span class="pre">np</span></code>. The calculation happens for every value, without a loop.</p>
+<p>Two arrays of the same length are combined place by place:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+
+before = np.array([<span class="t-n">24</span>, <span class="t-n">31</span>, <span class="t-n">18</span>, <span class="t-n">27</span>])
+after = np.array([<span class="t-n">19</span>, <span class="t-n">30</span>, <span class="t-n">12</span>, <span class="t-n">20</span>])
+
+change = after - before
+<span class="t-b">print</span>(change)
+<span class="t-b">print</span>(change / before * <span class="t-n">100</span>)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>[-5 -1 -6 -7]
+[-20.83333333  -3.22580645 -33.33333333 -25.92592593]
+</pre></div></div><p>That is the change of every participant, and then the same as a percentage. In two lines.</p>
+<p>An array also knows how to summarise itself:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+
+rts = np.array([<span class="t-n">512</span>, <span class="t-n">478</span>, <span class="t-n">455</span>, <span class="t-n">610</span>])
+<span class="t-b">print</span>(rts.mean(), np.median(rts))
+<span class="t-b">print</span>(rts.<span class="t-b">min</span>(), rts.<span class="t-b">max</span>(), rts.<span class="t-b">sum</span>())
+<span class="t-b">print</span>(<span class="t-b">round</span>(rts.std(ddof=<span class="t-n">1</span>), <span class="t-n">1</span>))
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>513.75 495.0
+455 610 2055
+68.3
+</pre></div></div><div class="box box-watchout docutils container">
+<p class="box-title">Which standard deviation?</p><p><code class="docutils literal notranslate"><span class="pre">rts.std()</span></code> divides by <em>n</em>. In psychology you almost always want to divide by <em>n</em> − 1, as SPSS does. Write <code class="docutils literal notranslate"><span class="pre">rts.std(ddof=1)</span></code>.</p>
+</div>
+</section>
+<section id="tables-rows-and-columns">
+<span id="82-tables-rows-and-columns"></span><h2>8.2 Tables: rows and columns<a class="headerlink" href="#tables-rows-and-columns" title="Link to this heading">¶</a></h2>
+<p>Give <code class="docutils literal notranslate"><span class="pre">np.array</span></code> a list of lists, and you get a table. Here every row is a participant and every column is a trial.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+
+rts = np.array([
+    [<span class="t-n">512</span>, <span class="t-n">478</span>, <span class="t-n">455</span>, <span class="t-n">610</span>],
+    [<span class="t-n">702</span>, <span class="t-n">698</span>, <span class="t-n">731</span>, <span class="t-n">640</span>],
+    [<span class="t-n">430</span>, <span class="t-n">465</span>, <span class="t-n">441</span>, <span class="t-n">452</span>],
+])
+<span class="t-b">print</span>(rts.shape)
+<span class="t-b">print</span>(rts[<span class="t-n">1</span>])
+<span class="t-b">print</span>(rts[<span class="t-n">1</span>, <span class="t-n">2</span>])
+<span class="t-b">print</span>(rts[:, <span class="t-n">0</span>])
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>(3, 4)
+[702 698 731 640]
+731
+[512 702 430]
+</pre></div></div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">shape</span></code> gives the number of rows and columns: 3 participants, 4 trials.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rts[1]</span></code> is the second row: all trials of one participant.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rts[1,</span> <span class="pre">2]</span></code> is one value: row 1, column 2. Always first the row, then the column.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rts[:,</span> <span class="pre">0]</span></code> is the first column: the first trial of everybody. The <code class="docutils literal notranslate"><span class="pre">:</span></code> means “all”.</p></li>
+</ul>
+<figure class="drawing"><div class="drawing-in"><svg role="img" aria-label="A table of 3 rows and 4 columns. Row 1 is blue and is called rts[1]. An arrow down says axis=0: one answer per column. An arrow to the right says axis=1: one answer per row." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 296" width="790" height="296"><defs><marker id="axes2d-i" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--ink-2)"/></marker><marker id="axes2d-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--rep)"/></marker><marker id="axes2d-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--cho)"/></marker></defs><rect x="150" y="62" width="86" height="52" fill="var(--paper)" stroke="var(--line)" stroke-width="1.6"/><text x="193" y="95" font-size="18" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >512</text><rect x="236" y="62" width="86" height="52" fill="var(--paper)" stroke="var(--line)" stroke-width="1.6"/><text x="279" y="95" font-size="18" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >478</text><rect x="322" y="62" width="86" height="52" fill="var(--paper)" stroke="var(--line)" stroke-width="1.6"/><text x="365" y="95" font-size="18" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >455</text><rect x="408" y="62" width="86" height="52" fill="var(--paper)" stroke="var(--line)" stroke-width="1.6"/><text x="451" y="95" font-size="18" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >610</text><text x="138" y="94" font-size="16" fill="var(--ink-2)" text-anchor="end" font-weight="650" font-family="var(--font-stack--monospace)" xml:space="preserve" >0</text><rect x="150" y="114" width="86" height="52" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="2.2"/><text x="193" y="147" font-size="18" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >702</text><rect x="236" y="114" width="86" height="52" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="2.2"/><text x="279" y="147" font-size="18" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >698</text><rect x="322" y="114" width="86" height="52" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="2.2"/><text x="365" y="147" font-size="18" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >731</text><rect x="408" y="114" width="86" height="52" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="2.2"/><text x="451" y="147" font-size="18" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >640</text><text x="138" y="146" font-size="16" fill="var(--ink-2)" text-anchor="end" font-weight="650" font-family="var(--font-stack--monospace)" xml:space="preserve" >1</text><rect x="150" y="166" width="86" height="52" fill="var(--paper)" stroke="var(--line)" stroke-width="1.6"/><text x="193" y="199" font-size="18" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >430</text><rect x="236" y="166" width="86" height="52" fill="var(--paper)" stroke="var(--line)" stroke-width="1.6"/><text x="279" y="199" font-size="18" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >465</text><rect x="322" y="166" width="86" height="52" fill="var(--paper)" stroke="var(--line)" stroke-width="1.6"/><text x="365" y="199" font-size="18" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >441</text><rect x="408" y="166" width="86" height="52" fill="var(--paper)" stroke="var(--line)" stroke-width="1.6"/><text x="451" y="199" font-size="18" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >452</text><text x="138" y="198" font-size="16" fill="var(--ink-2)" text-anchor="end" font-weight="650" font-family="var(--font-stack--monospace)" xml:space="preserve" >2</text><text x="193" y="52" font-size="16" fill="var(--ink-2)" text-anchor="middle" font-weight="650" font-family="var(--font-stack--monospace)" xml:space="preserve" >0</text><text x="279" y="52" font-size="16" fill="var(--ink-2)" text-anchor="middle" font-weight="650" font-family="var(--font-stack--monospace)" xml:space="preserve" >1</text><text x="365" y="52" font-size="16" fill="var(--ink-2)" text-anchor="middle" font-weight="650" font-family="var(--font-stack--monospace)" xml:space="preserve" >2</text><text x="451" y="52" font-size="16" fill="var(--ink-2)" text-anchor="middle" font-weight="650" font-family="var(--font-stack--monospace)" xml:space="preserve" >3</text><text x="322" y="22" font-size="15" fill="var(--ink-2)" text-anchor="middle" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >column (trial)</text><text x="106" y="146" font-size="15" fill="var(--ink-2)" text-anchor="end" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >row</text><text x="106" y="166" font-size="15" fill="var(--ink-2)" text-anchor="end" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >(person)</text><text x="512" y="120" font-size="16" fill="var(--rep)" text-anchor="start" font-weight="650" font-family="var(--font-stack--monospace)" xml:space="preserve" >rts[1]</text><text x="512" y="140" font-size="14.5" fill="var(--ink-2)" text-anchor="start" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >one row</text><path d="M620 66 V210" fill="none" stroke="var(--cho)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#axes2d-c)"/><text x="634" y="130" font-size="16" fill="var(--cho)" text-anchor="start" font-weight="700" font-family="var(--font-stack--monospace)" xml:space="preserve" >axis=0</text><text x="634" y="150" font-size="14.5" fill="var(--ink-2)" text-anchor="start" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >down: one answer</text><text x="634" y="168" font-size="14.5" fill="var(--ink-2)" text-anchor="start" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >per column</text><path d="M152 240 H488" fill="none" stroke="var(--cho)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#axes2d-c)"/><text x="320" y="264" font-size="16" fill="var(--cho)" text-anchor="middle" font-weight="700" font-family="var(--font-stack--monospace)" xml:space="preserve" >axis=1</text><text x="320" y="284" font-size="14.5" fill="var(--ink-2)" text-anchor="middle" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >across: one answer per row</text></svg></div></figure><p>Do you want the mean of every participant, or of every trial? You say it with <code class="docutils literal notranslate"><span class="pre">axis</span></code>:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+
+rts = np.array([[<span class="t-n">512</span>, <span class="t-n">478</span>, <span class="t-n">455</span>, <span class="t-n">610</span>],
+                [<span class="t-n">702</span>, <span class="t-n">698</span>, <span class="t-n">731</span>, <span class="t-n">640</span>],
+                [<span class="t-n">430</span>, <span class="t-n">465</span>, <span class="t-n">441</span>, <span class="t-n">452</span>]])
+<span class="t-b">print</span>(<span class="t-s">"all:        "</span>, rts.mean().<span class="t-b">round</span>(<span class="t-n">1</span>))
+<span class="t-b">print</span>(<span class="t-s">"per person: "</span>, rts.mean(axis=<span class="t-n">1</span>))
+<span class="t-b">print</span>(<span class="t-s">"per trial:  "</span>, rts.mean(axis=<span class="t-n">0</span>))
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>all:         551.2
+per person:  [513.75 692.75 447.  ]
+per trial:   [548.         547.         542.33333333 567.33333333]
+</pre></div></div><p><code class="docutils literal notranslate"><span class="pre">axis</span></code> is the direction in which NumPy walks. That direction disappears. With <code class="docutils literal notranslate"><span class="pre">axis=1</span></code> you walk along the row, over the trials, and one number per person is left.</p>
+<div class="quiz"><span class="kicker">Check yourself</span><p>A table has 40 rows (people) and 200 columns (trials). What is the shape of <code class="literal">table.mean(axis=0)</code>?</p><ul><li><button type="button" data-right="0"><span class="mark" aria-hidden="true"></span><span>40 values</span></button><p class="why" hidden>You get those with <code class="literal">axis=1</code>: one for every person.</p></li><li><button type="button" data-right="1"><span class="mark" aria-hidden="true"></span><span>200 values</span></button><p class="why" hidden>Right. You walk down over the people. One mean per trial is left.</p></li><li><button type="button" data-right="0"><span class="mark" aria-hidden="true"></span><span>One value</span></button><p class="why" hidden>That is <code class="literal">table.mean()</code>, without an axis.</p></li></ul><p class="sr" role="status"></p></div></section>
+<section id="choose-with-a-mask">
+<span id="83-choose-with-a-mask"></span><h2>8.3 Choose with a mask<a class="headerlink" href="#choose-with-a-mask" title="Link to this heading">¶</a></h2>
+<p>Ask an array a question, and you get an answer for <em>every</em> value:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+
+rts = np.array([<span class="t-n">512</span>, <span class="t-n">90</span>, <span class="t-n">478</span>, <span class="t-n">1903</span>, <span class="t-n">455</span>])
+ok = (rts &gt;= <span class="t-n">150</span>) &amp; (rts &lt;= <span class="t-n">1500</span>)
+<span class="t-b">print</span>(ok)
+<span class="t-b">print</span>(rts[ok])
+<span class="t-b">print</span>(ok.<span class="t-b">sum</span>(), <span class="t-s">"valid trials"</span>)
+<span class="t-b">print</span>(ok.mean(), <span class="t-s">"of all trials"</span>)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>[ True False  True False  True]
+[512 478 455]
+3 valid trials
+0.6 of all trials
+</pre></div></div><p>An array with only <code class="docutils literal notranslate"><span class="pre">True</span></code> and <code class="docutils literal notranslate"><span class="pre">False</span></code> is called a <strong>mask</strong>. <code class="docutils literal notranslate"><span class="pre">rts[ok]</span></code> gives you only the values where the mask is <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p>
+<figure class="drawing"><div class="drawing-in"><svg role="img" aria-label="Three rows. The reaction times 512, 90, 478, 1903 and 455. Below them True, False, True, False, True. Below that only the values 512, 478 and 455." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 206" width="690" height="206"><defs><marker id="mask-i" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--ink-2)"/></marker><marker id="mask-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--rep)"/></marker><marker id="mask-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--cho)"/></marker></defs><rect x="170" y="16" width="92" height="42" rx="10" fill="var(--paper)" stroke="var(--line)" stroke-width="1.8"/><text x="216.0" y="42.95" font-size="17" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >512</text><rect x="170" y="76" width="92" height="42" rx="10" fill="var(--cho-soft)" stroke="var(--cho)" stroke-width="1.8"/><text x="216.0" y="102.6" font-size="16" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >True</text><path d="M216 120 V144" fill="none" stroke="var(--cho)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mask-c)"/><rect x="170" y="148" width="92" height="42" rx="10" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="1.8"/><text x="216.0" y="174.95" font-size="17" fill="var(--ink)" text-anchor="middle" font-weight="650" font-family="var(--font-stack--monospace)" xml:space="preserve" >512</text><rect x="270" y="16" width="92" height="42" rx="10" fill="var(--paper)" stroke="var(--line)" stroke-width="1.8"/><text x="316.0" y="42.95" font-size="17" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >90</text><rect x="270" y="76" width="92" height="42" rx="10" fill="var(--paper)" stroke="var(--line)" stroke-width="1.8"/><text x="316.0" y="102.6" font-size="16" fill="var(--ink-2)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >False</text><rect x="370" y="16" width="92" height="42" rx="10" fill="var(--paper)" stroke="var(--line)" stroke-width="1.8"/><text x="416.0" y="42.95" font-size="17" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >478</text><rect x="370" y="76" width="92" height="42" rx="10" fill="var(--cho-soft)" stroke="var(--cho)" stroke-width="1.8"/><text x="416.0" y="102.6" font-size="16" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >True</text><path d="M416 120 V144" fill="none" stroke="var(--cho)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mask-c)"/><rect x="370" y="148" width="92" height="42" rx="10" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="1.8"/><text x="416.0" y="174.95" font-size="17" fill="var(--ink)" text-anchor="middle" font-weight="650" font-family="var(--font-stack--monospace)" xml:space="preserve" >478</text><rect x="470" y="16" width="92" height="42" rx="10" fill="var(--paper)" stroke="var(--line)" stroke-width="1.8"/><text x="516.0" y="42.95" font-size="17" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >1903</text><rect x="470" y="76" width="92" height="42" rx="10" fill="var(--paper)" stroke="var(--line)" stroke-width="1.8"/><text x="516.0" y="102.6" font-size="16" fill="var(--ink-2)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >False</text><rect x="570" y="16" width="92" height="42" rx="10" fill="var(--paper)" stroke="var(--line)" stroke-width="1.8"/><text x="616.0" y="42.95" font-size="17" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >455</text><rect x="570" y="76" width="92" height="42" rx="10" fill="var(--cho-soft)" stroke="var(--cho)" stroke-width="1.8"/><text x="616.0" y="102.6" font-size="16" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >True</text><path d="M616 120 V144" fill="none" stroke="var(--cho)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mask-c)"/><rect x="570" y="148" width="92" height="42" rx="10" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="1.8"/><text x="616.0" y="174.95" font-size="17" fill="var(--ink)" text-anchor="middle" font-weight="650" font-family="var(--font-stack--monospace)" xml:space="preserve" >455</text><text x="152" y="43" font-size="17" fill="var(--ink)" text-anchor="end" font-weight="650" font-family="var(--font-stack--monospace)" xml:space="preserve" >rts</text><text x="152" y="103" font-size="17" fill="var(--ink)" text-anchor="end" font-weight="650" font-family="var(--font-stack--monospace)" xml:space="preserve" >ok</text><text x="152" y="175" font-size="17" fill="var(--ink)" text-anchor="end" font-weight="650" font-family="var(--font-stack--monospace)" xml:space="preserve" >rts[ok]</text></svg></div></figure><p><code class="docutils literal notranslate"><span class="pre">True</span></code> counts as 1 and <code class="docutils literal notranslate"><span class="pre">False</span></code> as 0. So the sum of a mask is a number of cases, and its mean is a proportion. You will use that a lot.</p>
+<p>A mask from one array can choose from another one. That is how you compare groups:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+
+group = np.array([<span class="t-s">"control"</span>, <span class="t-s">"breathing"</span>, <span class="t-s">"control"</span>, <span class="t-s">"breathing"</span>])
+stress = np.array([<span class="t-n">62</span>, <span class="t-n">48</span>, <span class="t-n">70</span>, <span class="t-n">55</span>])
+
+<span class="t-rep">for</span> name <span class="t-rep">in</span> [<span class="t-s">"control"</span>, <span class="t-s">"breathing"</span>]:
+    <span class="t-b">print</span>(name, stress[group == name].mean())
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>control 66.0
+breathing 51.5
+</pre></div></div><p>You can also <em>change</em> the values that a mask chooses:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+
+cortisol = np.array([<span class="t-n">8.1</span>, <span class="t-n">14.9</span>, <span class="t-n">122.0</span>, <span class="t-n">9.8</span>])
+cortisol[cortisol &gt; <span class="t-n">60</span>] = np.nan     <span class="t-c"># impossible value</span>
+<span class="t-b">print</span>(cortisol)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>[ 8.1 14.9  nan  9.8]
+</pre></div></div><div class="box box-watchout docutils container">
+<p class="box-title">For masks: <code class="literal">&amp;</code>, <code class="literal">|</code> and <code class="literal">~</code>, with brackets</p><p><code class="docutils literal notranslate"><span class="pre">and</span></code>, <code class="docutils literal notranslate"><span class="pre">or</span></code> and <code class="docutils literal notranslate"><span class="pre">not</span></code> do not work with arrays. Write <code class="docutils literal notranslate"><span class="pre">&amp;</span></code> (and), <code class="docutils literal notranslate"><span class="pre">|</span></code> (or) and <code class="docutils literal notranslate"><span class="pre">~</span></code> (not). Put brackets around every question: <code class="docutils literal notranslate"><span class="pre">(rts</span> <span class="pre">&gt;</span> <span class="pre">150)</span> <span class="pre">&amp;</span> <span class="pre">(rts</span> <span class="pre">&lt;</span> <span class="pre">1500)</span></code>.</p>
+</div>
+</section>
+<section id="missing-values-nan">
+<span id="84-missing-values-nan"></span><h2>8.4 Missing values: <code class="docutils literal notranslate"><span class="pre">nan</span></code><a class="headerlink" href="#missing-values-nan" title="Link to this heading">¶</a></h2>
+<p>In an array you cannot leave a place empty. A missing value is written as <strong><code class="docutils literal notranslate"><span class="pre">np.nan</span></code></strong>: <em>not a number</em>. And <code class="docutils literal notranslate"><span class="pre">nan</span></code> is contagious:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+
+stress = np.array([<span class="t-n">62</span>, <span class="t-n">48</span>, np.nan, <span class="t-n">55</span>])
+<span class="t-b">print</span>(stress.mean())
+<span class="t-b">print</span>(np.nanmean(stress))
+</code></pre></div><details class="reveal"><summary>Show the output</summary><div class="out"><span class="out-label">Output</span><pre>nan
+55.0
+</pre></div></details></div><p>If one value is unknown, then the mean is also unknown. That is logical. If you want to skip the missing values, you have to say so, with <code class="docutils literal notranslate"><span class="pre">np.nanmean</span></code>. There are also <code class="docutils literal notranslate"><span class="pre">np.nanstd</span></code>, <code class="docutils literal notranslate"><span class="pre">np.nanmedian</span></code>, <code class="docutils literal notranslate"><span class="pre">np.nanmax</span></code> and so on.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+
+table = np.array([[<span class="t-n">8.1</span>, <span class="t-n">14.9</span>, np.nan],
+                  [<span class="t-n">7.7</span>, np.nan, np.nan],
+                  [<span class="t-n">9.0</span>, <span class="t-n">16.2</span>, <span class="t-n">12.1</span>]])
+missing = np.isnan(table)
+<span class="t-b">print</span>(missing.<span class="t-b">sum</span>(axis=<span class="t-n">0</span>), <span class="t-s">"missing per column"</span>)
+<span class="t-b">print</span>(np.nanmean(table, axis=<span class="t-n">0</span>))
+<span class="t-b">print</span>(np.nan == np.nan)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>[0 1 2] missing per column
+[ 8.26666667 15.55       12.1       ]
+False
+</pre></div></div><p>Two unknown values are not equal. So you cannot search for missing values with <code class="docutils literal notranslate"><span class="pre">==</span> <span class="pre">np.nan</span></code>. Use <code class="docutils literal notranslate"><span class="pre">np.isnan</span></code>.</p>
+<div class="video"><a href="https://www.youtube.com/watch?v=E2xgnrrmJc8" target="_blank" rel="noopener"><svg viewBox="0 0 48 34" aria-hidden="true"><rect width="48" height="34" rx="9"/><path d="M19 9.5 L32 17 L19 24.5 z"/></svg><span><span class="video-title">Numerical Python tricks: All there is to know about nan and inf</span><span class="video-about">Video · Sebastiaan Mathôt · 15 minutes · YouTube</span></span></a><p>Everything about <code class="literal">nan</code>, and its brother <code class="literal">inf</code> (infinite).</p></div></section>
+<section id="make-arrays">
+<span id="85-make-arrays"></span><h2>8.5 Make arrays<a class="headerlink" href="#make-arrays" title="Link to this heading">¶</a></h2>
+<p>You do not always start from data. For simulations, figures and experiments you make arrays yourself:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Write</p></th>
+<th class="head"><p>You get</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">np.arange(0,</span> <span class="pre">10,</span> <span class="pre">2)</span></code></p></td>
+<td><p>0, 2, 4, 6, 8: like <code class="docutils literal notranslate"><span class="pre">range</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">np.linspace(0,</span> <span class="pre">1,</span> <span class="pre">5)</span></code></p></td>
+<td><p>5 values from 0 to 1, with equal steps, 1 included</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">np.zeros(4)</span></code></p></td>
+<td><p>four zeros</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">np.full((2,</span> <span class="pre">3),</span> <span class="pre">np.nan)</span></code></p></td>
+<td><p>2 rows, 3 columns, all missing</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>With <code class="docutils literal notranslate"><span class="pre">linspace</span></code> you draw smooth curves: make many x values, and calculate all y values at once.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+<span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt
+
+hours = np.linspace(<span class="t-n">0</span>, <span class="t-n">72</span>, <span class="t-n">200</span>)
+
+fig, ax = plt.subplots()
+<span class="t-rep">for</span> strength, style <span class="t-rep">in</span> [(<span class="t-n">10</span>, <span class="t-s">":"</span>), (<span class="t-n">30</span>, <span class="t-s">"--"</span>), (<span class="t-n">90</span>, <span class="t-s">"-"</span>)]:
+    remembered = np.exp(-hours / strength) * <span class="t-n">100</span>
+    ax.plot(hours, remembered, linestyle=style, color=<span class="t-s">"tab:blue"</span>,
+            label=<span class="t-s">f"strength {strength}"</span>)
+ax.set_xlabel(<span class="t-s">"time since learning (hours)"</span>)
+ax.set_ylabel(<span class="t-s">"remembered (%)"</span>)
+ax.legend()
+plt.show()
+</code></pre></div><div class="plots"><img src="_images/plot-a0af1612faf95ebb.png" alt="Three forgetting curves that fall quickly and then slowly. A stronger memory falls more slowly" loading="lazy"></div></div></section>
+<section id="random-numbers">
+<span id="86-random-numbers"></span><h2>8.6 Random numbers<a class="headerlink" href="#random-numbers" title="Link to this heading">¶</a></h2>
+<p>Every experiment needs chance: to make groups, to mix trials, to simulate data. First make a <strong>generator</strong>, then ask it for numbers.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+
+rng = np.random.default_rng(<span class="t-n">42</span>)
+
+<span class="t-b">print</span>(rng.integers(<span class="t-n">1</span>, <span class="t-n">7</span>, size=<span class="t-n">5</span>))                  <span class="t-c"># five dice</span>
+<span class="t-b">print</span>(rng.normal(<span class="t-n">500</span>, <span class="t-n">50</span>, size=<span class="t-n">3</span>).<span class="t-b">round</span>(<span class="t-n">1</span>))        <span class="t-c"># mean 500, sd 50</span>
+<span class="t-b">print</span>(rng.permutation([<span class="t-s">"red"</span>, <span class="t-s">"green"</span>, <span class="t-s">"blue"</span>]))   <span class="t-c"># a random order</span>
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>[1 5 4 3 3]
+[547.  402.4 434.9]
+['red' 'green' 'blue']
+</pre></div></div><p>The number 42 is the <strong>seed</strong>. With the same seed you get the same numbers, so others can repeat your simulation. Without a seed you get new numbers every time, and that is what you want for a real experiment.</p>
+<div class="box box-lab docutils container">
+<p class="box-title">Equal groups</p><p>Do not toss a coin for every participant: then you may get 14 people in one group and 6 in the other. Make a list with the right number of places for every group, and mix that: <code class="docutils literal notranslate"><span class="pre">rng.permutation([&quot;control&quot;]</span> <span class="pre">*</span> <span class="pre">10</span> <span class="pre">+</span> <span class="pre">[&quot;breathing&quot;]</span> <span class="pre">*</span> <span class="pre">10)</span></code>.</p>
+</div>
+</section>
+<section id="when-it-goes-wrong">
+<span id="87-when-it-goes-wrong"></span><h2>8.7 When it goes wrong<a class="headerlink" href="#when-it-goes-wrong" title="Link to this heading">¶</a></h2>
+<div class="errors"><div class="err"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+before = np.array([<span class="t-n">24</span>, <span class="t-n">31</span>, <span class="t-n">18</span>])
+after = np.array([<span class="t-n">19</span>, <span class="t-n">30</span>])
+<span class="t-b">print</span>(after - before)
+</code></pre></div><p class="err-msg">ValueError: operands could not be broadcast together with shapes (2,) (3,) </p><p><strong>What it means.</strong> The arrays have different lengths, so NumPy does not know which values belong together.</p><p><strong>What to do.</strong> Print both <code class="literal">shape</code>s. Is somebody missing in one of them?</p></div><div class="err"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+rts = np.array([<span class="t-n">512</span>, <span class="t-n">90</span>, <span class="t-n">478</span>])
+<span class="t-cho">if</span> rts &gt; <span class="t-n">150</span>:
+    <span class="t-b">print</span>(<span class="t-s">"valid"</span>)
+</code></pre></div><p class="err-msg">ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()</p><p><strong>What it means.</strong> You ask one question about many values. Python cannot make one <code class="literal">True</code> or <code class="literal">False</code> of it.</p><p><strong>What to do.</strong> Do you mean all of them? <code class="literal">if (rts &gt; 150).all():</code>. Is one enough? <code class="literal">.any()</code>. Do you want to choose values? Use a mask.</p></div><div class="err"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+table = np.array([[<span class="t-n">512</span>, <span class="t-n">478</span>], [<span class="t-n">702</span>, <span class="t-n">698</span>]])
+<span class="t-b">print</span>(table[<span class="t-n">0</span>, <span class="t-n">2</span>])
+</code></pre></div><p class="err-msg">IndexError: index 2 is out of bounds for axis 1 with size 2</p><p><strong>What it means.</strong> There are only two columns, at positions 0 and 1.</p><p><strong>What to do.</strong> Look at <code class="literal">table.shape</code>.</p></div><div class="err"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+scores = np.array([<span class="t-s">"18"</span>, <span class="t-s">"27"</span>])
+<span class="t-b">print</span>(scores.mean())
+</code></pre></div><p class="err-msg">TypeError: the resolved dtypes are not compatible with add.reduce. Resolved (dtype('&lt;U2'), dtype('&lt;U2'), dtype('&lt;U4'))</p><p><strong>What it means.</strong> The array contains text. That happens when one of the values is text.</p><p><strong>What to do.</strong> Convert it: <code class="literal">scores.astype(float)</code>.</p></div></div></section>
+<section id="different-shapes-broadcasting">
+<span id="88--different-shapes-broadcasting"></span><h2>8.8 <span class="badge badge-star" title="Intermediate and Advanced">★</span> Different shapes: broadcasting<a class="headerlink" href="#different-shapes-broadcasting" title="Link to this heading">¶</a></h2>
+<p>Some people are always slow, others are always fast. To see the effect of the condition, subtract from every person <em>their own</em> mean. The table has 3 rows and 4 columns, and there are 3 means. How does that fit?</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+
+rts = np.array([[<span class="t-n">512</span>, <span class="t-n">478</span>, <span class="t-n">455</span>, <span class="t-n">610</span>],
+                [<span class="t-n">702</span>, <span class="t-n">698</span>, <span class="t-n">731</span>, <span class="t-n">640</span>],
+                [<span class="t-n">430</span>, <span class="t-n">465</span>, <span class="t-n">441</span>, <span class="t-n">452</span>]])
+
+own_mean = rts.mean(axis=<span class="t-n">1</span>, keepdims=<span class="t-k">True</span>)
+<span class="t-b">print</span>(own_mean.shape)
+<span class="t-b">print</span>((rts - own_mean).<span class="t-b">round</span>(<span class="t-n">1</span>))
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>(3, 1)
+[[ -1.8 -35.8 -58.8  96.2]
+ [  9.2   5.2  38.2 -52.8]
+ [-17.   18.   -6.    5. ]]
+</pre></div></div><p><code class="docutils literal notranslate"><span class="pre">keepdims=True</span></code> keeps the means in a column: 3 rows and 1 column. NumPy then repeats that column for every trial. This is called <strong>broadcasting</strong>.</p>
+<p>The rule: compare the two shapes from the right to the left. Every pair must be the same, or one of the two must be 1.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Shapes</p></th>
+<th class="head"><p>Does it fit?</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">(3,</span> <span class="pre">4)</span></code> and <code class="docutils literal notranslate"><span class="pre">(4,)</span></code></p></td>
+<td><p>yes: one value for every column</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">(3,</span> <span class="pre">4)</span></code> and <code class="docutils literal notranslate"><span class="pre">(3,</span> <span class="pre">1)</span></code></p></td>
+<td><p>yes: one value for every row</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">(3,</span> <span class="pre">4)</span></code> and <code class="docutils literal notranslate"><span class="pre">(3,)</span></code></p></td>
+<td><p>no: 4 and 3 are different</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="a-picture-is-a-table">
+<span id="89--a-picture-is-a-table"></span><h2>8.9 <span class="badge badge-star" title="Intermediate and Advanced">★</span> A picture is a table<a class="headerlink" href="#a-picture-is-a-table" title="Link to this heading">¶</a></h2>
+<p>Here is the program that makes the pattern at the top of this chapter. <code class="docutils literal notranslate"><span class="pre">np.meshgrid</span></code> gives every point its x and its y. After that it is one line of mathematics: waves (<code class="docutils literal notranslate"><span class="pre">cos</span></code>) that fade out to the sides (<code class="docutils literal notranslate"><span class="pre">exp</span></code>).</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+<span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt
+
+side = np.linspace(-<span class="t-n">3</span>, <span class="t-n">3</span>, <span class="t-n">300</span>)
+x, y = np.meshgrid(side, side)
+
+angle = np.radians(<span class="t-n">30</span>)
+across = x * np.cos(angle) + y * np.sin(angle)
+patch = np.cos(<span class="t-n">5</span> * across) * np.exp(-(x**<span class="t-n">2</span> + y**<span class="t-n">2</span>) / <span class="t-n">2</span>)
+
+fig, ax = plt.subplots(figsize=(<span class="t-n">4</span>, <span class="t-n">4</span>))
+ax.imshow(patch, cmap=<span class="t-s">"gray"</span>, vmin=-<span class="t-n">1</span>, vmax=<span class="t-n">1</span>)
+ax.axis(<span class="t-s">"off"</span>)
+plt.show()
+<span class="t-b">print</span>(patch.shape)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>(300, 300)
+</pre></div><div class="plots"><img src="_images/plot-31b93c7057880b50.png" alt="A grey Gabor patch. Dark and light stripes, tilted 30 degrees, that fade into an even grey background" loading="lazy"></div></div><p>Change the angle, or change the <code class="docutils literal notranslate"><span class="pre">5</span></code> for more stripes. With a loop you can make a hundred of them, each a little different. That is a complete experiment about how well people see a direction.</p>
+</section>
+<section id="how-certain-is-this-median">
+<span id="810--how-certain-is-this-median"></span><h2>8.10 <span class="badge badge-star2" title="Advanced">★★</span> How certain is this median?<a class="headerlink" href="#how-certain-is-this-median" title="Link to this heading">¶</a></h2>
+<p>For a mean there is a formula for the standard error. For a median there is no simple one. But you have a computer. The <strong>bootstrap</strong> pretends that your sample is the whole population. It draws a new sample from it, ten thousand times, and looks at how much the median varies:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+
+rng = np.random.default_rng(<span class="t-n">1</span>)
+rts = np.array([<span class="t-n">412</span>, <span class="t-n">455</span>, <span class="t-n">467</span>, <span class="t-n">478</span>, <span class="t-n">490</span>, <span class="t-n">512</span>, <span class="t-n">530</span>, <span class="t-n">610</span>, <span class="t-n">744</span>, <span class="t-n">1120</span>])
+
+samples = rng.choice(rts, size=(<span class="t-n">10_000</span>, rts.size))
+medians = np.median(samples, axis=<span class="t-n">1</span>)
+low, high = np.percentile(medians, [<span class="t-n">2.5</span>, <span class="t-n">97.5</span>])
+
+<span class="t-b">print</span>(<span class="t-s">f"median {np.median(rts):.0f} ms"</span>)
+<span class="t-b">print</span>(<span class="t-s">f"95% interval: {low:.0f} to {high:.0f} ms"</span>)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>median 501 ms
+95% interval: 466 to 637 ms
+</pre></div></div><p>There is no loop. <code class="docutils literal notranslate"><span class="pre">rng.choice</span></code> makes a table with 10,000 rows, and <code class="docutils literal notranslate"><span class="pre">axis=1</span></code> gives the median of every row.</p>
+</section>
+<section id="under-the-hood">
+<span id="811--under-the-hood"></span><h2>8.11 <span class="badge badge-star2" title="Advanced">★★</span> Under the hood<a class="headerlink" href="#under-the-hood" title="Link to this heading">¶</a></h2>
+<p><strong>An array has one type for all its values.</strong> You see it with <code class="docutils literal notranslate"><span class="pre">.dtype</span></code>. Most of the time that is <code class="docutils literal notranslate"><span class="pre">int64</span></code> or <code class="docutils literal notranslate"><span class="pre">float64</span></code>, and you do not have to think about it. Photos often use <code class="docutils literal notranslate"><span class="pre">uint8</span></code>: whole numbers from 0 to 255. If you go over 255, you start again at 0:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+
+pixels = np.array([<span class="t-n">100</span>, <span class="t-n">200</span>, <span class="t-n">250</span>], dtype=<span class="t-s">"uint8"</span>)
+<span class="t-b">print</span>(pixels + pixels)
+<span class="t-b">print</span>(pixels.astype(<span class="t-b">int</span>) + pixels)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>[200 144 244]
+[200 400 500]
+</pre></div></div><p>There is no error message. So if you work with images, first convert them with <code class="docutils literal notranslate"><span class="pre">.astype(float)</span></code>.</p>
+<p><strong>A slice is a window, not a copy.</strong> If you change the slice, the original changes as well. This saves memory, but it surprises everyone once:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+
+rts = np.array([<span class="t-n">512</span>, <span class="t-n">478</span>, <span class="t-n">455</span>])
+first = rts[:<span class="t-n">2</span>]
+first[<span class="t-n">0</span>] = <span class="t-n">0</span>
+<span class="t-b">print</span>(rts)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>[  0 478 455]
+</pre></div></div><p>Use <code class="docutils literal notranslate"><span class="pre">rts[:2].copy()</span></code> if you want your own piece. With a mask you always get a copy.</p>
+</section>
+<section id="in-short">
+<span id="812-in-short"></span><h2>8.12 In short<a class="headerlink" href="#in-short" title="Link to this heading">¶</a></h2>
+<div class="patterns"><div class="pattern p-any"><div><h4>Calculate with a column</h4><p>No loop.</p></div><pre class="hl"><code>seconds = rts / <span class="t-n">1000</span></code></pre></div><div class="pattern p-any"><div><h4>Mean per person</h4><p>Rows are people: walk along the row.</p></div><pre class="hl"><code>per_person = table.mean(axis=<span class="t-n">1</span>)</code></pre></div><div class="pattern p-cho"><div><h4>Select</h4><p>A question, then square brackets.</p></div><pre class="hl"><code>ok = (rts &gt;= <span class="t-n">150</span>) &amp; (rts &lt;= <span class="t-n">1500</span>)
+good = rts[ok]</code></pre></div><div class="pattern p-any"><div><h4>Skip missing values</h4><p>The nan versions.</p></div><pre class="hl"><code>mean = np.nanmean(values)
+n = (~np.isnan(values)).<span class="t-b">sum</span>()</code></pre></div><div class="pattern p-any"><div><h4>Chance you can repeat</h4><p>A generator with a seed.</p></div><pre class="hl"><code>rng = np.random.default_rng(<span class="t-n">42</span>)
+noise = rng.normal(<span class="t-n">0</span>, <span class="t-n">1</span>, size=<span class="t-n">100</span>)</code></pre></div></div><p><strong>Words to know</strong></p>
+<dl class="simple myst">
+<dt>Array</dt><dd><p>A row or a table of values that you can calculate with.</p>
+</dd>
+<dt>Shape</dt><dd><p>The number of rows and columns.</p>
+</dd>
+<dt>Axis</dt><dd><p>The direction in which NumPy walks: 0 is down, 1 is across.</p>
+</dd>
+<dt>Mask</dt><dd><p>An array of <code class="docutils literal notranslate"><span class="pre">True</span></code> and <code class="docutils literal notranslate"><span class="pre">False</span></code> that chooses values.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">nan</span></code></dt><dd><p>“Not a number”: a missing value.</p>
+</dd>
+<dt>Seed</dt><dd><p>The number that makes chance repeatable.</p>
+</dd>
+<dt>Broadcasting</dt><dd><p>Repeating a row or a column, so that two shapes fit.</p>
+</dd>
+</dl>
+</section>
+<section id="exercises">
+<span id="813-exercises"></span><h2>8.13 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">¶</a></h2>
+<div class="exercise lv-core docutils container" id="ex-zchange">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 8.1</span> <strong>From grams to a difference</strong></p><p>Two arrays with mood scores. Make an array <code class="docutils literal notranslate"><span class="pre">change</span></code> (after minus before), a number <code class="docutils literal notranslate"><span class="pre">mean_change</span></code>, and a number <code class="docutils literal notranslate"><span class="pre">improved</span></code>: how many people went up?</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+
+before = np.array([<span class="t-n">5</span>, <span class="t-n">6</span>, <span class="t-n">4</span>, <span class="t-n">7</span>, <span class="t-n">5</span>, <span class="t-n">6</span>])
+after = np.array([<span class="t-n">7</span>, <span class="t-n">6</span>, <span class="t-n">6</span>, <span class="t-n">8</span>, <span class="t-n">4</span>, <span class="t-n">9</span>])
+</code></pre></div></div><div class="check" hidden data-check="assert list(change) == [2, 0, 2, 1, -1, 3], &quot;`change` should be after minus before, for every person.&quot;
+assert abs(mean_change - 7 / 6) &lt; 1e-9, &quot;`mean_change` should be about 1.17.&quot;
+assert improved == 4, &quot;Four people went up. 0 is not up.&quot;"></div><details class="hint"><summary>Hint 1</summary><p><code class="docutils literal notranslate"><span class="pre">(change</span> <span class="pre">&gt;</span> <span class="pre">0)</span></code> is a mask. What is the sum of a mask?</p>
+</details></div>
+<div class="exercise lv-core docutils container" id="ex-rowcol">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 8.2</span> <strong>Rows and columns</strong></p><p>Rows are people, columns are the days Monday to Friday. Make:
+<code class="docutils literal notranslate"><span class="pre">friday</span></code> (the scores of everybody on Friday), <code class="docutils literal notranslate"><span class="pre">second_person</span></code> (all scores of the second person), and <code class="docutils literal notranslate"><span class="pre">per_day</span></code> (the mean of every day).</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+
+mood = np.array([[<span class="t-n">5</span>, <span class="t-n">6</span>, <span class="t-n">6</span>, <span class="t-n">7</span>, <span class="t-n">9</span>],
+                 [<span class="t-n">4</span>, <span class="t-n">4</span>, <span class="t-n">5</span>, <span class="t-n">6</span>, <span class="t-n">8</span>],
+                 [<span class="t-n">7</span>, <span class="t-n">6</span>, <span class="t-n">7</span>, <span class="t-n">8</span>, <span class="t-n">8</span>]])
+</code></pre></div></div><div class="check" hidden data-check="assert list(friday) == [9, 8, 8], &quot;`friday` is the last column: `mood[:, ...]`.&quot;
+assert list(second_person) == [4, 4, 5, 6, 8], &quot;`second_person` is the row at position 1.&quot;
+assert np.allclose(per_day, [16 / 3, 16 / 3, 6, 7, 25 / 3]), &quot;`per_day` should have five means. Which `axis` do you need?&quot;"></div></div>
+<div class="exercise lv-core docutils container" id="ex-masktrials">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 8.3</span> <strong>Valid trials</strong></p><p>Select the trials that are correct <em>and</em> faster than 1500 ms. Store their mean in <code class="docutils literal notranslate"><span class="pre">mean_good</span></code>, and the proportion of all trials that you kept in <code class="docutils literal notranslate"><span class="pre">kept</span></code>.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+
+rts = np.array([<span class="t-n">512</span>, <span class="t-n">478</span>, <span class="t-n">1903</span>, <span class="t-n">455</span>, <span class="t-n">610</span>, <span class="t-n">530</span>, <span class="t-n">1720</span>, <span class="t-n">498</span>])
+correct = np.array([<span class="t-k">True</span>, <span class="t-k">True</span>, <span class="t-k">True</span>, <span class="t-k">False</span>,
+                    <span class="t-k">True</span>, <span class="t-k">True</span>, <span class="t-k">False</span>, <span class="t-k">True</span>])
+</code></pre></div></div><div class="check" hidden data-check="assert abs(mean_good - 525.6) &lt; 1e-9, &quot;You should keep five trials: 512, 478, 610, 530 and 498.&quot;
+assert abs(kept - 0.625) &lt; 1e-9, &quot;5 of the 8 trials is 0.625.&quot;"></div><details class="hint"><summary>Hint 1</summary><p><code class="docutils literal notranslate"><span class="pre">correct</span></code> is already a mask. Combine it with <code class="docutils literal notranslate"><span class="pre">&amp;</span></code>, and use brackets.</p>
+</details></div>
+<div class="exercise lv-core docutils container" id="ex-nanexercise">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 8.4</span> <strong>What is missing?</strong></p><p>The value -99 means “no answer”. Replace it by <code class="docutils literal notranslate"><span class="pre">np.nan</span></code>. Then calculate <code class="docutils literal notranslate"><span class="pre">mean_score</span></code>, without the missing values, and <code class="docutils literal notranslate"><span class="pre">n_valid</span></code>: the number of real answers.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+
+scores = np.array([<span class="t-n">14.0</span>, -<span class="t-n">99</span>, <span class="t-n">22</span>, <span class="t-n">19</span>, -<span class="t-n">99</span>, <span class="t-n">17</span>])
+</code></pre></div></div><div class="check" hidden data-check="assert np.isnan(scores).sum() == 2, &quot;Replace both values -99 by `np.nan`.&quot;
+assert mean_score == 18, &quot;The mean of 14, 22, 19 and 17 is 18.&quot;
+assert n_valid == 4, &quot;There are four real answers.&quot;"></div></div>
+<div class="exercise lv-core docutils container" id="ex-groups">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 8.5</span> <strong>Two equal groups</strong></p><p>Divide 24 participants over two groups of 12, in a random order. Use a generator with a seed. Store the result in an array <code class="docutils literal notranslate"><span class="pre">groups</span></code> with the words <code class="docutils literal notranslate"><span class="pre">&quot;control&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;breathing&quot;</span></code>.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+</code></pre></div></div><div class="check" hidden data-check="groups = np.asarray(groups)
+assert groups.size == 24, &quot;There should be 24 places.&quot;
+assert (groups == &quot;control&quot;).sum() == 12 and (groups == &quot;breathing&quot;).sum() == 12, &quot;Both groups should have 12 people. Do not toss a coin for everyone.&quot;
+assert not ((groups[:12] == groups[0]).all()), &quot;The order is not random yet.&quot;"></div><details class="hint"><summary>Hint 1</summary><p>Look at the box <em>Equal groups</em> in section 8.6.</p>
+</details></div>
+<div class="exercise lv-core docutils container" id="ex-repair8">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 8.6</span> <strong>Repair it</strong></p><p>Find the mistakes. The program should print the mean of the valid reaction times.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+
+rts = [<span class="t-n">512</span>, <span class="t-n">90</span>, <span class="t-n">478</span>, <span class="t-n">1903</span>, <span class="t-n">455</span>]
+ok = rts &gt; <span class="t-n">150</span> <span class="t-k">and</span> rts &lt; <span class="t-n">1500</span>
+<span class="t-b">print</span>(rts[ok].mean())
+</code></pre></div></div><div class="expect" data-expect="481.6666666666667"><span class="out-label">Your output should be</span><pre>481.6666666666667</pre></div><details class="hint"><summary>Hint 1</summary><p>A list cannot answer a question about all its values. An array can.</p>
+</details><details class="hint"><summary>Hint 2</summary><p>Use <code class="docutils literal notranslate"><span class="pre">&amp;</span></code>, with brackets around both questions.</p>
+</details></div>
+<div class="exercise lv-star docutils container" id="ex-zscores">
+<p class="ex-head"><span class="badge badge-star" title="Intermediate and Advanced">★</span><span class="ex-no">Exercise 8.7</span> <strong>Standard scores</strong></p><p>Rows are people, columns are three questionnaires with different scales. Turn every <em>column</em> into z scores: subtract the mean, and divide by the standard deviation (with n − 1). Store the table in <code class="docutils literal notranslate"><span class="pre">z</span></code>.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+
+scores = np.array([[<span class="t-n">12.0</span>, <span class="t-n">101</span>, <span class="t-n">3.5</span>],
+                   [<span class="t-n">18.0</span>, <span class="t-n">115</span>, <span class="t-n">4.1</span>],
+                   [<span class="t-n">15.0</span>, <span class="t-n">92</span>, <span class="t-n">2.8</span>],
+                   [<span class="t-n">23.0</span>, <span class="t-n">108</span>, <span class="t-n">3.9</span>]])
+</code></pre></div></div><div class="check" hidden data-check="assert z.shape == (4, 3), &quot;The table should keep its shape.&quot;
+assert np.allclose(z.mean(axis=0), 0), &quot;The mean of every column should be 0.&quot;
+assert np.allclose(z.std(axis=0, ddof=1), 1), &quot;The standard deviation of every column should be 1, with `ddof=1`.&quot;"></div></div>
+<div class="exercise lv-star docutils container" id="ex-nansem">
+<p class="ex-head"><span class="badge badge-star" title="Intermediate and Advanced">★</span><span class="ex-no">Exercise 8.8</span> <strong>Standard error without a loop</strong></p><p>Write <code class="docutils literal notranslate"><span class="pre">column_sem(table)</span></code> that gives back the standard error of every column, and skips missing values. Divide by the square root of the number of <em>real</em> values in that column.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+
+<span class="t-k">def</span> column_sem(table):
+</code></pre></div></div><div class="check" hidden data-check="test = np.array([[1.0, 4.0], [2.0, np.nan], [3.0, 8.0]])
+result = column_sem(test)
+assert not np.isnan(result).any(), &quot;Use `np.nanstd`.&quot;
+assert np.allclose(result, [1 / 3**0.5, 2.0]), &quot;In the second column there are only two values. So divide by the square root of 2, not of 3.&quot;"></div><details class="hint"><summary>Hint 1</summary><p><code class="docutils literal notranslate"><span class="pre">(~np.isnan(table)).sum(axis=0)</span></code> counts the real values in every column.</p>
+</details></div>
+<div class="exercise lv-star docutils container" id="ex-gabor">
+<p class="ex-head"><span class="badge badge-star" title="Intermediate and Advanced">★</span><span class="ex-no">Exercise 8.9</span> <strong>The right orientation</strong></p><p>Write <code class="docutils literal notranslate"><span class="pre">gabor(angle,</span> <span class="pre">stripes,</span> <span class="pre">size=200)</span></code> that gives back a Gabor patch as an array of <code class="docutils literal notranslate"><span class="pre">size</span></code> by <code class="docutils literal notranslate"><span class="pre">size</span></code>. Start from section 8.9.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+<span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt
+
+<span class="t-k">def</span> gabor(angle, stripes, size=<span class="t-n">200</span>):
+    <span class="t-s">"""Return a Gabor patch. The angle is in degrees."""</span>
+
+
+fig, axes = plt.subplots(<span class="t-n">1</span>, <span class="t-n">4</span>, figsize=(<span class="t-n">8</span>, <span class="t-n">2</span>))
+<span class="t-rep">for</span> ax, angle <span class="t-rep">in</span> <span class="t-b">zip</span>(axes, [<span class="t-n">0</span>, <span class="t-n">30</span>, <span class="t-n">60</span>, <span class="t-n">90</span>]):
+    ax.imshow(gabor(angle, <span class="t-n">6</span>), cmap=<span class="t-s">"gray"</span>, vmin=-<span class="t-n">1</span>, vmax=<span class="t-n">1</span>)
+    ax.axis(<span class="t-s">"off"</span>)
+plt.show()
+</code></pre></div></div><div class="check" hidden data-check="test = gabor(0, 6, size=101)
+assert test.shape == (101, 101), &quot;The array should have `size` rows and `size` columns.&quot;
+assert abs(test[50, 50] - 1) &lt; 1e-6, &quot;In the middle the value should be 1.&quot;
+assert np.allclose(gabor(90, 6, 101), gabor(0, 6, 101).T), &quot;With 90 degrees you should get the same picture, lying down.&quot;"></div></div>
+<div class="exercise lv-star2 docutils container" id="ex-permutation">
+<p class="ex-head"><span class="badge badge-star2" title="Advanced">★★</span><span class="ex-no">Exercise 8.10</span> <strong>Is the difference real?</strong></p><p>Two groups differ 60 ms. Could that be chance? Use a <em>permutation test</em>: mix the labels 10,000 times, and see how often the difference is at least as large, in either direction. Store the proportion in <code class="docutils literal notranslate"><span class="pre">p</span></code>. Try it without a loop: <code class="docutils literal notranslate"><span class="pre">rng.permuted(table,</span> <span class="pre">axis=1)</span></code> mixes every row of a table.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+
+rng = np.random.default_rng(<span class="t-n">5</span>)
+fast = np.array([<span class="t-n">478</span>, <span class="t-n">455</span>, <span class="t-n">512</span>, <span class="t-n">490</span>, <span class="t-n">467</span>, <span class="t-n">530</span>])
+slow = np.array([<span class="t-n">540</span>, <span class="t-n">512</span>, <span class="t-n">601</span>, <span class="t-n">533</span>, <span class="t-n">588</span>, <span class="t-n">518</span>])
+</code></pre></div></div><div class="check" hidden data-check="assert 0.001 &lt; p &lt; 0.02, &quot;`p` should be about 0.012. Did you count differences in both directions?&quot;"></div><details class="hint"><summary>Hint 1</summary><p>Put both groups in one array. <code class="docutils literal notranslate"><span class="pre">np.tile(both,</span> <span class="pre">(10_000,</span> <span class="pre">1))</span></code> repeats it 10,000 times, as rows. After mixing, the first six columns are the new group 1.</p>
+</details></div>
+<div class="exercise lv-star2 docutils container" id="ex-power">
+<p class="ex-head"><span class="badge badge-star2" title="Advanced">★★</span><span class="ex-no">Exercise 8.11</span> <strong>How many participants?</strong></p><p>Two groups differ half a standard deviation in the population. How often will a study find that difference? Write <code class="docutils literal notranslate"><span class="pre">power(n,</span> <span class="pre">rng,</span> <span class="pre">studies=2000)</span></code>. It simulates studies with <code class="docutils literal notranslate"><span class="pre">n</span></code> people per group, calculates <em>t</em> for every study, and gives back the proportion with |t| above 2. Then store in <code class="docutils literal notranslate"><span class="pre">needed</span></code> the smallest <code class="docutils literal notranslate"><span class="pre">n</span></code> from 20, 40, 60, 80 and 100 with a power of at least 0.80.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+
+<span class="t-k">def</span> power(n, rng, studies=<span class="t-n">2000</span>):
+</code></pre></div></div><div class="check" hidden data-check="test = power(64, np.random.default_rng(0), 4000)
+assert 0.74 &lt; test &lt; 0.84, &quot;With 64 people per group the power should be about 0.80.&quot;
+assert needed == 80, &quot;With 60 people the power is just below 0.80, with 80 it is enough.&quot;"></div><details class="hint"><summary>Hint 1</summary><p>Make two tables of <code class="docutils literal notranslate"><span class="pre">studies</span></code> rows and <code class="docutils literal notranslate"><span class="pre">n</span></code> columns with <code class="docutils literal notranslate"><span class="pre">rng.normal</span></code>. <em>t</em> is the difference between the means, divided by the square root of <code class="docutils literal notranslate"><span class="pre">var_1</span> <span class="pre">/</span> <span class="pre">n</span> <span class="pre">+</span> <span class="pre">var_2</span> <span class="pre">/</span> <span class="pre">n</span></code>.</p>
+</details></div>
+</section>
+<section id="sources">
+<h2>Sources<a class="headerlink" href="#sources" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Harris, C. R., Millman, K. J., van der Walt, S. J., et al. (2020). Array programming with NumPy. <em>Nature, 585</em>, 357-362. <a class="reference external" href="https://doi.org/10.1038/s41586-020-2649-2">doi.org/10.1038/s41586-020-2649-2</a></p></li>
+</ol>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="ch09_fitting.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">9. Fitting a model</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="ch07_plotting.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">7. Plotting with matplotlib</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; Peter Wentworth, Jeffrey Elkner, Allen B. Downey and Chris Meyers; edition 2026-2027: Mark Span
+            </div>
+            Made with 
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">8. NumPy: whole tables at once</a><ul>
+<li><a class="reference internal" href="#lists-do-not-calculate">8.1 Lists do not calculate</a></li>
+<li><a class="reference internal" href="#tables-rows-and-columns">8.2 Tables: rows and columns</a></li>
+<li><a class="reference internal" href="#choose-with-a-mask">8.3 Choose with a mask</a></li>
+<li><a class="reference internal" href="#missing-values-nan">8.4 Missing values: <code class="docutils literal notranslate"><span class="pre">nan</span></code></a></li>
+<li><a class="reference internal" href="#make-arrays">8.5 Make arrays</a></li>
+<li><a class="reference internal" href="#random-numbers">8.6 Random numbers</a></li>
+<li><a class="reference internal" href="#when-it-goes-wrong">8.7 When it goes wrong</a></li>
+<li><a class="reference internal" href="#different-shapes-broadcasting">8.8 <span class="badge badge-star" title="Intermediate and Advanced">★</span> Different shapes: broadcasting</a></li>
+<li><a class="reference internal" href="#a-picture-is-a-table">8.9 <span class="badge badge-star" title="Intermediate and Advanced">★</span> A picture is a table</a></li>
+<li><a class="reference internal" href="#how-certain-is-this-median">8.10 <span class="badge badge-star2" title="Advanced">★★</span> How certain is this median?</a></li>
+<li><a class="reference internal" href="#under-the-hood">8.11 <span class="badge badge-star2" title="Advanced">★★</span> Under the hood</a></li>
+<li><a class="reference internal" href="#in-short">8.12 In short</a></li>
+<li><a class="reference internal" href="#exercises">8.13 Exercises</a></li>
+<li><a class="reference internal" href="#sources">Sources</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script>window.P4P = {"flow": {"for": "rep", "while": "rep", "in": "rep", "break": "rep", "continue": "rep", "if": "cho", "elif": "cho", "else": "cho"}, "key": ["False", "None", "True", "and", "as", "assert", "class", "def", "del", "except", "finally", "from", "global", "import", "is", "lambda", "nonlocal", "not", "or", "pass", "raise", "return", "try", "with", "yield"], "fn": ["abs", "all", "any", "bool", "dict", "enumerate", "float", "help", "input", "int", "isinstance", "len", "list", "max", "min", "open", "print", "range", "repr", "reversed", "round", "set", "sorted", "str", "sum", "tuple", "type", "zip"]};</script>
+    <script src="_static/documentation_options.js?v=7f41d439"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/book.js?v=785dfff1"></script>
+    </body>
+</html>

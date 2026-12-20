@@ -1,0 +1,856 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="author" title="About these documents" href="about.html"><link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="10. Files" href="ch10_files.html"><link rel="prev" title="8. NumPy: whole tables at once" href="ch08_numpy.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>9. Fitting a model - Programming for Psychologists</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/book.css?v=62bbe3ed" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --ink: #17202e;
+  --ink-2: #55617a;
+  --paper: #ffffff;
+  --panel: #f3f6fb;
+  --line: #dbe2ee;
+  --line-2: #b9c4d8;
+  --rep: #2a62c9;
+  --rep-text: #1f51b0;
+  --rep-solid: #2459bd;
+  --rep-soft: #e8f0fe;
+  --cho: #d9600f;
+  --cho-text: #a94400;
+  --cho-solid: #b84d06;
+  --cho-soft: #fdeee2;
+  --hero: #f3f6fb;
+  --lab: #eef3ee;
+  --now: #d9e6fd;
+  --select: #bcd2fb;
+  --focus: #7aa5f2;
+  --good: #1f7a45;
+  --good-text: #17613a;
+  --good-soft: #e4f4ea;
+  --bad: #c0303d;
+  --bad-text: #a8232f;
+  --bad-soft: #fdeaec;
+  --code-str: #17613a;
+  --code-num: #7a3aa0;
+  --code-fn: #3c4a63;
+  --ink-red: #cf2436;
+  --ink-green: #1a7f37;
+  --ink-blue: #1c5fd0;
+  --font-stack: "Atkinson Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-stack--monospace: "Atkinson Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --color-brand-primary: #1f51b0;
+  --color-brand-content: #1f51b0;
+  --color-brand-visited: #1f51b0;
+  --color-foreground-primary: #17202e;
+  --color-foreground-secondary: #55617a;
+  --color-foreground-muted: #55617a;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f3f6fb;
+  --color-background-border: #dbe2ee;
+  --color-sidebar-background: #f3f6fb;
+  --color-sidebar-background-border: #dbe2ee;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --ink: #e8ecf4;
+  --ink-2: #a4b0c6;
+  --paper: #10151f;
+  --panel: #171e2b;
+  --line: #283245;
+  --line-2: #42506a;
+  --rep: #4a86ec;
+  --rep-text: #8ab4ff;
+  --rep-solid: #2f66cc;
+  --rep-soft: #18263f;
+  --cho: #d9701f;
+  --cho-text: #ffa868;
+  --cho-solid: #b2530f;
+  --cho-soft: #33210f;
+  --hero: #131a27;
+  --lab: #16241d;
+  --now: #22365b;
+  --select: #34528a;
+  --focus: #6d9cf5;
+  --good: #46b877;
+  --good-text: #7ad7a0;
+  --good-soft: #12291d;
+  --bad: #ef6a76;
+  --bad-text: #ff9aa3;
+  --bad-soft: #331a1f;
+  --code-str: #8fd6a8;
+  --code-num: #d0a5ee;
+  --code-fn: #c3cde0;
+  --ink-red: #ff7b86;
+  --ink-green: #5fd08a;
+  --ink-blue: #7fb0ff;
+  --font-stack: "Atkinson Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-stack--monospace: "Atkinson Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --color-brand-primary: #8ab4ff;
+  --color-brand-content: #8ab4ff;
+  --color-brand-visited: #8ab4ff;
+  --color-foreground-primary: #e8ecf4;
+  --color-foreground-secondary: #a4b0c6;
+  --color-foreground-muted: #a4b0c6;
+  --color-background-primary: #10151f;
+  --color-background-secondary: #171e2b;
+  --color-background-border: #283245;
+  --color-sidebar-background: #171e2b;
+  --color-sidebar-background-border: #283245;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --ink: #e8ecf4;
+  --ink-2: #a4b0c6;
+  --paper: #10151f;
+  --panel: #171e2b;
+  --line: #283245;
+  --line-2: #42506a;
+  --rep: #4a86ec;
+  --rep-text: #8ab4ff;
+  --rep-solid: #2f66cc;
+  --rep-soft: #18263f;
+  --cho: #d9701f;
+  --cho-text: #ffa868;
+  --cho-solid: #b2530f;
+  --cho-soft: #33210f;
+  --hero: #131a27;
+  --lab: #16241d;
+  --now: #22365b;
+  --select: #34528a;
+  --focus: #6d9cf5;
+  --good: #46b877;
+  --good-text: #7ad7a0;
+  --good-soft: #12291d;
+  --bad: #ef6a76;
+  --bad-text: #ff9aa3;
+  --bad-soft: #331a1f;
+  --code-str: #8fd6a8;
+  --code-num: #d0a5ee;
+  --code-fn: #c3cde0;
+  --ink-red: #ff7b86;
+  --ink-green: #5fd08a;
+  --ink-blue: #7fb0ff;
+  --font-stack: "Atkinson Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-stack--monospace: "Atkinson Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --color-brand-primary: #8ab4ff;
+  --color-brand-content: #8ab4ff;
+  --color-brand-visited: #8ab4ff;
+  --color-foreground-primary: #e8ecf4;
+  --color-foreground-secondary: #a4b0c6;
+  --color-foreground-muted: #a4b0c6;
+  --color-background-primary: #10151f;
+  --color-background-secondary: #171e2b;
+  --color-background-border: #283245;
+  --color-sidebar-background: #171e2b;
+  --color-sidebar-background-border: #283245;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">Programming for Psychologists</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  
+  <span class="sidebar-brand-text">Programming for Psychologists</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Read</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_first-program.html">1. Your first program</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_values-and-variables.html">2. Values and variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_program-flow.html">3. Program flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_functions.html">4. Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_recursion.html">5. Recursion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_collections.html">6. Text, lists, dictionaries and sets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_plotting.html">7. Plotting with matplotlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_numpy.html">8. NumPy: whole tables at once</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">9. Fitting a model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_files.html">10. Files</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Work with the data</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="work01_first-numbers.html">Meeting 1: first numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="work02_all-rows.html">Meeting 2: all rows at once</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Look up</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="reference.html">Quick reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="next.html">After this course</a></li>
+<li class="toctree-l1"><a class="reference internal" href="about.html">About this book</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contrib.html">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gfdl.html">GNU Free Documentation License</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="fitting-a-model">
+<span id="9-fitting-a-model"></span><h1>9. Fitting a model<a class="headerlink" href="#fitting-a-model" title="Link to this heading">¶</a></h1>
+<header class="hero"><div class="hero-art" aria-hidden="true"><svg preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420"><defs><marker id="hero_09-i" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--ink-2)"/></marker><marker id="hero_09-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--rep)"/></marker><marker id="hero_09-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--cho)"/></marker></defs><path opacity=".75" d="M440 358 V332" fill="none" stroke="var(--cho)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="440" cy="358" r="7" fill="var(--rep)" opacity=".85"/><path opacity=".75" d="M466 349 V305" fill="none" stroke="var(--cho)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="466" cy="349" r="7" fill="var(--rep)" opacity=".85"/><path opacity=".75" d="M492 254 V280" fill="none" stroke="var(--cho)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="492" cy="254" r="7" fill="var(--rep)" opacity=".85"/><path opacity=".75" d="M518 229 V258" fill="none" stroke="var(--cho)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="518" cy="229" r="7" fill="var(--rep)" opacity=".85"/><path opacity=".75" d="M544 250 V238" fill="none" stroke="var(--cho)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="544" cy="250" r="7" fill="var(--rep)" opacity=".85"/><path opacity=".75" d="M570 279 V220" fill="none" stroke="var(--cho)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="570" cy="279" r="7" fill="var(--rep)" opacity=".85"/><path opacity=".75" d="M596 218 V203" fill="none" stroke="var(--cho)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="596" cy="218" r="7" fill="var(--rep)" opacity=".85"/><path opacity=".75" d="M622 151 V189" fill="none" stroke="var(--cho)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="622" cy="151" r="7" fill="var(--rep)" opacity=".85"/><path opacity=".75" d="M648 151 V176" fill="none" stroke="var(--cho)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="648" cy="151" r="7" fill="var(--rep)" opacity=".85"/><path opacity=".75" d="M674 163 V164" fill="none" stroke="var(--cho)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="674" cy="163" r="7" fill="var(--rep)" opacity=".85"/><path opacity=".75" d="M700 186 V153" fill="none" stroke="var(--cho)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="700" cy="186" r="7" fill="var(--rep)" opacity=".85"/><path opacity=".75" d="M726 144 V143" fill="none" stroke="var(--cho)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="726" cy="144" r="7" fill="var(--rep)" opacity=".85"/><path opacity=".75" d="M752 123 V135" fill="none" stroke="var(--cho)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="752" cy="123" r="7" fill="var(--rep)" opacity=".85"/><path opacity=".75" d="M778 120 V127" fill="none" stroke="var(--cho)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="778" cy="120" r="7" fill="var(--rep)" opacity=".85"/><path opacity=".75" d="M804 126 V120" fill="none" stroke="var(--cho)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="804" cy="126" r="7" fill="var(--rep)" opacity=".85"/><path opacity=".75" d="M830 89 V113" fill="none" stroke="var(--cho)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="830" cy="89" r="7" fill="var(--rep)" opacity=".85"/><path opacity=".75" d="M856 109 V107" fill="none" stroke="var(--cho)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="856" cy="109" r="7" fill="var(--rep)" opacity=".85"/><path opacity=".75" d="M882 112 V102" fill="none" stroke="var(--cho)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="882" cy="112" r="7" fill="var(--rep)" opacity=".85"/><path opacity=".75" d="M908 153 V98" fill="none" stroke="var(--cho)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="908" cy="153" r="7" fill="var(--rep)" opacity=".85"/><path opacity=".75" d="M934 93 V93" fill="none" stroke="var(--cho)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="934" cy="93" r="7" fill="var(--rep)" opacity=".85"/><path opacity=".75" d="M960 123 V90" fill="none" stroke="var(--cho)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="960" cy="123" r="7" fill="var(--rep)" opacity=".85"/><path opacity=".75" d="M986 53 V86" fill="none" stroke="var(--cho)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="986" cy="53" r="7" fill="var(--rep)" opacity=".85"/><path opacity=".75" d="M1012 113 V83" fill="none" stroke="var(--cho)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1012" cy="113" r="7" fill="var(--rep)" opacity=".85"/><path opacity=".75" d="M1038 87 V80" fill="none" stroke="var(--cho)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1038" cy="87" r="7" fill="var(--rep)" opacity=".85"/><path opacity=".75" d="M1064 61 V78" fill="none" stroke="var(--cho)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1064" cy="61" r="7" fill="var(--rep)" opacity=".85"/><path opacity=".75" d="M1090 76 V76" fill="none" stroke="var(--cho)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1090" cy="76" r="7" fill="var(--rep)" opacity=".85"/><path opacity=".75" d="M1116 105 V74" fill="none" stroke="var(--cho)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1116" cy="105" r="7" fill="var(--rep)" opacity=".85"/><path opacity=".75" d="M1142 62 V72" fill="none" stroke="var(--cho)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1142" cy="62" r="7" fill="var(--rep)" opacity=".85"/><path opacity=".75" d="M1168 105 V70" fill="none" stroke="var(--cho)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1168" cy="105" r="7" fill="var(--rep)" opacity=".85"/><path opacity=".75" d="M1194 120 V69" fill="none" stroke="var(--cho)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1194" cy="120" r="7" fill="var(--rep)" opacity=".85"/><path d="M420 355 L433 340 L446 325 L459 312 L472 299 L485 286 L498 275 L511 263 L524 253 L537 243 L550 233 L563 224 L576 216 L589 208 L602 200 L615 193 L628 186 L641 179 L654 173 L667 167 L680 161 L693 156 L706 151 L719 146 L732 141 L745 137 L758 133 L771 129 L784 125 L797 121 L810 118 L823 115 L836 112 L849 109 L862 106 L875 104 L888 101 L901 99 L914 97 L927 94 L940 92 L953 91 L966 89 L979 87 L992 85 L1005 84 L1018 82 L1031 81 L1044 80 L1057 78 L1070 77 L1083 76 L1096 75 L1109 74 L1122 73 L1135 72 L1148 71 L1161 70 L1174 70 L1187 69 L1200 68" fill="none" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="hero-text"><p class="hero-kicker">Chapter 9</p><p class="hero-title">Fitting a model</p><p class="hero-lead">Let the data tell you which numbers belong in your theory.</p><ul class="hero-meta"><li>For meeting 6</li><li>Reading and trying: about 1 hour</li><li>Needs: Chapters 4, 7 and 8</li></ul><a class="hero-button" href="ch09_fitting.ipynb" download>Download as Jupyter notebook</a></div></header><p>How much longer do you need to choose between eight buttons than between two? In 1952 William Edmund Hick found a simple rule. Every time the number of choices <em>doubles</em>, the reaction time grows by the same amount [1]. That is a <strong>model</strong>: a simple story about how something works, written as a formula.</p>
+<p>A formula has unknown numbers in it. How much time is “the same amount”? You find that out by <strong>fitting</strong> the model to data. This works in the same way for learning, forgetting, seeing, and recovering from stress.</p>
+<div class="box box-goals docutils container">
+<p class="box-title">After this chapter you can</p><ul class="simple">
+<li><p>explain what a model, a parameter and a residual are</p></li>
+<li><p>fit a straight line with <code class="docutils literal notranslate"><span class="pre">np.polyfit</span></code></p></li>
+<li><p>write a model as a function, and fit it with <code class="docutils literal notranslate"><span class="pre">curve_fit</span></code></p></li>
+<li><p>check with a figure whether the fit makes sense</p></li>
+<li><p>say how certain the result is</p></li>
+</ul>
+</div>
+<section id="a-line-through-points">
+<span id="91-a-line-through-points"></span><h2>9.1 A line through points<a class="headerlink" href="#a-line-through-points" title="Link to this heading">¶</a></h2>
+<p>Invented data from one person, with 1 to 8 buttons. <code class="docutils literal notranslate"><span class="pre">np.log2(n)</span></code> counts how many times you double: for 2 buttons it is 1, for 4 buttons 2, for 8 buttons 3.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+<span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt
+
+choices = np.array([<span class="t-n">1</span>, <span class="t-n">2</span>, <span class="t-n">3</span>, <span class="t-n">4</span>, <span class="t-n">6</span>, <span class="t-n">8</span>])
+rts = np.array([<span class="t-n">212</span>, <span class="t-n">352</span>, <span class="t-n">448</span>, <span class="t-n">505</span>, <span class="t-n">610</span>, <span class="t-n">655</span>])
+
+fig, axes = plt.subplots(<span class="t-n">1</span>, <span class="t-n">2</span>, figsize=(<span class="t-n">8</span>, <span class="t-n">3.5</span>), sharey=<span class="t-k">True</span>,
+                         layout=<span class="t-s">"constrained"</span>)
+axes[<span class="t-n">0</span>].scatter(choices, rts)
+axes[<span class="t-n">0</span>].set_xlabel(<span class="t-s">"number of choices"</span>)
+axes[<span class="t-n">0</span>].set_ylabel(<span class="t-s">"reaction time (ms)"</span>)
+axes[<span class="t-n">1</span>].scatter(np.log2(choices), rts)
+axes[<span class="t-n">1</span>].set_xlabel(<span class="t-s">"doublings: log2(number of choices)"</span>)
+plt.show()
+</code></pre></div><div class="plots"><img src="_images/plot-a47dd909d5a70282.png" alt="Two plots. Against the number of choices the points follow a curve that flattens. Against the number of doublings they lie almost on a straight line" loading="lazy"></div></div><p>On the right, the points are almost on a line. A line is the simplest model there is:</p>
+<blockquote>
+<div><p>expected RT = intercept + slope × doublings</p>
+</div></blockquote>
+<p>The <strong>intercept</strong> is the time you need when there is nothing to choose. The <strong>slope</strong> is the extra time for every doubling. These two numbers are the <strong>parameters</strong> of the model. They mean something: that is what makes it a theory and not just a line.</p>
+</section>
+<section id="which-line-is-the-best">
+<span id="92-which-line-is-the-best"></span><h2>9.2 Which line is the best?<a class="headerlink" href="#which-line-is-the-best" title="Link to this heading">¶</a></h2>
+<p>No line goes through all points. For every point there is a difference between what you measured and what the model expects. That is the <strong>residual</strong>.</p>
+<figure class="drawing"><div class="drawing-in"><svg role="img" aria-label="Six points around a rising line. Orange vertical lines show the distance between each point and the line. Residual is measured minus expected." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 308" width="720" height="308"><defs><marker id="residuals-i" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--ink-2)"/></marker><marker id="residuals-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--rep)"/></marker><marker id="residuals-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--cho)"/></marker></defs><path d="M70 20 V270 H600" fill="none" stroke="var(--ink-2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 247 L560 83" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M110 206 V236" fill="none" stroke="var(--cho)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="110" cy="206" r="8" fill="var(--rep)"/><path d="M180 240 V213" fill="none" stroke="var(--cho)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="180" cy="240" r="8" fill="var(--rep)"/><path d="M260 160 V185" fill="none" stroke="var(--cho)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="260" cy="160" r="8" fill="var(--rep)"/><path d="M340 178 V158" fill="none" stroke="var(--cho)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="340" cy="178" r="8" fill="var(--rep)"/><path d="M420 110 V131" fill="none" stroke="var(--cho)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="420" cy="110" r="8" fill="var(--rep)"/><path d="M500 122 V104" fill="none" stroke="var(--cho)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="500" cy="122" r="8" fill="var(--rep)"/><text x="335" y="296" font-size="15" fill="var(--ink-2)" text-anchor="middle" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >x: what you know</text><text x="0" y="0" font-size="15" fill="var(--ink-2)" text-anchor="middle" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" transform="translate(52 150) rotate(-90)">y: what you measured</text><text x="574" y="92" font-size="16" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--font-stack)" xml:space="preserve" >the model</text><text x="574" y="112" font-size="14.5" fill="var(--ink-2)" text-anchor="start" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >what you expect</text><text x="574" y="158" font-size="16" fill="var(--cho)" text-anchor="start" font-weight="700" font-family="var(--font-stack)" xml:space="preserve" >residual</text><text x="574" y="178" font-size="14.5" fill="var(--ink-2)" text-anchor="start" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >measured minus</text><text x="574" y="197" font-size="14.5" fill="var(--ink-2)" text-anchor="start" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >expected</text><text x="574" y="240" font-size="16" fill="var(--rep)" text-anchor="start" font-weight="700" font-family="var(--font-stack)" xml:space="preserve" >a measurement</text></svg></div></figure><p>A good line has small residuals. Some are positive and some are negative, so we square them before we add them up. The best line is the one with the <strong>smallest sum of squares</strong>.</p>
+<p>Try it yourself. Move the line until the sum is as small as you can get it.</p>
+<figure class="fitline" data-fit="{&quot;x&quot;: [0.0, 1.0, 1.585, 2.0, 2.585, 3.0], &quot;y&quot;: [212.0, 352.0, 448.0, 505.0, 610.0, 655.0], &quot;xlabel&quot;: &quot;doublings&quot;, &quot;ylabel&quot;: &quot;reaction time (ms)&quot;, &quot;best&quot;: 261.89448706971456}" data-unit="ms"><figcaption>Find the best line</figcaption><div class="fit-plot"></div><label class="slider"><span>intercept</span><input type="range" data-p="intercept" min="100" max="400" step="2" value="340"><output>340 ms</output></label><label class="slider"><span>slope</span><input type="range" data-p="slope" min="0" max="250" step="1" value="40"><output>40 ms</output></label><p class="fit-sum" role="status"></p></figure><p>In Python you can calculate the sum of squares in one line:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+
+doublings = np.log2([<span class="t-n">1</span>, <span class="t-n">2</span>, <span class="t-n">3</span>, <span class="t-n">4</span>, <span class="t-n">6</span>, <span class="t-n">8</span>])
+rts = np.array([<span class="t-n">212</span>, <span class="t-n">352</span>, <span class="t-n">448</span>, <span class="t-n">505</span>, <span class="t-n">610</span>, <span class="t-n">655</span>])
+
+intercept = <span class="t-n">340</span>     <span class="t-c"># change these two numbers</span>
+slope = <span class="t-n">40</span>
+
+expected = intercept + slope * doublings
+residuals = rts - expected
+<span class="t-b">print</span>(residuals.<span class="t-b">round</span>())
+<span class="t-b">print</span>(<span class="t-s">"sum of squares:"</span>, (residuals ** <span class="t-n">2</span>).<span class="t-b">sum</span>().<span class="t-b">round</span>())
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>[-128.  -28.   45.   85.  167.  195.]
+sum of squares: 92163.0
+</pre></div></div></section>
+<section id="let-python-search-polyfit">
+<span id="93-let-python-search-polyfit"></span><h2>9.3 Let Python search: <code class="docutils literal notranslate"><span class="pre">polyfit</span></code><a class="headerlink" href="#let-python-search-polyfit" title="Link to this heading">¶</a></h2>
+<p>For a straight line, mathematicians know how to find the best one directly. <code class="docutils literal notranslate"><span class="pre">np.polyfit</span></code> does it for you. The 1 means: a line.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+<span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt
+
+doublings = np.log2([<span class="t-n">1</span>, <span class="t-n">2</span>, <span class="t-n">3</span>, <span class="t-n">4</span>, <span class="t-n">6</span>, <span class="t-n">8</span>])
+rts = np.array([<span class="t-n">212</span>, <span class="t-n">352</span>, <span class="t-n">448</span>, <span class="t-n">505</span>, <span class="t-n">610</span>, <span class="t-n">655</span>])
+
+slope, intercept = np.polyfit(doublings, rts, <span class="t-n">1</span>)
+<span class="t-b">print</span>(<span class="t-s">f"intercept {intercept:.0f} ms, slope {slope:.0f} ms"</span>)
+
+x = np.linspace(<span class="t-n">0</span>, <span class="t-n">3</span>, <span class="t-n">100</span>)
+fig, ax = plt.subplots()
+ax.scatter(doublings, rts, label=<span class="t-s">"measured"</span>)
+ax.plot(x, intercept + slope * x, color=<span class="t-s">"black"</span>, label=<span class="t-s">"model"</span>)
+ax.set_xlabel(<span class="t-s">"doublings of the number of choices"</span>)
+ax.set_ylabel(<span class="t-s">"reaction time (ms)"</span>)
+ax.legend()
+plt.show()
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>intercept 208 ms, slope 151 ms
+</pre></div><div class="plots"><img src="_images/plot-ccdab636ed7149f8.png" alt="The points with the best line through them" loading="lazy"></div></div><p>This person needs about 208 ms to see and press, and about 151 ms for every doubling of the choices. Watch the order: <code class="docutils literal notranslate"><span class="pre">polyfit</span></code> gives the slope first, and then the intercept.</p>
+<p>With a model you can also <strong>predict</strong>. What about 5 buttons?</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+
+slope, intercept = <span class="t-n">150.8</span>, <span class="t-n">208.0</span>
+<span class="t-b">print</span>(<span class="t-s">f"{intercept + slope * np.log2(5):.0f} ms"</span>)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>558 ms
+</pre></div></div><div class="box box-watchout docutils container">
+<p class="box-title">Do not walk off the map</p><p>A model is tested only where you have data. With 1000 buttons this one predicts 1.7 seconds. But nobody can even <em>find</em> the right button that fast. Predicting far outside your data is called <em>extrapolation</em>. Be careful with it.</p>
+</div>
+<div class="quiz"><span class="kicker">Check yourself</span><p>Another person has an intercept of 300 and a slope of 90. Compared with the first person, what is true?</p><ul><li><button type="button" data-right="0"><span class="mark" aria-hidden="true"></span><span>This person is always slower</span></button><p class="why" hidden>With one button yes: 300 instead of 208. But the line is less steep.</p></li><li><button type="button" data-right="1"><span class="mark" aria-hidden="true"></span><span>Slower with one button, but less affected by more choices</span></button><p class="why" hidden>Right. The intercept is higher, the slope is lower. From about 3 buttons on, this person is the faster one.</p></li><li><button type="button" data-right="0"><span class="mark" aria-hidden="true"></span><span>You cannot compare them</span></button><p class="why" hidden>You can, and that is why parameters are useful. Each one has its own meaning.</p></li></ul><p class="sr" role="status"></p></div></section>
+<section id="curves-curve-fit">
+<span id="94-curves-curve_fit"></span><h2>9.4 Curves: <code class="docutils literal notranslate"><span class="pre">curve_fit</span></code><a class="headerlink" href="#curves-curve-fit" title="Link to this heading">¶</a></h2>
+<p>Most things in psychology are not straight. Practice helps a lot at first and then less and less. A popular model for this is an <em>exponential</em> curve:</p>
+<blockquote>
+<div><p>expected RT = best + gain × exp(−rate × block)</p>
+</div></blockquote>
+<p>It has three parameters. <strong>best</strong> is the level that you approach. <strong>gain</strong> is how much you can win. <strong>rate</strong> says how fast you learn. For such a model you need three steps.</p>
+<p><strong>Step 1. Write the model as a function.</strong> First x, and then the parameters.</p>
+<p><strong>Step 2. Give a starting point.</strong> <code class="docutils literal notranslate"><span class="pre">curve_fit</span></code> does not know the answer at once. It searches: it changes the parameters a little, looks if the sum of squares gets smaller, and goes on until nothing helps any more. Like someone who looks for the lowest place in a valley, in the fog. It helps if you start in the right valley. You can read good starting values from a figure.</p>
+<p><strong>Step 3. Let SciPy search, and look at the result.</strong></p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+<span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt
+<span class="t-k">from</span> scipy.optimize <span class="t-k">import</span> curve_fit
+
+block = np.arange(<span class="t-n">12</span>)
+rts = np.array([<span class="t-n">905</span>, <span class="t-n">782</span>, <span class="t-n">731</span>, <span class="t-n">664</span>, <span class="t-n">620</span>, <span class="t-n">612</span>, <span class="t-n">575</span>, <span class="t-n">560</span>, <span class="t-n">566</span>, <span class="t-n">538</span>,
+                <span class="t-n">541</span>, <span class="t-n">529</span>])
+
+<span class="t-k">def</span> practice(x, best, gain, rate):
+    <span class="t-s">"""Expected RT after x blocks of practice."""</span>
+    <span class="t-k">return</span> best + gain * np.exp(-rate * x)
+
+start = [<span class="t-n">500</span>, <span class="t-n">400</span>, <span class="t-n">0.2</span>]     <span class="t-c"># read from the figure</span>
+found, cov = curve_fit(practice, block, rts, p0=start)
+best, gain, rate = found
+<span class="t-b">print</span>(<span class="t-s">f"best {best:.0f} ms, gain {gain:.0f} ms, rate {rate:.2f}"</span>)
+
+x = np.linspace(<span class="t-n">0</span>, <span class="t-n">11</span>, <span class="t-n">200</span>)
+fig, ax = plt.subplots()
+ax.scatter(block, rts, label=<span class="t-s">"measured"</span>)
+ax.plot(x, practice(x, *found), color=<span class="t-s">"black"</span>, label=<span class="t-s">"model"</span>)
+ax.set_xlabel(<span class="t-s">"block"</span>)
+ax.set_ylabel(<span class="t-s">"mean reaction time (ms)"</span>)
+ax.legend()
+plt.show()
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>best 524 ms, gain 375 ms, rate 0.32
+</pre></div><div class="plots"><img src="_images/plot-2f7c98889c51b359.png" alt="Twelve points that fall from 900 to 500 ms, with a smooth curve through them" loading="lazy"></div></div><p><code class="docutils literal notranslate"><span class="pre">found</span></code> contains the best parameters, in the order of your function. The star in <code class="docutils literal notranslate"><span class="pre">practice(x,</span> <span class="pre">*found)</span></code> unpacks them: it is the same as <code class="docutils literal notranslate"><span class="pre">practice(x,</span> <span class="pre">best,</span> <span class="pre">gain,</span> <span class="pre">rate)</span></code>.</p>
+</section>
+<section id="how-certain-are-you">
+<span id="95-how-certain-are-you"></span><h2>9.5 How certain are you?<a class="headerlink" href="#how-certain-are-you" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">curve_fit</span></code> gives a second result, <code class="docutils literal notranslate"><span class="pre">cov</span></code>. It tells how certain the parameters are. Take the square root of its diagonal, and you have the <strong>standard errors</strong>:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+<span class="t-k">from</span> scipy.optimize <span class="t-k">import</span> curve_fit
+
+block = np.arange(<span class="t-n">12</span>)
+rts = np.array([<span class="t-n">905</span>, <span class="t-n">782</span>, <span class="t-n">731</span>, <span class="t-n">664</span>, <span class="t-n">620</span>, <span class="t-n">612</span>, <span class="t-n">575</span>, <span class="t-n">560</span>, <span class="t-n">566</span>, <span class="t-n">538</span>,
+                <span class="t-n">541</span>, <span class="t-n">529</span>])
+
+<span class="t-k">def</span> practice(x, best, gain, rate):
+    <span class="t-k">return</span> best + gain * np.exp(-rate * x)
+
+found, cov = curve_fit(practice, block, rts, p0=[<span class="t-n">500</span>, <span class="t-n">400</span>, <span class="t-n">0.2</span>])
+errors = np.sqrt(np.diag(cov))
+names = [<span class="t-s">"best"</span>, <span class="t-s">"gain"</span>, <span class="t-s">"rate"</span>]
+<span class="t-rep">for</span> name, value, error <span class="t-rep">in</span> <span class="t-b">zip</span>(names, found, errors):
+    <span class="t-b">print</span>(<span class="t-s">f"{name}: {value:.2f} ± {error:.2f}"</span>)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>best: 524.21 ± 7.45
+gain: 375.10 ± 9.57
+rate: 0.32 ± 0.02
+</pre></div></div><p>A large standard error means: many other values fit almost as well. That happens when you have few data, or a lot of noise, or a model with too many parameters.</p>
+</section>
+<section id="always-look">
+<span id="96-always-look"></span><h2>9.6 Always look<a class="headerlink" href="#always-look" title="Link to this heading">¶</a></h2>
+<p>A computer can fit any model to any data. It does not know whether the model makes sense. You have to check that:</p>
+<ol class="arabic simple">
+<li><p><strong>Plot the data and the curve together.</strong> Do this every time.</p></li>
+<li><p><strong>Are the parameters possible?</strong> A negative reaction time or a learning rate of 40 is nonsense, however good the fit is.</p></li>
+<li><p><strong>Look at the residuals.</strong> They should look like noise. If you see a pattern, the model misses something.</p></li>
+</ol>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+<span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt
+
+block = np.arange(<span class="t-n">12</span>)
+rts = np.array([<span class="t-n">905</span>, <span class="t-n">782</span>, <span class="t-n">731</span>, <span class="t-n">664</span>, <span class="t-n">620</span>, <span class="t-n">612</span>, <span class="t-n">575</span>, <span class="t-n">560</span>, <span class="t-n">566</span>, <span class="t-n">538</span>,
+                <span class="t-n">541</span>, <span class="t-n">529</span>])
+
+slope, intercept = np.polyfit(block, rts, <span class="t-n">1</span>)
+residuals = rts - (intercept + slope * block)
+
+fig, ax = plt.subplots(figsize=(<span class="t-n">6</span>, <span class="t-n">3</span>))
+ax.axhline(<span class="t-n">0</span>, color=<span class="t-s">"0.6"</span>)
+ax.scatter(block, residuals)
+ax.set_xlabel(<span class="t-s">"block"</span>)
+ax.set_ylabel(<span class="t-s">"residual (ms)"</span>)
+ax.set_title(<span class="t-s">"A straight line misses the curve"</span>)
+plt.show()
+</code></pre></div><div class="plots"><img src="_images/plot-a0b167c17e3e4c31.png" alt="Residuals of a straight line through the practice data. They are positive at both ends and negative in the middle, a clear curve" loading="lazy"></div></div><p>The points do not look like noise. They follow a curve: positive at both ends, negative in the middle. So a straight line is the wrong model for these data.</p>
+</section>
+<section id="when-it-goes-wrong">
+<span id="97-when-it-goes-wrong"></span><h2>9.7 When it goes wrong<a class="headerlink" href="#when-it-goes-wrong" title="Link to this heading">¶</a></h2>
+<div class="errors"><div class="err"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+np.polyfit([<span class="t-n">1</span>, <span class="t-n">2</span>, <span class="t-n">3</span>], [<span class="t-n">5</span>, <span class="t-n">4</span>], <span class="t-n">1</span>)
+</code></pre></div><p class="err-msg">TypeError: expected x and y to have same length</p><p><strong>What it means.</strong> There are 3 x values, but only 2 y values.</p><p><strong>What to do.</strong> Every point needs an x and a y. Print both lengths.</p></div><div class="err"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+<span class="t-k">from</span> scipy.optimize <span class="t-k">import</span> curve_fit
+<span class="t-k">def</span> line(x, a, b):
+    <span class="t-k">return</span> a + b * x
+curve_fit(line, [<span class="t-n">1</span>, <span class="t-n">2</span>, <span class="t-n">3</span>], [<span class="t-n">5</span>, np.nan, <span class="t-n">7</span>])
+</code></pre></div><p class="err-msg">ValueError: array must not contain infs or NaNs</p><p><strong>What it means.</strong> There is a missing value in the data.</p><p><strong>What to do.</strong> Select the real values first: <code class="literal">ok = ~np.isnan(y)</code>, and then <code class="literal">x[ok], y[ok]</code>.</p></div><div class="err"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+<span class="t-k">from</span> scipy.optimize <span class="t-k">import</span> curve_fit
+<span class="t-k">def</span> decay(x, start, rate):
+    <span class="t-k">return</span> start * np.exp(-rate * x)
+x = np.arange(<span class="t-n">10</span>)
+curve_fit(decay, x, <span class="t-n">90</span> * np.exp(-<span class="t-n">0.3</span> * x), p0=[-<span class="t-n">50</span>, -<span class="t-n">2</span>], maxfev=<span class="t-n">50</span>)
+</code></pre></div><p class="err-msg">RuntimeError: Optimal parameters not found: Number of calls to function has reached maxfev = 50.</p><p><strong>What it means.</strong> The search did not find the lowest point. Here it started far away from the answer.</p><p><strong>What to do.</strong> Plot the data, and choose better starting values with <code class="literal">p0</code>.</p></div></div><p>No message, but a strange result? If you leave out <code class="docutils literal notranslate"><span class="pre">p0</span></code>, every parameter starts at 1. That is often a bad start, and the search may end in the wrong valley. So always give a <code class="docutils literal notranslate"><span class="pre">p0</span></code>.</p>
+</section>
+<section id="not-every-point-is-equally-certain">
+<span id="98--not-every-point-is-equally-certain"></span><h2>9.8 <span class="badge badge-star" title="Intermediate and Advanced">★</span> Not every point is equally certain<a class="headerlink" href="#not-every-point-is-equally-certain" title="Link to this heading">¶</a></h2>
+<p>Suppose the first block has 100 trials, and the last one only 4. Then the last mean is much less certain, and it should count less. Give <code class="docutils literal notranslate"><span class="pre">curve_fit</span></code> the standard error of every point with <code class="docutils literal notranslate"><span class="pre">sigma</span></code>:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+<span class="t-k">from</span> scipy.optimize <span class="t-k">import</span> curve_fit
+
+days = np.array([<span class="t-n">0</span>, <span class="t-n">1</span>, <span class="t-n">2</span>, <span class="t-n">4</span>, <span class="t-n">7</span>, <span class="t-n">14</span>])
+recall = np.array([<span class="t-n">95.0</span>, <span class="t-n">71</span>, <span class="t-n">58</span>, <span class="t-n">47</span>, <span class="t-n">41</span>, <span class="t-n">52</span>])
+sem = np.array([<span class="t-n">1.0</span>, <span class="t-n">2</span>, <span class="t-n">2</span>, <span class="t-n">3</span>, <span class="t-n">3</span>, <span class="t-n">12</span>])    <span class="t-c"># few people came back</span>
+
+<span class="t-k">def</span> forgetting(t, floor, lost, rate):
+    <span class="t-k">return</span> floor + lost * np.exp(-rate * t)
+
+start = [<span class="t-n">40</span>, <span class="t-n">55</span>, <span class="t-n">0.5</span>]
+plain, _ = curve_fit(forgetting, days, recall, p0=start)
+weighted, _ = curve_fit(forgetting, days, recall, p0=start,
+                        sigma=sem, absolute_sigma=<span class="t-k">True</span>)
+<span class="t-b">print</span>(<span class="t-s">"without sigma:"</span>, plain.<span class="t-b">round</span>(<span class="t-n">2</span>))
+<span class="t-b">print</span>(<span class="t-s">"with sigma:   "</span>, weighted.<span class="t-b">round</span>(<span class="t-n">2</span>))
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>without sigma: [45.92 49.5   0.72]
+with sigma:    [41.29 53.7   0.59]
+</pre></div></div><p>The strange last point pulls the first fit up. The second fit knows that this point is uncertain.</p>
+<p>You can also give limits. <code class="docutils literal notranslate"><span class="pre">bounds=([0,</span> <span class="pre">0,</span> <span class="pre">0],</span> <span class="pre">[100,</span> <span class="pre">100,</span> <span class="pre">5])</span></code> gives the lowest and the highest value of every parameter. Then a rate can never become negative.</p>
+</section>
+<section id="two-theories-one-set-of-data">
+<span id="99--two-theories-one-set-of-data"></span><h2>9.9 <span class="badge badge-star2" title="Advanced">★★</span> Two theories, one set of data<a class="headerlink" href="#two-theories-one-set-of-data" title="Link to this heading">¶</a></h2>
+<p>For years, textbooks said that practice follows a <em>power</em> curve: <code class="docutils literal notranslate"><span class="pre">best</span> <span class="pre">+</span> <span class="pre">gain</span> <span class="pre">*</span> <span class="pre">(x</span> <span class="pre">+</span> <span class="pre">1)</span> <span class="pre">**</span> <span class="pre">-rate</span></code>. Then Heathcote, Brown and Mewhort looked at the data of individual people, and there the exponential curve fitted better. The power curve appears when you average over people who each learn at their own speed [2].</p>
+<p>You can do such a comparison yourself. Both models have three parameters, so you may simply compare the sums of squares:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+<span class="t-k">from</span> scipy.optimize <span class="t-k">import</span> curve_fit
+
+x = np.arange(<span class="t-n">12</span>)
+rts = np.array([<span class="t-n">905</span>, <span class="t-n">782</span>, <span class="t-n">731</span>, <span class="t-n">664</span>, <span class="t-n">620</span>, <span class="t-n">612</span>, <span class="t-n">575</span>, <span class="t-n">560</span>, <span class="t-n">566</span>, <span class="t-n">538</span>,
+                <span class="t-n">541</span>, <span class="t-n">529</span>])
+
+<span class="t-k">def</span> exponential(x, best, gain, rate):
+    <span class="t-k">return</span> best + gain * np.exp(-rate * x)
+
+<span class="t-k">def</span> power(x, best, gain, rate):
+    <span class="t-k">return</span> best + gain * (x + <span class="t-n">1.0</span>) ** -rate
+
+limits = ([<span class="t-n">0</span>, <span class="t-n">0</span>, <span class="t-n">0</span>], [<span class="t-n">1000</span>, <span class="t-n">2000</span>, <span class="t-n">5</span>])
+<span class="t-rep">for</span> model <span class="t-rep">in</span> [exponential, power]:
+    found, _ = curve_fit(model, x, rts, p0=[<span class="t-n">450</span>, <span class="t-n">450</span>, <span class="t-n">0.3</span>],
+                         bounds=limits)
+    squares = ((rts - model(x, *found)) ** <span class="t-n">2</span>).<span class="t-b">sum</span>()
+    <span class="t-b">print</span>(<span class="t-s">f"{model.__name__:12} {squares:6.0f}"</span>, found.<span class="t-b">round</span>(<span class="t-n">2</span>))
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>exponential     846 [5.2421e+02 3.7510e+02 3.2000e-01]
+power          1211 [1.553e+01 8.941e+02 2.300e-01]
+</pre></div></div><p>If one model has more parameters, this is not fair: a more flexible model always fits better, also to noise. Then use a measure that punishes extra parameters, such as the AIC:</p>
+<blockquote>
+<div><p>AIC = n × log(sum of squares / n) + 2 × number of parameters</p>
+</div></blockquote>
+<p>The model with the lowest AIC wins.</p>
+</section>
+<section id="in-short">
+<span id="910-in-short"></span><h2>9.10 In short<a class="headerlink" href="#in-short" title="Link to this heading">¶</a></h2>
+<div class="patterns wide"><div class="pattern p-any"><div><h4>Fit a line</h4><p>First the slope, then the intercept.</p></div><pre class="hl"><code>slope, intercept = np.polyfit(x, y, <span class="t-n">1</span>)</code></pre></div><div class="pattern p-any"><div><h4>Fit a curve</h4><p>Function, start, search.</p></div><pre class="hl"><code><span class="t-k">def</span> model(x, floor, size, rate):
+    <span class="t-k">return</span> floor + size * np.exp(-rate * x)
+
+found, cov = curve_fit(model, x, y, p0=[<span class="t-n">1</span>, <span class="t-n">2</span>, <span class="t-n">0.5</span>])</code></pre></div><div class="pattern p-any"><div><h4>Draw the model</h4><p>Many x values make a smooth curve.</p></div><pre class="hl"><code>many = np.linspace(<span class="t-n">0</span>, <span class="t-n">10</span>, <span class="t-n">200</span>)
+ax.plot(many, model(many, *found), color=<span class="t-s">"black"</span>)</code></pre></div><div class="pattern p-any"><div><h4>Standard errors</h4><p>From the second result.</p></div><pre class="hl"><code>errors = np.sqrt(np.diag(cov))</code></pre></div></div><p><strong>Words to know</strong></p>
+<dl class="simple myst">
+<dt>Model</dt><dd><p>A simple story about how something works, written as a formula.</p>
+</dd>
+<dt>Parameter</dt><dd><p>A number in the model that you learn from the data.</p>
+</dd>
+<dt>Fitting</dt><dd><p>Searching for the parameters that come closest to the data.</p>
+</dd>
+<dt>Residual</dt><dd><p>What you measured minus what the model expected.</p>
+</dd>
+<dt>Least squares</dt><dd><p>The best fit has the smallest sum of squared residuals.</p>
+</dd>
+<dt>Starting value</dt><dd><p>Where the search begins: <code class="docutils literal notranslate"><span class="pre">p0</span></code>.</p>
+</dd>
+<dt>Extrapolation</dt><dd><p>Predicting outside the range of your data.</p>
+</dd>
+</dl>
+</section>
+<section id="exercises">
+<span id="911-exercises"></span><h2>9.11 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">¶</a></h2>
+<div class="exercise lv-core docutils container" id="ex-linefit">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 9.1</span> <strong>Sleep and errors</strong></p><p>Fit a straight line to these data. Store the parameters in <code class="docutils literal notranslate"><span class="pre">slope</span></code> and <code class="docutils literal notranslate"><span class="pre">intercept</span></code>. Then predict the number of errors after 5 hours of sleep, and store it in <code class="docutils literal notranslate"><span class="pre">prediction</span></code>.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+
+sleep = np.array([<span class="t-n">4.5</span>, <span class="t-n">5.5</span>, <span class="t-n">6.0</span>, <span class="t-n">6.5</span>, <span class="t-n">7.0</span>, <span class="t-n">7.5</span>, <span class="t-n">8.0</span>, <span class="t-n">9.0</span>])
+errors = np.array([<span class="t-n">12</span>, <span class="t-n">9</span>, <span class="t-n">7</span>, <span class="t-n">5</span>, <span class="t-n">6</span>, <span class="t-n">4</span>, <span class="t-n">3</span>, <span class="t-n">3</span>])
+</code></pre></div></div><div class="check" hidden data-check="assert abs(slope + 2.052) &lt; 0.01, &quot;The slope should be about -2.05: for every extra hour of sleep there are two errors less.&quot;
+assert abs(intercept - 19.97) &lt; 0.05, &quot;The intercept should be about 20.0. Did you mix up the order?&quot;
+assert abs(prediction - 9.72) &lt; 0.05, &quot;Fill in 5 hours in the formula: intercept + slope * 5.&quot;"></div></div>
+<div class="exercise lv-core docutils container" id="ex-sumsquares">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 9.2</span> <strong>Sum of squares</strong></p><p>Write <code class="docutils literal notranslate"><span class="pre">sum_of_squares(y,</span> <span class="pre">expected)</span></code> that gives back the sum of the squared residuals. Both arguments are arrays.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+
+<span class="t-k">def</span> sum_of_squares(y, expected):
+</code></pre></div></div><div class="check" hidden data-check="import numpy as np
+assert sum_of_squares(np.array([1, 2, 3]), np.array([1, 2, 3])) == 0, &quot;If the model is perfect, the answer is 0.&quot;
+assert sum_of_squares(np.array([5, 7]), np.array([4, 9])) == 5, &quot;The residuals are 1 and -2. The squares are 1 and 4.&quot;"></div></div>
+<div class="exercise lv-core docutils container" id="ex-stressfit">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 9.3</span> <strong>Stress goes down</strong></p><p>After a stressful task the heart rate goes back to normal. Write the model <code class="docutils literal notranslate"><span class="pre">recovery(t,</span> <span class="pre">rest,</span> <span class="pre">extra,</span> <span class="pre">rate)</span></code>: rest + extra × exp(−rate × t). Fit it, and store the three parameters in <code class="docutils literal notranslate"><span class="pre">found</span></code>.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+<span class="t-k">from</span> scipy.optimize <span class="t-k">import</span> curve_fit
+
+minutes = np.array([<span class="t-n">0</span>, <span class="t-n">1</span>, <span class="t-n">2</span>, <span class="t-n">3</span>, <span class="t-n">5</span>, <span class="t-n">8</span>, <span class="t-n">12</span>, <span class="t-n">15</span>])
+heart_rate = np.array([<span class="t-n">112</span>, <span class="t-n">101</span>, <span class="t-n">94</span>, <span class="t-n">86</span>, <span class="t-n">79</span>, <span class="t-n">71</span>, <span class="t-n">70</span>, <span class="t-n">68</span>])
+
+<span class="t-k">def</span> recovery(t, rest, extra, rate):
+</code></pre></div></div><div class="check" hidden data-check="assert abs(recovery(0, 60, 40, 0.5) - 100) &lt; 1e-9, &quot;At t = 0 the model should give rest + extra.&quot;
+assert np.allclose(found, [67.5, 44.4, 0.28], atol=0.6), &quot;`found` should be about 67.5, 44.6 and 0.28. Give good starting values with `p0`.&quot;"></div><details class="hint"><summary>Hint 1</summary><p>For the starting values: where does the heart rate end? How much higher does it start? For the rate, 0.3 is a good guess.</p>
+</details></div>
+<div class="exercise lv-core docutils container" id="ex-drawfit">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 9.4</span> <strong>Draw it</strong></p><p>Plot these data as points, and the model as a smooth black line. Label the axes.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+<span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt
+
+minutes = np.array([<span class="t-n">0</span>, <span class="t-n">1</span>, <span class="t-n">2</span>, <span class="t-n">3</span>, <span class="t-n">5</span>, <span class="t-n">8</span>, <span class="t-n">12</span>, <span class="t-n">15</span>])
+heart_rate = np.array([<span class="t-n">112</span>, <span class="t-n">101</span>, <span class="t-n">94</span>, <span class="t-n">86</span>, <span class="t-n">79</span>, <span class="t-n">71</span>, <span class="t-n">70</span>, <span class="t-n">68</span>])
+
+<span class="t-k">def</span> recovery(t, rest, extra, rate):
+    <span class="t-k">return</span> rest + extra * np.exp(-rate * t)
+
+found = [<span class="t-n">67.6</span>, <span class="t-n">44.3</span>, <span class="t-n">0.28</span>]
+</code></pre></div></div><div class="check" hidden data-check="assert ax.collections or len(ax.lines) == 2, &quot;Draw the data as points, with `ax.scatter`.&quot;
+longest = max((line.get_xdata() for line in ax.lines), key=len)
+assert len(longest) &gt;= 50, &quot;A smooth line needs many x values. Use `np.linspace(0, 15, 200)`.&quot;
+assert ax.get_xlabel() and ax.get_ylabel(), &quot;Label both axes.&quot;"></div></div>
+<div class="exercise lv-star docutils container" id="ex-logfit">
+<p class="ex-head"><span class="badge badge-star" title="Intermediate and Advanced">★</span><span class="ex-no">Exercise 9.5</span> <strong>Log makes it straight</strong></p><p>If the resting level is known, you do not need <code class="docutils literal notranslate"><span class="pre">curve_fit</span></code>. From <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">=</span> <span class="pre">rest</span> <span class="pre">+</span> <span class="pre">extra</span> <span class="pre">*</span> <span class="pre">exp(-rate</span> <span class="pre">*</span> <span class="pre">t)</span></code> follows that <code class="docutils literal notranslate"><span class="pre">log(y</span> <span class="pre">-</span> <span class="pre">rest)</span></code> is a straight line with slope <code class="docutils literal notranslate"><span class="pre">-rate</span></code>. Use this, with a resting level of 66, to find <code class="docutils literal notranslate"><span class="pre">rate</span></code> with <code class="docutils literal notranslate"><span class="pre">np.polyfit</span></code>.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+
+minutes = np.array([<span class="t-n">0</span>, <span class="t-n">1</span>, <span class="t-n">2</span>, <span class="t-n">3</span>, <span class="t-n">5</span>, <span class="t-n">8</span>, <span class="t-n">12</span>, <span class="t-n">15</span>])
+heart_rate = np.array([<span class="t-n">112</span>, <span class="t-n">101</span>, <span class="t-n">94</span>, <span class="t-n">86</span>, <span class="t-n">79</span>, <span class="t-n">71</span>, <span class="t-n">70</span>, <span class="t-n">68</span>])
+rest = <span class="t-n">66</span>
+</code></pre></div></div><div class="check" hidden data-check="assert abs(rate - 0.2066) &lt; 0.002, &quot;`rate` should be about 0.207. Do not forget the minus sign.&quot;"></div><details class="hint"><summary>Hint 1</summary><p><code class="docutils literal notranslate"><span class="pre">np.log(heart_rate</span> <span class="pre">-</span> <span class="pre">rest)</span></code> gives the new y values. Why would this fail if one value was lower than 66?</p>
+</details></div>
+<div class="exercise lv-star docutils container" id="ex-perperson">
+<p class="ex-head"><span class="badge badge-star" title="Intermediate and Advanced">★</span><span class="ex-no">Exercise 9.6</span> <strong>Everybody their own curve</strong></p><p>Fit the practice curve for every person (row) separately. Write <code class="docutils literal notranslate"><span class="pre">fit_rate(rts)</span></code> that gives back only the rate, or <code class="docutils literal notranslate"><span class="pre">np.nan</span></code> if the fit does not work. Store all rates in an array <code class="docutils literal notranslate"><span class="pre">rates</span></code>.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+<span class="t-k">from</span> scipy.optimize <span class="t-k">import</span> curve_fit
+
+block = np.arange(<span class="t-n">8</span>)
+table = np.array([
+    [<span class="t-n">905</span>, <span class="t-n">782</span>, <span class="t-n">700</span>, <span class="t-n">651</span>, <span class="t-n">620</span>, <span class="t-n">596</span>, <span class="t-n">587</span>, <span class="t-n">575</span>],
+    [<span class="t-n">702</span>, <span class="t-n">671</span>, <span class="t-n">644</span>, <span class="t-n">625</span>, <span class="t-n">607</span>, <span class="t-n">595</span>, <span class="t-n">584</span>, <span class="t-n">575</span>],
+    [<span class="t-n">811</span>, <span class="t-n">640</span>, <span class="t-n">571</span>, <span class="t-n">544</span>, <span class="t-n">530</span>, <span class="t-n">527</span>, <span class="t-n">522</span>, <span class="t-n">524</span>],
+    [np.nan] * <span class="t-n">8</span>,
+])
+
+<span class="t-k">def</span> practice(x, best, gain, rate):
+    <span class="t-k">return</span> best + gain * np.exp(-rate * x)
+
+<span class="t-k">def</span> fit_rate(rts):
+</code></pre></div></div><div class="check" hidden data-check="assert len(rates) == 4, &quot;There should be one rate for every person.&quot;
+assert np.isnan(rates[3]), &quot;The last person has no data. Give back `np.nan`.&quot;
+assert np.allclose(rates[:3], [0.45, 0.22, 0.89], atol=0.04), &quot;The rates should be about 0.45, 0.22 and 0.89.&quot;"></div><details class="hint"><summary>Hint 1</summary><p>First check: <code class="docutils literal notranslate"><span class="pre">if</span> <span class="pre">np.isnan(rts).any():</span> <span class="pre">return</span> <span class="pre">np.nan</span></code>. For the starting values, use the data: <code class="docutils literal notranslate"><span class="pre">rts[-1]</span></code> and <code class="docutils literal notranslate"><span class="pre">rts[0]</span> <span class="pre">-</span> <span class="pre">rts[-1]</span></code>.</p>
+</details></div>
+<div class="exercise lv-star2 docutils container" id="ex-recovery">
+<p class="ex-head"><span class="badge badge-star2" title="Advanced">★★</span><span class="ex-no">Exercise 9.7</span> <strong>Can you find the truth back?</strong></p><p>Before you trust a fit, test it on data for which you know the answer. Simulate 200 experiments: the practice curve with best 500, gain 400 and rate 0.3, for blocks 0 to 11, plus normal noise with an sd of 20. Fit every experiment. Store the 200 rates in an array <code class="docutils literal notranslate"><span class="pre">rates</span></code>.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+<span class="t-k">from</span> scipy.optimize <span class="t-k">import</span> curve_fit
+
+rng = np.random.default_rng(<span class="t-n">9</span>)
+block = np.arange(<span class="t-n">12</span>)
+
+<span class="t-k">def</span> practice(x, best, gain, rate):
+    <span class="t-k">return</span> best + gain * np.exp(-rate * x)
+</code></pre></div></div><div class="check" hidden data-check="assert len(rates) == 200, &quot;There should be 200 rates.&quot;
+assert abs(np.median(rates) - 0.3) &lt; 0.015, &quot;The median should be close to the true value 0.3.&quot;
+assert 0.02 &lt; np.std(rates) &lt; 0.06, &quot;The rates should vary a little. Did every experiment get its own noise?&quot;"></div></div>
+<div class="exercise lv-star2 docutils container" id="ex-aic">
+<p class="ex-head"><span class="badge badge-star2" title="Advanced">★★</span><span class="ex-no">Exercise 9.8</span> <strong>Which theory wins?</strong></p><p>Write <code class="docutils literal notranslate"><span class="pre">aic(y,</span> <span class="pre">expected,</span> <span class="pre">n_parameters)</span></code> with the formula from section 9.9. Then compare a straight line with the exponential curve for the practice data. Store the two values in <code class="docutils literal notranslate"><span class="pre">aic_line</span></code> and <code class="docutils literal notranslate"><span class="pre">aic_curve</span></code>.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> numpy <span class="t-k">as</span> np
+<span class="t-k">from</span> scipy.optimize <span class="t-k">import</span> curve_fit
+
+x = np.arange(<span class="t-n">12</span>)
+rts = np.array([<span class="t-n">905</span>, <span class="t-n">782</span>, <span class="t-n">731</span>, <span class="t-n">664</span>, <span class="t-n">620</span>, <span class="t-n">612</span>, <span class="t-n">575</span>, <span class="t-n">560</span>, <span class="t-n">566</span>, <span class="t-n">538</span>,
+                <span class="t-n">541</span>, <span class="t-n">529</span>])
+
+<span class="t-k">def</span> aic(y, expected, n_parameters):
+</code></pre></div></div><div class="check" hidden data-check="assert abs(aic(np.array([1.0, 2, 4]), np.array([1.0, 2, 3]), 2) - (3 * np.log(1 / 3) + 4)) &lt; 1e-9, &quot;Check the formula: n * log(sum of squares / n) + 2 * the number of parameters.&quot;
+assert abs(aic_line - 96.4) &lt; 0.5, &quot;A line has 2 parameters. Its AIC should be about 96.4.&quot;
+assert abs(aic_curve - 57.1) &lt; 1, &quot;The curve has 3 parameters. Its AIC should be about 57.1.&quot;"></div></div>
+</section>
+<section id="sources">
+<h2>Sources<a class="headerlink" href="#sources" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Hick, W. E. (1952). On the rate of gain of information. <em>Quarterly Journal of Experimental Psychology, 4</em>(1), 11-26. <a class="reference external" href="https://doi.org/10.1080/17470215208416600">doi.org/10.1080/17470215208416600</a></p></li>
+<li><p>Heathcote, A., Brown, S., &amp; Mewhort, D. J. K. (2000). The power law repealed: The case for an exponential law of practice. <em>Psychonomic Bulletin &amp; Review, 7</em>(2), 185-207. <a class="reference external" href="https://doi.org/10.3758/BF03212979">doi.org/10.3758/BF03212979</a></p></li>
+</ol>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="ch10_files.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">10. Files</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="ch08_numpy.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">8. NumPy: whole tables at once</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; Peter Wentworth, Jeffrey Elkner, Allen B. Downey and Chris Meyers; edition 2026-2027: Mark Span
+            </div>
+            Made with 
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">9. Fitting a model</a><ul>
+<li><a class="reference internal" href="#a-line-through-points">9.1 A line through points</a></li>
+<li><a class="reference internal" href="#which-line-is-the-best">9.2 Which line is the best?</a></li>
+<li><a class="reference internal" href="#let-python-search-polyfit">9.3 Let Python search: <code class="docutils literal notranslate"><span class="pre">polyfit</span></code></a></li>
+<li><a class="reference internal" href="#curves-curve-fit">9.4 Curves: <code class="docutils literal notranslate"><span class="pre">curve_fit</span></code></a></li>
+<li><a class="reference internal" href="#how-certain-are-you">9.5 How certain are you?</a></li>
+<li><a class="reference internal" href="#always-look">9.6 Always look</a></li>
+<li><a class="reference internal" href="#when-it-goes-wrong">9.7 When it goes wrong</a></li>
+<li><a class="reference internal" href="#not-every-point-is-equally-certain">9.8 <span class="badge badge-star" title="Intermediate and Advanced">★</span> Not every point is equally certain</a></li>
+<li><a class="reference internal" href="#two-theories-one-set-of-data">9.9 <span class="badge badge-star2" title="Advanced">★★</span> Two theories, one set of data</a></li>
+<li><a class="reference internal" href="#in-short">9.10 In short</a></li>
+<li><a class="reference internal" href="#exercises">9.11 Exercises</a></li>
+<li><a class="reference internal" href="#sources">Sources</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script>window.P4P = {"flow": {"for": "rep", "while": "rep", "in": "rep", "break": "rep", "continue": "rep", "if": "cho", "elif": "cho", "else": "cho"}, "key": ["False", "None", "True", "and", "as", "assert", "class", "def", "del", "except", "finally", "from", "global", "import", "is", "lambda", "nonlocal", "not", "or", "pass", "raise", "return", "try", "with", "yield"], "fn": ["abs", "all", "any", "bool", "dict", "enumerate", "float", "help", "input", "int", "isinstance", "len", "list", "max", "min", "open", "print", "range", "repr", "reversed", "round", "set", "sorted", "str", "sum", "tuple", "type", "zip"]};</script>
+    <script src="_static/documentation_options.js?v=7f41d439"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/book.js?v=785dfff1"></script>
+    </body>
+</html>

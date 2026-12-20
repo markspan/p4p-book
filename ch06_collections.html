@@ -1,0 +1,1107 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="author" title="About these documents" href="about.html"><link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="7. Plotting with matplotlib" href="ch07_plotting.html"><link rel="prev" title="5. Recursion" href="ch05_recursion.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>6. Text, lists, dictionaries and sets - Programming for Psychologists</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/book.css?v=62bbe3ed" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --ink: #17202e;
+  --ink-2: #55617a;
+  --paper: #ffffff;
+  --panel: #f3f6fb;
+  --line: #dbe2ee;
+  --line-2: #b9c4d8;
+  --rep: #2a62c9;
+  --rep-text: #1f51b0;
+  --rep-solid: #2459bd;
+  --rep-soft: #e8f0fe;
+  --cho: #d9600f;
+  --cho-text: #a94400;
+  --cho-solid: #b84d06;
+  --cho-soft: #fdeee2;
+  --hero: #f3f6fb;
+  --lab: #eef3ee;
+  --now: #d9e6fd;
+  --select: #bcd2fb;
+  --focus: #7aa5f2;
+  --good: #1f7a45;
+  --good-text: #17613a;
+  --good-soft: #e4f4ea;
+  --bad: #c0303d;
+  --bad-text: #a8232f;
+  --bad-soft: #fdeaec;
+  --code-str: #17613a;
+  --code-num: #7a3aa0;
+  --code-fn: #3c4a63;
+  --ink-red: #cf2436;
+  --ink-green: #1a7f37;
+  --ink-blue: #1c5fd0;
+  --font-stack: "Atkinson Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-stack--monospace: "Atkinson Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --color-brand-primary: #1f51b0;
+  --color-brand-content: #1f51b0;
+  --color-brand-visited: #1f51b0;
+  --color-foreground-primary: #17202e;
+  --color-foreground-secondary: #55617a;
+  --color-foreground-muted: #55617a;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f3f6fb;
+  --color-background-border: #dbe2ee;
+  --color-sidebar-background: #f3f6fb;
+  --color-sidebar-background-border: #dbe2ee;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --ink: #e8ecf4;
+  --ink-2: #a4b0c6;
+  --paper: #10151f;
+  --panel: #171e2b;
+  --line: #283245;
+  --line-2: #42506a;
+  --rep: #4a86ec;
+  --rep-text: #8ab4ff;
+  --rep-solid: #2f66cc;
+  --rep-soft: #18263f;
+  --cho: #d9701f;
+  --cho-text: #ffa868;
+  --cho-solid: #b2530f;
+  --cho-soft: #33210f;
+  --hero: #131a27;
+  --lab: #16241d;
+  --now: #22365b;
+  --select: #34528a;
+  --focus: #6d9cf5;
+  --good: #46b877;
+  --good-text: #7ad7a0;
+  --good-soft: #12291d;
+  --bad: #ef6a76;
+  --bad-text: #ff9aa3;
+  --bad-soft: #331a1f;
+  --code-str: #8fd6a8;
+  --code-num: #d0a5ee;
+  --code-fn: #c3cde0;
+  --ink-red: #ff7b86;
+  --ink-green: #5fd08a;
+  --ink-blue: #7fb0ff;
+  --font-stack: "Atkinson Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-stack--monospace: "Atkinson Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --color-brand-primary: #8ab4ff;
+  --color-brand-content: #8ab4ff;
+  --color-brand-visited: #8ab4ff;
+  --color-foreground-primary: #e8ecf4;
+  --color-foreground-secondary: #a4b0c6;
+  --color-foreground-muted: #a4b0c6;
+  --color-background-primary: #10151f;
+  --color-background-secondary: #171e2b;
+  --color-background-border: #283245;
+  --color-sidebar-background: #171e2b;
+  --color-sidebar-background-border: #283245;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --ink: #e8ecf4;
+  --ink-2: #a4b0c6;
+  --paper: #10151f;
+  --panel: #171e2b;
+  --line: #283245;
+  --line-2: #42506a;
+  --rep: #4a86ec;
+  --rep-text: #8ab4ff;
+  --rep-solid: #2f66cc;
+  --rep-soft: #18263f;
+  --cho: #d9701f;
+  --cho-text: #ffa868;
+  --cho-solid: #b2530f;
+  --cho-soft: #33210f;
+  --hero: #131a27;
+  --lab: #16241d;
+  --now: #22365b;
+  --select: #34528a;
+  --focus: #6d9cf5;
+  --good: #46b877;
+  --good-text: #7ad7a0;
+  --good-soft: #12291d;
+  --bad: #ef6a76;
+  --bad-text: #ff9aa3;
+  --bad-soft: #331a1f;
+  --code-str: #8fd6a8;
+  --code-num: #d0a5ee;
+  --code-fn: #c3cde0;
+  --ink-red: #ff7b86;
+  --ink-green: #5fd08a;
+  --ink-blue: #7fb0ff;
+  --font-stack: "Atkinson Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-stack--monospace: "Atkinson Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --color-brand-primary: #8ab4ff;
+  --color-brand-content: #8ab4ff;
+  --color-brand-visited: #8ab4ff;
+  --color-foreground-primary: #e8ecf4;
+  --color-foreground-secondary: #a4b0c6;
+  --color-foreground-muted: #a4b0c6;
+  --color-background-primary: #10151f;
+  --color-background-secondary: #171e2b;
+  --color-background-border: #283245;
+  --color-sidebar-background: #171e2b;
+  --color-sidebar-background-border: #283245;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">Programming for Psychologists</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  
+  <span class="sidebar-brand-text">Programming for Psychologists</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Read</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_first-program.html">1. Your first program</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_values-and-variables.html">2. Values and variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_program-flow.html">3. Program flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_functions.html">4. Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_recursion.html">5. Recursion</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">6. Text, lists, dictionaries and sets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_plotting.html">7. Plotting with matplotlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_numpy.html">8. NumPy: whole tables at once</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_fitting.html">9. Fitting a model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_files.html">10. Files</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Work with the data</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="work01_first-numbers.html">Meeting 1: first numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="work02_all-rows.html">Meeting 2: all rows at once</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Look up</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="reference.html">Quick reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="next.html">After this course</a></li>
+<li class="toctree-l1"><a class="reference internal" href="about.html">About this book</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contrib.html">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gfdl.html">GNU Free Documentation License</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="text-lists-dictionaries-and-sets">
+<span id="6-text-lists-dictionaries-and-sets"></span><h1>6. Text, lists, dictionaries and sets<a class="headerlink" href="#text-lists-dictionaries-and-sets" title="Link to this heading">¶</a></h1>
+<header class="hero"><div class="hero-art" aria-hidden="true"><svg preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420"><defs><marker id="hero_06-i" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--ink-2)"/></marker><marker id="hero_06-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--rep)"/></marker><marker id="hero_06-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--cho)"/></marker></defs><path opacity=".5" d="M880 205 L1010 110" fill="none" stroke="var(--rep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M880 205 L760 120" fill="none" stroke="var(--rep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M880 205 L1030 290" fill="none" stroke="var(--rep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M880 205 L770 305" fill="none" stroke="var(--rep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M880 205 L640 215" fill="none" stroke="var(--rep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M760 120 L640 70" fill="none" stroke="var(--rep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M1030 290 L1150 220" fill="none" stroke="var(--rep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M1010 110 L1130 45" fill="none" stroke="var(--rep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M1030 290 L1140 360" fill="none" stroke="var(--rep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M770 305 L640 375" fill="none" stroke="var(--rep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M640 215 L500 300" fill="none" stroke="var(--rep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M1150 220 L905 385" fill="none" stroke="var(--rep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M760 120 L500 110" fill="none" stroke="var(--rep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M770 305 L395 385" fill="none" stroke="var(--rep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M500 300 L360 215" fill="none" stroke="var(--rep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M1150 220 L1130 45" fill="none" stroke="var(--rep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M640 215 L770 305" fill="none" stroke="var(--rep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M640 375 L395 385" fill="none" stroke="var(--rep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M500 110 L360 215" fill="none" stroke="var(--rep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M760 120 L640 215" fill="none" stroke="var(--rep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M1030 290 L1010 110" fill="none" stroke="var(--rep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M905 385 L1140 360" fill="none" stroke="var(--rep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M500 300 L500 110" fill="none" stroke="var(--rep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="840.5" y="186" width="79" height="38" rx="19" fill="var(--cho-soft)" stroke="var(--cho)" stroke-width="2.2"/><text x="880" y="211" font-size="18" fill="var(--ink)" text-anchor="middle" font-weight="600" font-family="var(--font-stack)" xml:space="preserve" >sleep</text><rect x="970.5" y="91" width="79" height="38" rx="19" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="2.2"/><text x="1010" y="116" font-size="18" fill="var(--ink)" text-anchor="middle" font-weight="600" font-family="var(--font-stack)" xml:space="preserve" >dream</text><rect x="731.5" y="101" width="57" height="38" rx="19" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="2.2"/><text x="760" y="126" font-size="18" fill="var(--ink)" text-anchor="middle" font-weight="600" font-family="var(--font-stack)" xml:space="preserve" >bed</text><rect x="990.5" y="271" width="79" height="38" rx="19" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="2.2"/><text x="1030" y="296" font-size="18" fill="var(--ink)" text-anchor="middle" font-weight="600" font-family="var(--font-stack)" xml:space="preserve" >night</text><rect x="730.5" y="286" width="79" height="38" rx="19" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="2.2"/><text x="770" y="311" font-size="18" fill="var(--ink)" text-anchor="middle" font-weight="600" font-family="var(--font-stack)" xml:space="preserve" >tired</text><rect x="606.0" y="196" width="68" height="38" rx="19" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="2.2"/><text x="640" y="221" font-size="18" fill="var(--ink)" text-anchor="middle" font-weight="600" font-family="var(--font-stack)" xml:space="preserve" >rest</text><rect x="595.0" y="51" width="90" height="38" rx="19" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="2.2"/><text x="640" y="76" font-size="18" fill="var(--ink)" text-anchor="middle" font-weight="600" font-family="var(--font-stack)" xml:space="preserve" >pillow</text><rect x="1116.0" y="201" width="68" height="38" rx="19" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="2.2"/><text x="1150" y="226" font-size="18" fill="var(--ink)" text-anchor="middle" font-weight="600" font-family="var(--font-stack)" xml:space="preserve" >dark</text><rect x="1068.5" y="26" width="123" height="38" rx="19" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="2.2"/><text x="1130" y="51" font-size="18" fill="var(--ink)" text-anchor="middle" font-weight="600" font-family="var(--font-stack)" xml:space="preserve" >nightmare</text><rect x="1106.0" y="341" width="68" height="38" rx="19" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="2.2"/><text x="1140" y="366" font-size="18" fill="var(--ink)" text-anchor="middle" font-weight="600" font-family="var(--font-stack)" xml:space="preserve" >moon</text><rect x="595.0" y="356" width="90" height="38" rx="19" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="2.2"/><text x="640" y="381" font-size="18" fill="var(--ink)" text-anchor="middle" font-weight="600" font-family="var(--font-stack)" xml:space="preserve" >coffee</text><rect x="460.5" y="281" width="79" height="38" rx="19" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="2.2"/><text x="500" y="306" font-size="18" fill="var(--ink)" text-anchor="middle" font-weight="600" font-family="var(--font-stack)" xml:space="preserve" >quiet</text><rect x="871.0" y="366" width="68" height="38" rx="19" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="2.2"/><text x="905" y="391" font-size="18" fill="var(--ink)" text-anchor="middle" font-weight="600" font-family="var(--font-stack)" xml:space="preserve" >lamp</text><rect x="460.5" y="91" width="79" height="38" rx="19" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="2.2"/><text x="500" y="116" font-size="18" fill="var(--ink)" text-anchor="middle" font-weight="600" font-family="var(--font-stack)" xml:space="preserve" >house</text><rect x="361.0" y="366" width="68" height="38" rx="19" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="2.2"/><text x="395" y="391" font-size="18" fill="var(--ink)" text-anchor="middle" font-weight="600" font-family="var(--font-stack)" xml:space="preserve" >work</text><rect x="320.5" y="196" width="79" height="38" rx="19" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="2.2"/><text x="360" y="221" font-size="18" fill="var(--ink)" text-anchor="middle" font-weight="600" font-family="var(--font-stack)" xml:space="preserve" >music</text></svg></div><div class="hero-text"><p class="hero-kicker">Chapter 6</p><p class="hero-title">Text, lists, dictionaries and sets</p><p class="hero-lead">Choose the right container, and half of the work is done.</p><ul class="hero-meta"><li>For meeting 4</li><li>Reading and trying: about 2 hours</li><li>Needs: Chapters 1 to 4</li></ul><a class="hero-button" href="ch06_collections.ipynb" download>Download as Jupyter notebook</a></div></header><p>Read this list once, and look away: <em>bed, rest, awake, tired, dream, wake, snooze, blanket, doze, slumber</em>. Now write down the words you remember.</p>
+<p>Did you write <em>sleep</em>? Many people do. But it is not in the list. All words are connected to <em>sleep</em>, as in the picture above, and your memory fills in the missing one. In a famous study this happened about half of the time [1].</p>
+<p>To analyse such an experiment you need words, lists of words, scores per participant, and a way to compare two lists. Python has a container for each of them. At the end of this chapter you find the false memories with one minus sign.</p>
+<div class="box box-goals docutils container">
+<p class="box-title">After this chapter you can</p><ul class="simple">
+<li><p>take parts of a text or a list with positions and slices</p></li>
+<li><p>clean up messy text</p></li>
+<li><p>add, change, sort and copy the values of a list</p></li>
+<li><p>look things up by name in a dictionary, and count with it</p></li>
+<li><p>compare groups of things with sets</p></li>
+<li><p>choose the container that fits your data</p></li>
+</ul>
+</div>
+<section id="five-containers">
+<span id="61-five-containers"></span><h2>6.1 Five containers<a class="headerlink" href="#five-containers" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Container</p></th>
+<th class="head"><p>Looks like</p></th>
+<th class="head"><p>Use it for</p></th>
+<th class="head"><p>Can you change it?</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;bed&quot;</span></code></p></td>
+<td><p>text</p></td>
+<td><p>no</p></td>
+</tr>
+<tr class="row-odd"><td><p>list</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[512,</span> <span class="pre">478,</span> <span class="pre">455]</span></code></p></td>
+<td><p>many values in order</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-even"><td><p>tuple</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(&quot;P01&quot;,</span> <span class="pre">24,</span> <span class="pre">&quot;left&quot;)</span></code></p></td>
+<td><p>a few values that belong together</p></td>
+<td><p>no</p></td>
+</tr>
+<tr class="row-odd"><td><p>dictionary</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;P01&quot;:</span> <span class="pre">512,</span> <span class="pre">&quot;P02&quot;:</span> <span class="pre">478}</span></code></p></td>
+<td><p>looking things up by name</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-even"><td><p>set</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;bed&quot;,</span> <span class="pre">&quot;rest&quot;}</span></code></p></td>
+<td><p>different things, without order</p></td>
+<td><p>yes</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">len(...)</span></code> works for all five, and so does <code class="docutils literal notranslate"><span class="pre">in</span></code>:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>words = [<span class="t-s">"bed"</span>, <span class="t-s">"rest"</span>, <span class="t-s">"awake"</span>]
+<span class="t-b">print</span>(<span class="t-b">len</span>(words))
+<span class="t-b">print</span>(<span class="t-s">"rest"</span> <span class="t-rep">in</span> words)
+<span class="t-b">print</span>(<span class="t-s">"es"</span> <span class="t-rep">in</span> <span class="t-s">"rest"</span>)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>3
+True
+True
+</pre></div></div></section>
+<section id="positions-index-and-slice">
+<span id="62-positions-index-and-slice"></span><h2>6.2 Positions: index and slice<a class="headerlink" href="#positions-index-and-slice" title="Link to this heading">¶</a></h2>
+<p>Strings, lists and tuples have an order. Every value has a position, the <strong>index</strong>. Python starts counting at 0.</p>
+<figure class="drawing"><div class="drawing-in"><svg role="img" aria-label="A list with five words. From the front the positions are 0 to 4, from the back -5 to -1. The slice words[1:4] contains the words at positions 1, 2 and 3." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 208" width="700" height="208"><defs><marker id="indexing-i" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--ink-2)"/></marker><marker id="indexing-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--rep)"/></marker><marker id="indexing-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--cho)"/></marker></defs><rect x="150" y="58" width="104" height="52" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/><text x="202" y="91" font-size="18" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >"bed"</text><text x="202" y="44" font-size="17" fill="var(--rep)" text-anchor="middle" font-weight="700" font-family="var(--font-stack--monospace)" xml:space="preserve" >0</text><text x="202" y="136" font-size="17" fill="var(--ink-2)" text-anchor="middle" font-weight="600" font-family="var(--font-stack--monospace)" xml:space="preserve" >-5</text><rect x="254" y="58" width="104" height="52" fill="var(--cho-soft)" stroke="var(--cho)" stroke-width="2"/><text x="306" y="91" font-size="18" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >"rest"</text><text x="306" y="44" font-size="17" fill="var(--rep)" text-anchor="middle" font-weight="700" font-family="var(--font-stack--monospace)" xml:space="preserve" >1</text><text x="306" y="136" font-size="17" fill="var(--ink-2)" text-anchor="middle" font-weight="600" font-family="var(--font-stack--monospace)" xml:space="preserve" >-4</text><rect x="358" y="58" width="104" height="52" fill="var(--cho-soft)" stroke="var(--cho)" stroke-width="2"/><text x="410" y="91" font-size="18" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >"awake"</text><text x="410" y="44" font-size="17" fill="var(--rep)" text-anchor="middle" font-weight="700" font-family="var(--font-stack--monospace)" xml:space="preserve" >2</text><text x="410" y="136" font-size="17" fill="var(--ink-2)" text-anchor="middle" font-weight="600" font-family="var(--font-stack--monospace)" xml:space="preserve" >-3</text><rect x="462" y="58" width="104" height="52" fill="var(--cho-soft)" stroke="var(--cho)" stroke-width="2"/><text x="514" y="91" font-size="18" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >"tired"</text><text x="514" y="44" font-size="17" fill="var(--rep)" text-anchor="middle" font-weight="700" font-family="var(--font-stack--monospace)" xml:space="preserve" >3</text><text x="514" y="136" font-size="17" fill="var(--ink-2)" text-anchor="middle" font-weight="600" font-family="var(--font-stack--monospace)" xml:space="preserve" >-2</text><rect x="566" y="58" width="104" height="52" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/><text x="618" y="91" font-size="18" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >"dream"</text><text x="618" y="44" font-size="17" fill="var(--rep)" text-anchor="middle" font-weight="700" font-family="var(--font-stack--monospace)" xml:space="preserve" >4</text><text x="618" y="136" font-size="17" fill="var(--ink-2)" text-anchor="middle" font-weight="600" font-family="var(--font-stack--monospace)" xml:space="preserve" >-1</text><text x="136" y="44" font-size="15" fill="var(--rep)" text-anchor="end" font-weight="650" font-family="var(--font-stack)" xml:space="preserve" >from the front</text><text x="136" y="136" font-size="15" fill="var(--ink-2)" text-anchor="end" font-weight="600" font-family="var(--font-stack)" xml:space="preserve" >from the back</text><text x="136" y="91" font-size="18" fill="var(--ink)" text-anchor="end" font-weight="650" font-family="var(--font-stack--monospace)" xml:space="preserve" >words</text><path d="M256 160 V168 H564 V160" fill="none" stroke="var(--cho)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="410" y="194" font-size="16" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >words[1:4]  starts at 1, stops before 4</text></svg></div></figure><div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>words = [<span class="t-s">"bed"</span>, <span class="t-s">"rest"</span>, <span class="t-s">"awake"</span>, <span class="t-s">"tired"</span>, <span class="t-s">"dream"</span>]
+<span class="t-b">print</span>(words[<span class="t-n">0</span>])
+<span class="t-b">print</span>(words[-<span class="t-n">1</span>])
+<span class="t-b">print</span>(words[<span class="t-n">1</span>:<span class="t-n">4</span>])
+<span class="t-b">print</span>(words[:<span class="t-n">2</span>])
+<span class="t-b">print</span>(words[<span class="t-n">2</span>:])
+</code></pre></div><details class="reveal"><summary>Show the output</summary><div class="out"><span class="out-label">Output</span><pre>bed
+dream
+['rest', 'awake', 'tired']
+['bed', 'rest']
+['awake', 'tired', 'dream']
+</pre></div></details></div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">words[0]</span></code> is the first one, <code class="docutils literal notranslate"><span class="pre">words[-1]</span></code> the last one.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">words[1:4]</span></code> is a <strong>slice</strong>: from position 1 up to, but not including, position 4.</p></li>
+<li><p>Leave out the start or the end, and Python takes everything from the beginning or to the end.</p></li>
+</ul>
+<p>It works in exactly the same way for text:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>code = <span class="t-s">"P017_session2"</span>
+<span class="t-b">print</span>(code[<span class="t-n">0</span>])
+<span class="t-b">print</span>(code[<span class="t-n">1</span>:<span class="t-n">4</span>])
+<span class="t-b">print</span>(code[-<span class="t-n">1</span>])
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>P
+017
+2
+</pre></div></div><div class="quiz"><span class="kicker">Check yourself</span><p><code class="literal">rts = [512, 478, 455]</code>. What is <code class="literal">rts[3]</code>?</p><ul><li><button type="button" data-right="0"><span class="mark" aria-hidden="true"></span><span>455</span></button><p class="why" hidden>That is <code class="literal">rts[2]</code>, because counting starts at 0.</p></li><li><button type="button" data-right="0"><span class="mark" aria-hidden="true"></span><span>None</span></button><p class="why" hidden>Python does not give back "nothing" here. It stops.</p></li><li><button type="button" data-right="1"><span class="mark" aria-hidden="true"></span><span>An IndexError</span></button><p class="why" hidden>Right. The positions are 0, 1 and 2. There is no position 3.</p></li></ul><p class="sr" role="status"></p></div><div class="video"><a href="https://www.youtube.com/watch?v=S55yOHvUyGk" target="_blank" rel="noopener"><svg viewBox="0 0 48 34" aria-hidden="true"><rect width="48" height="34" rx="9"/><path d="M19 9.5 L32 17 L19 24.5 z"/></svg><span><span class="video-title">Using lists effectively in Python</span><span class="video-about">Video · Sebastiaan Mathôt · 23 minutes · YouTube</span></span></a><p>Positions, slices and other handy ways to work with lists.</p></div></section>
+<section id="tools-for-text">
+<span id="63-tools-for-text"></span><h2>6.3 Tools for text<a class="headerlink" href="#tools-for-text" title="Link to this heading">¶</a></h2>
+<p>A <strong>method</strong> is a function that belongs to a value. You write it after a point. Strings have about fifty of them. These are the ones you need most:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>What it does</p></th>
+<th class="head"><p>Example</p></th>
+<th class="head"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.lower()</span></code> <code class="docutils literal notranslate"><span class="pre">.upper()</span></code></p></td>
+<td><p>small letters, capitals</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;Yes&quot;.lower()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;yes&quot;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">.strip()</span></code></p></td>
+<td><p>removes spaces at both ends</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;</span> <span class="pre">P01</span> <span class="pre">&quot;.strip()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;P01&quot;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.replace(a,</span> <span class="pre">b)</span></code></p></td>
+<td><p>puts b in the place of a</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;6,5&quot;.replace(&quot;,&quot;,</span> <span class="pre">&quot;.&quot;)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;6.5&quot;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">.split(x)</span></code></p></td>
+<td><p>cuts the text into a list</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;a,b&quot;.split(&quot;,&quot;)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;a&quot;,</span> <span class="pre">&quot;b&quot;]</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">x.join(list)</span></code></p></td>
+<td><p>glues a list into one text</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;-&quot;.join([&quot;a&quot;,</span> <span class="pre">&quot;b&quot;])</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;a-b&quot;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">.isdigit()</span></code></p></td>
+<td><p>only digits?</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;017&quot;.isdigit()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.startswith(x)</span></code></p></td>
+<td><p>starts with x?</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;P01&quot;.startswith(&quot;P&quot;)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>People answer open questions in many ways. With two methods, all of these become the same:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-rep">for</span> answer <span class="t-rep">in</span> [<span class="t-s">"yes"</span>, <span class="t-s">"Yes"</span>, <span class="t-s">" YES"</span>, <span class="t-s">"yes "</span>]:
+    <span class="t-b">print</span>(<span class="t-b">repr</span>(answer), <span class="t-s">"becomes"</span>, <span class="t-b">repr</span>(answer.strip().lower()))
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>'yes' becomes 'yes'
+'Yes' becomes 'yes'
+' YES' becomes 'yes'
+'yes ' becomes 'yes'
+</pre></div></div><p>You can put methods after each other. Python works from left to right: first <code class="docutils literal notranslate"><span class="pre">strip</span></code>, then <code class="docutils literal notranslate"><span class="pre">lower</span></code>.</p>
+<div class="box box-watchout docutils container">
+<p class="box-title">A string never changes</p><p><code class="docutils literal notranslate"><span class="pre">answer.lower()</span></code> does not change <code class="docutils literal notranslate"><span class="pre">answer</span></code>. It gives you a <em>new</em> string. Keep it: <code class="docutils literal notranslate"><span class="pre">answer</span> <span class="pre">=</span> <span class="pre">answer.lower()</span></code>.</p>
+</div>
+<p>How often does someone use the word <em>I</em>? People with more depressive symptoms use it a little more often than others [2]. Counting it is easy, once you cut the text into words:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>diary = <span class="t-s">"I slept badly. I think it was the exam, or maybe it was me."</span>
+
+words = diary.lower().replace(<span class="t-s">"."</span>, <span class="t-s">""</span>).replace(<span class="t-s">","</span>, <span class="t-s">""</span>).split()
+<span class="t-b">print</span>(words[:<span class="t-n">5</span>])
+<span class="t-b">print</span>(words.count(<span class="t-s">"i"</span>), <span class="t-s">"of"</span>, <span class="t-b">len</span>(words), <span class="t-s">"words"</span>)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>['i', 'slept', 'badly', 'i', 'think']
+2 of 14 words
+</pre></div></div><p>Without anything between the brackets, <code class="docutils literal notranslate"><span class="pre">split()</span></code> cuts at every space.</p>
+</section>
+<section id="lists-many-values">
+<span id="64-lists-many-values"></span><h2>6.4 Lists: many values<a class="headerlink" href="#lists-many-values" title="Link to this heading">¶</a></h2>
+<p>You can change a list after you have made it:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>rts = [<span class="t-n">512</span>, <span class="t-n">478</span>, <span class="t-n">1903</span>]
+rts.append(<span class="t-n">455</span>)      <span class="t-c"># add at the end</span>
+rts[<span class="t-n">0</span>] = <span class="t-n">520</span>         <span class="t-c"># change one value</span>
+rts.remove(<span class="t-n">1903</span>)     <span class="t-c"># remove the first 1903</span>
+<span class="t-b">print</span>(rts)
+<span class="t-b">print</span>(<span class="t-b">min</span>(rts), <span class="t-b">max</span>(rts), <span class="t-b">sum</span>(rts) / <span class="t-b">len</span>(rts))
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>[520, 478, 455]
+455 520 484.3333333333333
+</pre></div></div><p>The most used pattern in all data analysis: <strong>start with an empty list, go through your data, and keep what you need.</strong></p>
+<figure class="trace" data-names="[&quot;rt&quot;, &quot;good&quot;]" data-steps="[{&quot;line&quot;: 1, &quot;text&quot;: &quot;`good` gets the value `[]`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;rt&quot;, &quot;&quot;, false], [&quot;good&quot;, &quot;[]&quot;, true]]}]}, {&quot;line&quot;: 2, &quot;text&quot;: &quot;The loop starts. The first value is `512`. Python puts it in `rt`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;rt&quot;, &quot;512&quot;, true], [&quot;good&quot;, &quot;[]&quot;, false]]}]}, {&quot;line&quot;: 3, &quot;text&quot;: &quot;Is `rt &gt;= 150`? `512 &gt;= 150` is **True**. Python runs the indented lines.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;rt&quot;, &quot;512&quot;, false], [&quot;good&quot;, &quot;[]&quot;, false]]}]}, {&quot;line&quot;: 4, &quot;text&quot;: &quot;`good` is now `[512]`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;rt&quot;, &quot;512&quot;, false], [&quot;good&quot;, &quot;[512]&quot;, true]]}]}, {&quot;line&quot;: 2, &quot;text&quot;: &quot;Back to the top. The next value is `90`. Python puts it in `rt`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;rt&quot;, &quot;90&quot;, true], [&quot;good&quot;, &quot;[512]&quot;, false]]}]}, {&quot;line&quot;: 3, &quot;text&quot;: &quot;Is `rt &gt;= 150`? `90 &gt;= 150` is **False**. Python skips the indented lines.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;rt&quot;, &quot;90&quot;, false], [&quot;good&quot;, &quot;[512]&quot;, false]]}]}, {&quot;line&quot;: 2, &quot;text&quot;: &quot;Back to the top. The next value is `478`. Python puts it in `rt`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;rt&quot;, &quot;478&quot;, true], [&quot;good&quot;, &quot;[512]&quot;, false]]}]}, {&quot;line&quot;: 3, &quot;text&quot;: &quot;Is `rt &gt;= 150`? `478 &gt;= 150` is **True**. Python runs the indented lines.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;rt&quot;, &quot;478&quot;, false], [&quot;good&quot;, &quot;[512]&quot;, false]]}]}, {&quot;line&quot;: 4, &quot;text&quot;: &quot;`good` is now `[512, 478]`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;rt&quot;, &quot;478&quot;, false], [&quot;good&quot;, &quot;[512, 478]&quot;, true]]}]}, {&quot;line&quot;: 2, &quot;text&quot;: &quot;There are no values left. The loop is finished.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;rt&quot;, &quot;478&quot;, false], [&quot;good&quot;, &quot;[512, 478]&quot;, false]]}]}, {&quot;line&quot;: 5, &quot;text&quot;: &quot;Python prints: `[512, 478]`&quot;, &quot;out&quot;: &quot;[512, 478]\n&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;rt&quot;, &quot;478&quot;, false], [&quot;good&quot;, &quot;[512, 478]&quot;, false]]}]}]"><figcaption><span class="trace-title">Keep the valid trials</span><span class="trace-count"></span></figcaption><div class="trace-main"><pre class="hl trace-code" tabindex="0"><code><span class="ln" data-l="1">good = []
+</span><span class="ln" data-l="2"><span class="t-rep">for</span> rt <span class="t-rep">in</span> [<span class="t-n">512</span>, <span class="t-n">90</span>, <span class="t-n">478</span>]:
+</span><span class="ln" data-l="3">    <span class="t-cho">if</span> rt &gt;= <span class="t-n">150</span>:
+</span><span class="ln" data-l="4">        good.append(rt)
+</span><span class="ln" data-l="5"><span class="t-b">print</span>(good)
+</span></code></pre><div class="trace-state"><p class="trace-text" aria-live="polite"></p><div class="trace-vars"></div><div class="trace-out"><span class="out-label">Output</span><pre></pre></div></div></div><div class="trace-bar"></div><details class="trace-table"><summary>All steps in one table</summary><div class="table-wrap"><table><thead><tr><th>Step</th><th>Line</th><th>What happens</th><th><code class="literal">rt</code></th><th><code class="literal">good</code></th></tr></thead><tbody><tr><td>1</td><td>1</td><td><code class="literal">good</code> gets the value <code class="literal">[]</code>.</td><td></td><td>[]</td></tr><tr><td>2</td><td>2</td><td>The loop starts. The first value is <code class="literal">512</code>. Python puts it in <code class="literal">rt</code>.</td><td>512</td><td>[]</td></tr><tr><td>3</td><td>3</td><td>Is <code class="literal">rt &gt;= 150</code>? <code class="literal">512 &gt;= 150</code> is <strong>True</strong>. Python runs the indented lines.</td><td>512</td><td>[]</td></tr><tr><td>4</td><td>4</td><td><code class="literal">good</code> is now <code class="literal">[512]</code>.</td><td>512</td><td>[512]</td></tr><tr><td>5</td><td>2</td><td>Back to the top. The next value is <code class="literal">90</code>. Python puts it in <code class="literal">rt</code>.</td><td>90</td><td>[512]</td></tr><tr><td>6</td><td>3</td><td>Is <code class="literal">rt &gt;= 150</code>? <code class="literal">90 &gt;= 150</code> is <strong>False</strong>. Python skips the indented lines.</td><td>90</td><td>[512]</td></tr><tr><td>7</td><td>2</td><td>Back to the top. The next value is <code class="literal">478</code>. Python puts it in <code class="literal">rt</code>.</td><td>478</td><td>[512]</td></tr><tr><td>8</td><td>3</td><td>Is <code class="literal">rt &gt;= 150</code>? <code class="literal">478 &gt;= 150</code> is <strong>True</strong>. Python runs the indented lines.</td><td>478</td><td>[512]</td></tr><tr><td>9</td><td>4</td><td><code class="literal">good</code> is now <code class="literal">[512, 478]</code>.</td><td>478</td><td>[512, 478]</td></tr><tr><td>10</td><td>2</td><td>There are no values left. The loop is finished.</td><td>478</td><td>[512, 478]</td></tr><tr><td>11</td><td>5</td><td>Python prints: <code class="literal">[512, 478]</code></td><td>478</td><td>[512, 478]</td></tr></tbody></table></div></details></figure><p>There are two ways to sort. <code class="docutils literal notranslate"><span class="pre">sorted(rts)</span></code> gives back a <em>new</em> list. <code class="docutils literal notranslate"><span class="pre">rts.sort()</span></code> changes the list itself, and gives back nothing:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>rts = [<span class="t-n">512</span>, <span class="t-n">478</span>, <span class="t-n">455</span>]
+<span class="t-b">print</span>(<span class="t-b">sorted</span>(rts))
+<span class="t-b">print</span>(rts)
+rts.sort(reverse=<span class="t-k">True</span>)
+<span class="t-b">print</span>(rts)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>[455, 478, 512]
+[512, 478, 455]
+[512, 478, 455]
+</pre></div></div><div class="quiz"><span class="kicker">Check yourself</span><p>What is wrong with <code class="literal">rts = rts.sort()</code>?</p><ul><li><button type="button" data-right="0"><span class="mark" aria-hidden="true"></span><span>Nothing</span></button><p class="why" hidden>Try it. After this line, <code class="literal">rts</code> is <code class="literal">None</code>.</p></li><li><button type="button" data-right="1"><span class="mark" aria-hidden="true"></span><span>You lose your list</span></button><p class="why" hidden>Right. <code class="literal">sort</code> changes the list and gives back <code class="literal">None</code>. Then you call that <code class="literal">None</code> <code class="literal">rts</code>.</p></li><li><button type="button" data-right="0"><span class="mark" aria-hidden="true"></span><span>You must write <code class="literal">sort(rts)</code></span></button><p class="why" hidden>There is no function <code class="literal">sort</code>. There is <code class="literal">sorted(rts)</code>, and there is the method <code class="literal">rts.sort()</code>.</p></li></ul><p class="sr" role="status"></p></div></section>
+<section id="two-names-for-one-list">
+<span id="65-two-names-for-one-list"></span><h2>6.5 Two names for one list<a class="headerlink" href="#two-names-for-one-list" title="Link to this heading">¶</a></h2>
+<p>Here is a mistake that everyone makes once. You want to clean your data, but keep the original. So you make a copy. Or do you?</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>scores = [<span class="t-n">3</span>, <span class="t-n">5</span>, <span class="t-n">99</span>]
+clean = scores
+clean.remove(<span class="t-n">99</span>)
+<span class="t-b">print</span>(<span class="t-s">"clean: "</span>, clean)
+<span class="t-b">print</span>(<span class="t-s">"scores:"</span>, scores)
+</code></pre></div><details class="reveal"><summary>Show the output</summary><div class="out"><span class="out-label">Output</span><pre>clean:  [3, 5]
+scores: [3, 5]
+</pre></div></details></div><p>The original has changed too! <code class="docutils literal notranslate"><span class="pre">clean</span> <span class="pre">=</span> <span class="pre">scores</span></code> does not copy anything. It gives the same list a second name. If you want a real copy, ask for one:</p>
+<figure class="drawing"><div class="drawing-in"><svg role="img" aria-label="On the left, clean = scores: two name tags point to one list. On the right, clean = scores.copy(): two name tags point to two lists." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 188" width="730" height="188"><defs><marker id="alias-i" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--ink-2)"/></marker><marker id="alias-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--rep)"/></marker><marker id="alias-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--cho)"/></marker></defs><text x="30" y="26" font-size="17" fill="var(--ink)" text-anchor="start" font-weight="650" font-family="var(--font-stack--monospace)" xml:space="preserve" >clean = scores</text><text x="30" y="48" font-size="15" fill="var(--ink-2)" text-anchor="start" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >two names, one list</text><path d="M37 68 h96 l20 20 l-20 20 h-96 a7 7 0 0 1 -7 -7 v-26 a7 7 0 0 1 7 -7 z" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="2"/><text x="87" y="94" font-size="16" fill="var(--rep)" text-anchor="middle" font-weight="700" font-family="var(--font-stack--monospace)" xml:space="preserve" >scores</text><path d="M37 128 h96 l20 20 l-20 20 h-96 a7 7 0 0 1 -7 -7 v-26 a7 7 0 0 1 7 -7 z" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="2"/><text x="87" y="154" font-size="16" fill="var(--rep)" text-anchor="middle" font-weight="700" font-family="var(--font-stack--monospace)" xml:space="preserve" >clean</text><rect x="212" y="94" width="116" height="46" rx="10" fill="var(--cho-soft)" stroke="var(--cho)" stroke-width="1.8"/><text x="270.0" y="122.6" font-size="16" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >[3, 5, 99]</text><path d="M156 88 C184 90 190 104 208 112" fill="none" stroke="var(--ink-2)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#alias-i)"/><path d="M156 148 C184 146 190 132 208 123" fill="none" stroke="var(--ink-2)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#alias-i)"/><text x="400" y="26" font-size="17" fill="var(--ink)" text-anchor="start" font-weight="650" font-family="var(--font-stack--monospace)" xml:space="preserve" >clean = scores.copy()</text><text x="400" y="48" font-size="15" fill="var(--ink-2)" text-anchor="start" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >two names, two lists</text><path d="M407 68 h96 l20 20 l-20 20 h-96 a7 7 0 0 1 -7 -7 v-26 a7 7 0 0 1 7 -7 z" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="2"/><text x="457" y="94" font-size="16" fill="var(--rep)" text-anchor="middle" font-weight="700" font-family="var(--font-stack--monospace)" xml:space="preserve" >scores</text><path d="M407 128 h96 l20 20 l-20 20 h-96 a7 7 0 0 1 -7 -7 v-26 a7 7 0 0 1 7 -7 z" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="2"/><text x="457" y="154" font-size="16" fill="var(--rep)" text-anchor="middle" font-weight="700" font-family="var(--font-stack--monospace)" xml:space="preserve" >clean</text><rect x="582" y="65" width="116" height="46" rx="10" fill="var(--cho-soft)" stroke="var(--cho)" stroke-width="1.8"/><text x="640.0" y="93.6" font-size="16" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >[3, 5, 99]</text><rect x="582" y="125" width="116" height="46" rx="10" fill="var(--cho-soft)" stroke="var(--cho)" stroke-width="1.8"/><text x="640.0" y="153.6" font-size="16" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >[3, 5, 99]</text><path d="M526 88 H578" fill="none" stroke="var(--ink-2)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#alias-i)"/><path d="M526 148 H578" fill="none" stroke="var(--ink-2)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#alias-i)"/></svg></div></figure><div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>scores = [<span class="t-n">3</span>, <span class="t-n">5</span>, <span class="t-n">99</span>]
+clean = scores.copy()
+clean.remove(<span class="t-n">99</span>)
+<span class="t-b">print</span>(<span class="t-s">"clean: "</span>, clean)
+<span class="t-b">print</span>(<span class="t-s">"scores:"</span>, scores)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>clean:  [3, 5]
+scores: [3, 5, 99]
+</pre></div></div><p>This also happens with functions. If a function changes a list that it got, the list outside changes too. So let your functions make a <em>new</em> list and return it, like <code class="docutils literal notranslate"><span class="pre">good</span></code> in the last section.</p>
+</section>
+<section id="tuples-small-packages">
+<span id="66-tuples-small-packages"></span><h2>6.6 Tuples: small packages<a class="headerlink" href="#tuples-small-packages" title="Link to this heading">¶</a></h2>
+<p>A <strong>tuple</strong> is a small package of values that belong together, such as a word and its colour, or a participant and a score. You write it with round brackets, and you cannot change it.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>trial = (<span class="t-s">"red"</span>, <span class="t-s">"green"</span>, <span class="t-n">634</span>)
+word, ink, rt = trial
+<span class="t-b">print</span>(<span class="t-s">f"The word {word} in {ink} ink took {rt} ms."</span>)
+
+trials = [(<span class="t-s">"red"</span>, <span class="t-s">"green"</span>, <span class="t-n">634</span>), (<span class="t-s">"blue"</span>, <span class="t-s">"blue"</span>, <span class="t-n">498</span>)]
+<span class="t-rep">for</span> word, ink, rt <span class="t-rep">in</span> trials:
+    <span class="t-cho">if</span> word == ink:
+        <span class="t-b">print</span>(word, <span class="t-s">"is congruent:"</span>, rt, <span class="t-s">"ms"</span>)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>The word red in green ink took 634 ms.
+blue is congruent: 498 ms
+</pre></div></div><p>In the second line Python <strong>unpacks</strong> the tuple: three names for three values. You already saw this in Chapter 3, with pairs.</p>
+</section>
+<section id="dictionaries-look-it-up">
+<span id="67-dictionaries-look-it-up"></span><h2>6.7 Dictionaries: look it up<a class="headerlink" href="#dictionaries-look-it-up" title="Link to this heading">¶</a></h2>
+<p>Which score did Noor have? With two lists you have to search for her position first. A <strong>dictionary</strong> finds it directly.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>scores = {<span class="t-s">"Mila"</span>: <span class="t-n">18</span>, <span class="t-s">"Noor"</span>: <span class="t-n">27</span>, <span class="t-s">"Daan"</span>: <span class="t-n">9</span>}
+<span class="t-b">print</span>(scores[<span class="t-s">"Noor"</span>])
+
+scores[<span class="t-s">"Sem"</span>] = <span class="t-n">14</span>      <span class="t-c"># add</span>
+scores[<span class="t-s">"Daan"</span>] = <span class="t-n">11</span>     <span class="t-c"># change</span>
+<span class="t-b">print</span>(scores)
+<span class="t-b">print</span>(<span class="t-b">len</span>(scores), <span class="t-s">"participants"</span>)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>27
+{'Mila': 18, 'Noor': 27, 'Daan': 11, 'Sem': 14}
+4 participants
+</pre></div></div><p>A dictionary contains pairs: a <strong>key</strong> and a <strong>value</strong>, with a colon between them. You look things up by key, like a word in a real dictionary. Every key can be there only once.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>scores = {<span class="t-s">"Mila"</span>: <span class="t-n">18</span>, <span class="t-s">"Noor"</span>: <span class="t-n">27</span>}
+<span class="t-b">print</span>(scores[<span class="t-s">"Lars"</span>])
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre><span class="out-error">KeyError: 'Lars'</span></pre></div></div><p>If you are not sure that a key exists, use <code class="docutils literal notranslate"><span class="pre">in</span></code> or <code class="docutils literal notranslate"><span class="pre">.get</span></code>:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>scores = {<span class="t-s">"Mila"</span>: <span class="t-n">18</span>, <span class="t-s">"Noor"</span>: <span class="t-n">27</span>}
+<span class="t-b">print</span>(<span class="t-s">"Lars"</span> <span class="t-rep">in</span> scores)
+<span class="t-b">print</span>(scores.get(<span class="t-s">"Lars"</span>))
+<span class="t-b">print</span>(scores.get(<span class="t-s">"Lars"</span>, <span class="t-s">"no score"</span>))
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>False
+None
+no score
+</pre></div></div><p><code class="docutils literal notranslate"><span class="pre">.get</span></code> gives back <code class="docutils literal notranslate"><span class="pre">None</span></code>, or the value that you choose, when the key is not there.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">.items()</span></code> you go through all pairs:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>scores = {<span class="t-s">"Mila"</span>: <span class="t-n">18</span>, <span class="t-s">"Noor"</span>: <span class="t-n">27</span>, <span class="t-s">"Daan"</span>: <span class="t-n">9</span>}
+<span class="t-rep">for</span> name, score <span class="t-rep">in</span> scores.items():
+    <span class="t-b">print</span>(<span class="t-s">f"{name:6}{score:3}"</span>)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>Mila   18
+Noor   27
+Daan    9
+</pre></div></div><p>A dictionary remembers the order in which you added things.</p>
+<section id="count-with-a-dictionary">
+<h3>Count with a dictionary<a class="headerlink" href="#count-with-a-dictionary" title="Link to this heading">¶</a></h3>
+<p>How often did each answer occur? This pattern is worth knowing by heart:</p>
+<figure class="trace" data-names="[&quot;answer&quot;, &quot;counts&quot;]" data-steps="[{&quot;line&quot;: 1, &quot;text&quot;: &quot;`answers` gets the value `[&#x27;yes&#x27;, &#x27;no&#x27;, &#x27;yes&#x27;]`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;answer&quot;, &quot;&quot;, false], [&quot;counts&quot;, &quot;&quot;, false]]}]}, {&quot;line&quot;: 3, &quot;text&quot;: &quot;`counts` gets the value `{}`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;answer&quot;, &quot;&quot;, false], [&quot;counts&quot;, &quot;{}&quot;, true]]}]}, {&quot;line&quot;: 4, &quot;text&quot;: &quot;The loop starts. The first value is `&#x27;yes&#x27;`. Python puts it in `answer`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;answer&quot;, &quot;&#x27;yes&#x27;&quot;, true], [&quot;counts&quot;, &quot;{}&quot;, false]]}]}, {&quot;line&quot;: 5, &quot;text&quot;: &quot;`counts` is now `{&#x27;yes&#x27;: 1}`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;answer&quot;, &quot;&#x27;yes&#x27;&quot;, false], [&quot;counts&quot;, &quot;{&#x27;yes&#x27;: 1}&quot;, true]]}]}, {&quot;line&quot;: 4, &quot;text&quot;: &quot;Back to the top. The next value is `&#x27;no&#x27;`. Python puts it in `answer`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;answer&quot;, &quot;&#x27;no&#x27;&quot;, true], [&quot;counts&quot;, &quot;{&#x27;yes&#x27;: 1}&quot;, false]]}]}, {&quot;line&quot;: 5, &quot;text&quot;: &quot;`counts` is now `{&#x27;yes&#x27;: 1, &#x27;no&#x27;: 1}`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;answer&quot;, &quot;&#x27;no&#x27;&quot;, false], [&quot;counts&quot;, &quot;{&#x27;yes&#x27;: 1, &#x27;no&#x27;: 1}&quot;, true]]}]}, {&quot;line&quot;: 4, &quot;text&quot;: &quot;Back to the top. The next value is `&#x27;yes&#x27;`. Python puts it in `answer`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;answer&quot;, &quot;&#x27;yes&#x27;&quot;, true], [&quot;counts&quot;, &quot;{&#x27;yes&#x27;: 1, &#x27;no&#x27;: 1}&quot;, false]]}]}, {&quot;line&quot;: 5, &quot;text&quot;: &quot;`counts` is now `{&#x27;yes&#x27;: 2, &#x27;no&#x27;: 1}`.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;answer&quot;, &quot;&#x27;yes&#x27;&quot;, false], [&quot;counts&quot;, &quot;{&#x27;yes&#x27;: 2, &#x27;no&#x27;: 1}&quot;, true]]}]}, {&quot;line&quot;: 4, &quot;text&quot;: &quot;There are no values left. The loop is finished.&quot;, &quot;out&quot;: &quot;&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;answer&quot;, &quot;&#x27;yes&#x27;&quot;, false], [&quot;counts&quot;, &quot;{&#x27;yes&#x27;: 2, &#x27;no&#x27;: 1}&quot;, false]]}]}, {&quot;line&quot;: 6, &quot;text&quot;: &quot;Python prints: `{&#x27;yes&#x27;: 2, &#x27;no&#x27;: 1}`&quot;, &quot;out&quot;: &quot;{&#x27;yes&#x27;: 2, &#x27;no&#x27;: 1}\n&quot;, &quot;frames&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;vars&quot;: [[&quot;answer&quot;, &quot;&#x27;yes&#x27;&quot;, false], [&quot;counts&quot;, &quot;{&#x27;yes&#x27;: 2, &#x27;no&#x27;: 1}&quot;, false]]}]}]"><figcaption><span class="trace-title">One counter per answer</span><span class="trace-count"></span></figcaption><div class="trace-main"><pre class="hl trace-code" tabindex="0"><code><span class="ln" data-l="1">answers = [<span class="t-s">"yes"</span>, <span class="t-s">"no"</span>, <span class="t-s">"yes"</span>]
+</span><span class="ln" data-l="2"> 
+</span><span class="ln" data-l="3">counts = {}
+</span><span class="ln" data-l="4"><span class="t-rep">for</span> answer <span class="t-rep">in</span> answers:
+</span><span class="ln" data-l="5">    counts[answer] = counts.get(answer, <span class="t-n">0</span>) + <span class="t-n">1</span>
+</span><span class="ln" data-l="6"><span class="t-b">print</span>(counts)
+</span></code></pre><div class="trace-state"><p class="trace-text" aria-live="polite"></p><div class="trace-vars"></div><div class="trace-out"><span class="out-label">Output</span><pre></pre></div></div></div><div class="trace-bar"></div><details class="trace-table"><summary>All steps in one table</summary><div class="table-wrap"><table><thead><tr><th>Step</th><th>Line</th><th>What happens</th><th><code class="literal">answer</code></th><th><code class="literal">counts</code></th></tr></thead><tbody><tr><td>1</td><td>1</td><td><code class="literal">answers</code> gets the value <code class="literal">['yes', 'no', 'yes']</code>.</td><td></td><td></td></tr><tr><td>2</td><td>3</td><td><code class="literal">counts</code> gets the value <code class="literal">{}</code>.</td><td></td><td>{}</td></tr><tr><td>3</td><td>4</td><td>The loop starts. The first value is <code class="literal">'yes'</code>. Python puts it in <code class="literal">answer</code>.</td><td>'yes'</td><td>{}</td></tr><tr><td>4</td><td>5</td><td><code class="literal">counts</code> is now <code class="literal">{'yes': 1}</code>.</td><td>'yes'</td><td>{'yes': 1}</td></tr><tr><td>5</td><td>4</td><td>Back to the top. The next value is <code class="literal">'no'</code>. Python puts it in <code class="literal">answer</code>.</td><td>'no'</td><td>{'yes': 1}</td></tr><tr><td>6</td><td>5</td><td><code class="literal">counts</code> is now <code class="literal">{'yes': 1, 'no': 1}</code>.</td><td>'no'</td><td>{'yes': 1, 'no': 1}</td></tr><tr><td>7</td><td>4</td><td>Back to the top. The next value is <code class="literal">'yes'</code>. Python puts it in <code class="literal">answer</code>.</td><td>'yes'</td><td>{'yes': 1, 'no': 1}</td></tr><tr><td>8</td><td>5</td><td><code class="literal">counts</code> is now <code class="literal">{'yes': 2, 'no': 1}</code>.</td><td>'yes'</td><td>{'yes': 2, 'no': 1}</td></tr><tr><td>9</td><td>4</td><td>There are no values left. The loop is finished.</td><td>'yes'</td><td>{'yes': 2, 'no': 1}</td></tr><tr><td>10</td><td>6</td><td>Python prints: <code class="literal">{'yes': 2, 'no': 1}</code></td><td>'yes'</td><td>{'yes': 2, 'no': 1}</td></tr></tbody></table></div></details></figure><p>Read the middle line from the right to the left. <em>Get the old count, or 0 if there is none yet. Add 1. Store it.</em></p>
+<div class="video"><a href="https://www.youtube.com/watch?v=VBokjWj_cEA&t=580s" target="_blank" rel="noopener"><svg viewBox="0 0 48 34" aria-hidden="true"><rect width="48" height="34" rx="9"/><path d="M19 9.5 L32 17 L19 24.5 z"/></svg><span><span class="video-title">7 Simple Tricks to Write Better Python Code</span><span class="video-about">Video · Sebastiaan Mathôt · starts at 9:40 · YouTube</span></span></a><p><span class="badge badge-star" title="Intermediate and Advanced">★</span> Three minutes about <code class="literal">.get</code> and what to do when a key is not there yet.</p></div></section>
+</section>
+<section id="real-data-containers-in-containers">
+<span id="68-real-data-containers-in-containers"></span><h2>6.8 Real data: containers in containers<a class="headerlink" href="#real-data-containers-in-containers" title="Link to this heading">¶</a></h2>
+<p>A data file becomes a <em>list of dictionaries</em>: one dictionary for every line. The keys are the names of the columns. The data in the meetings of this course have exactly this form.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>rows = [
+    {<span class="t-s">"id"</span>: <span class="t-s">"P01"</span>, <span class="t-s">"group"</span>: <span class="t-s">"control"</span>, <span class="t-s">"stress"</span>: <span class="t-s">"62"</span>},
+    {<span class="t-s">"id"</span>: <span class="t-s">"P02"</span>, <span class="t-s">"group"</span>: <span class="t-s">"breathing"</span>, <span class="t-s">"stress"</span>: <span class="t-s">"48"</span>},
+    {<span class="t-s">"id"</span>: <span class="t-s">"P03"</span>, <span class="t-s">"group"</span>: <span class="t-s">"control"</span>, <span class="t-s">"stress"</span>: <span class="t-s">""</span>},
+    {<span class="t-s">"id"</span>: <span class="t-s">"P04"</span>, <span class="t-s">"group"</span>: <span class="t-s">"breathing"</span>, <span class="t-s">"stress"</span>: <span class="t-s">"55"</span>},
+]
+
+<span class="t-b">print</span>(rows[<span class="t-n">0</span>][<span class="t-s">"stress"</span>])
+
+total = <span class="t-n">0</span>
+count = <span class="t-n">0</span>
+<span class="t-rep">for</span> row <span class="t-rep">in</span> rows:
+    <span class="t-cho">if</span> row[<span class="t-s">"stress"</span>] != <span class="t-s">""</span>:
+        total += <span class="t-b">float</span>(row[<span class="t-s">"stress"</span>])
+        count += <span class="t-n">1</span>
+<span class="t-b">print</span>(<span class="t-s">f"Mean: {total / count} (n = {count})"</span>)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>62
+Mean: 55.0 (n = 3)
+</pre></div></div><p>Read <code class="docutils literal notranslate"><span class="pre">rows[0][&quot;stress&quot;]</span></code> from left to right: the first row, and from that row the value of <code class="docutils literal notranslate"><span class="pre">stress</span></code>. Note that all values are text, and that one is empty. Real data are like that.</p>
+<p>Do you want to find participants by their code? Then make a <em>dictionary of dictionaries</em>:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>people = {
+    <span class="t-s">"P01"</span>: {<span class="t-s">"age"</span>: <span class="t-n">21</span>, <span class="t-s">"scores"</span>: [<span class="t-n">3</span>, <span class="t-n">5</span>, <span class="t-n">4</span>]},
+    <span class="t-s">"P02"</span>: {<span class="t-s">"age"</span>: <span class="t-n">24</span>, <span class="t-s">"scores"</span>: [<span class="t-n">2</span>, <span class="t-n">2</span>, <span class="t-n">3</span>]},
+}
+<span class="t-b">print</span>(people[<span class="t-s">"P02"</span>][<span class="t-s">"age"</span>])
+<span class="t-b">print</span>(people[<span class="t-s">"P01"</span>][<span class="t-s">"scores"</span>][-<span class="t-n">1</span>])
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>24
+4
+</pre></div></div></section>
+<section id="sets-which-ones-are-different">
+<span id="69-sets-which-ones-are-different"></span><h2>6.9 Sets: which ones are different?<a class="headerlink" href="#sets-which-ones-are-different" title="Link to this heading">¶</a></h2>
+<p>A <strong>set</strong> is a bag of different things. Nothing is in it twice, and there is no order. <code class="docutils literal notranslate"><span class="pre">set(...)</span></code> makes one from a list, and that is the quickest way to see which values occur in your data:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>sex = [<span class="t-s">"F"</span>, <span class="t-s">"f"</span>, <span class="t-s">"M"</span>, <span class="t-s">"female"</span>, <span class="t-s">"F"</span>, <span class="t-s">"M"</span>, <span class="t-s">"f"</span>]
+<span class="t-b">print</span>(<span class="t-b">sorted</span>(<span class="t-b">set</span>(sex)))
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>['F', 'M', 'f', 'female']
+</pre></div></div><p>Four ways to write two categories. Time to clean up.</p>
+<p>Sets can be compared. Here is the memory experiment of the beginning:</p>
+<figure class="drawing"><div class="drawing-in"><svg role="img" aria-label="Two circles that overlap. Presented: awake, snooze, drowsy only there, forgotten. In both: bed, rest, tired, remembered. Recalled only: sleep, a false memory." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 298" width="830" height="298"><defs><marker id="sets_words-i" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--ink-2)"/></marker><marker id="sets_words-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--rep)"/></marker><marker id="sets_words-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--cho)"/></marker></defs><g transform="translate(62 0)"><circle cx="250" cy="130" r="112" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="2.4"/><circle cx="410" cy="130" r="112" fill="var(--cho-soft)" stroke="var(--cho)" stroke-width="2.4" style="mix-blend-mode:multiply"/><circle cx="250" cy="130" r="112" fill="none" stroke="var(--rep)" stroke-width="2.4"/><text x="130" y="34" font-size="17" fill="var(--rep)" text-anchor="end" font-weight="700" font-family="var(--font-stack--monospace)" xml:space="preserve" >presented</text><text x="530" y="34" font-size="17" fill="var(--cho)" text-anchor="start" font-weight="700" font-family="var(--font-stack--monospace)" xml:space="preserve" >recalled</text><text x="202" y="106" font-size="17" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >awake</text><text x="202" y="136" font-size="17" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >snooze</text><text x="202" y="166" font-size="17" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >drowsy</text><text x="330" y="106" font-size="17" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >bed</text><text x="330" y="136" font-size="17" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >rest</text><text x="330" y="166" font-size="17" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >tired</text><text x="460" y="136" font-size="19" fill="var(--ink)" text-anchor="middle" font-weight="750" font-family="var(--font-stack)" xml:space="preserve" >sleep</text><text x="120" y="132" font-size="14.5" fill="var(--ink-2)" text-anchor="end" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >presented - recalled</text><text x="120" y="152" font-size="14.5" fill="var(--ink-2)" text-anchor="end" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >forgotten</text><text x="330" y="266" font-size="14.5" fill="var(--ink-2)" text-anchor="middle" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >presented &amp; recalled</text><text x="330" y="286" font-size="14.5" fill="var(--ink-2)" text-anchor="middle" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >remembered</text><text x="538" y="132" font-size="14.5" fill="var(--ink-2)" text-anchor="start" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >recalled - presented</text><text x="538" y="152" font-size="14.5" fill="var(--ink-2)" text-anchor="start" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >false memory</text></g></svg></div></figure><div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>presented = {<span class="t-s">"bed"</span>, <span class="t-s">"rest"</span>, <span class="t-s">"awake"</span>, <span class="t-s">"tired"</span>, <span class="t-s">"snooze"</span>, <span class="t-s">"drowsy"</span>}
+recalled = {<span class="t-s">"rest"</span>, <span class="t-s">"bed"</span>, <span class="t-s">"sleep"</span>, <span class="t-s">"tired"</span>}
+
+<span class="t-b">print</span>(<span class="t-s">"Remembered:  "</span>, <span class="t-b">sorted</span>(presented &amp; recalled))
+<span class="t-b">print</span>(<span class="t-s">"Forgotten:   "</span>, <span class="t-b">sorted</span>(presented - recalled))
+<span class="t-b">print</span>(<span class="t-s">"False memory:"</span>, <span class="t-b">sorted</span>(recalled - presented))
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>Remembered:   ['bed', 'rest', 'tired']
+Forgotten:    ['awake', 'drowsy', 'snooze']
+False memory: ['sleep']
+</pre></div></div><div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Write</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">&amp;</span> <span class="pre">b</span></code></p></td>
+<td><p>in both</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">|</span> <span class="pre">b</span></code></p></td>
+<td><p>in at least one of the two</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">-</span> <span class="pre">b</span></code></p></td>
+<td><p>in a, but not in b</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">^</span> <span class="pre">b</span></code></p></td>
+<td><p>in one of the two, but not in both</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>You will use this a lot: which participants are in the one file but not in the other?</p>
+<div class="box box-watchout docutils container">
+<p class="box-title">An empty set</p><p><code class="docutils literal notranslate"><span class="pre">{}</span></code> is an empty <em>dictionary</em>. For an empty set, write <code class="docutils literal notranslate"><span class="pre">set()</span></code>.</p>
+</div>
+</section>
+<section id="when-it-goes-wrong">
+<span id="610-when-it-goes-wrong"></span><h2>6.10 When it goes wrong<a class="headerlink" href="#when-it-goes-wrong" title="Link to this heading">¶</a></h2>
+<div class="errors"><div class="err"><div class="ed"><pre class="hl" tabindex="0"><code>words = [<span class="t-s">"bed"</span>, <span class="t-s">"rest"</span>]
+words[<span class="t-n">2</span>]
+</code></pre></div><p class="err-msg">IndexError: list index out of range</p><p><strong>What it means.</strong> There is no position 2. The positions are 0 and 1.</p><p><strong>What to do.</strong> The last position is <code class="literal">len(words) - 1</code>. Or use <code class="literal">words[-1]</code>.</p></div><div class="err"><div class="ed"><pre class="hl" tabindex="0"><code>scores = {<span class="t-s">"Mila"</span>: <span class="t-n">18</span>}
+scores[<span class="t-s">"mila"</span>]
+</code></pre></div><p class="err-msg">KeyError: 'mila'</p><p><strong>What it means.</strong> The key <code class="literal">"mila"</code> is not in the dictionary. Capitals matter.</p><p><strong>What to do.</strong> Print <code class="literal">scores.keys()</code> to see which keys there are. Look at them with <code class="literal">repr</code>.</p></div><div class="err"><div class="ed"><pre class="hl" tabindex="0"><code>code = <span class="t-s">"P01"</span>
+code[<span class="t-n">0</span>] = <span class="t-s">"S"</span>
+</code></pre></div><p class="err-msg">TypeError: 'str' object does not support item assignment</p><p><strong>What it means.</strong> You cannot change a string (or a tuple).</p><p><strong>What to do.</strong> Make a new one: <code class="literal">"S" + code[1:]</code>.</p></div><div class="err"><div class="ed"><pre class="hl" tabindex="0"><code>rts = [<span class="t-n">512</span>, <span class="t-n">478</span>]
+rts.add(<span class="t-n">455</span>)
+</code></pre></div><p class="err-msg">AttributeError: 'list' object has no attribute 'add'</p><p><strong>What it means.</strong> A list has no method <code class="literal">add</code>. That is for sets.</p><p><strong>What to do.</strong> For a list, use <code class="literal">append</code>.</p></div><div class="err"><div class="ed"><pre class="hl" tabindex="0"><code>row = {<span class="t-s">"stress"</span>: <span class="t-s">"62"</span>}
+row[<span class="t-s">"stress"</span>] / <span class="t-n">2</span>
+</code></pre></div><p class="err-msg">TypeError: unsupported operand type(s) for /: 'str' and 'int'</p><p><strong>What it means.</strong> The value is text, although it looks like a number.</p><p><strong>What to do.</strong> Convert it: <code class="literal">float(row["stress"])</code>.</p></div></div></section>
+<section id="shorter-comprehensions">
+<span id="611--shorter-comprehensions"></span><h2>6.11 <span class="badge badge-star" title="Intermediate and Advanced">★</span> Shorter: comprehensions<a class="headerlink" href="#shorter-comprehensions" title="Link to this heading">¶</a></h2>
+<p>You know this pattern: an empty list, a loop, <code class="docutils literal notranslate"><span class="pre">append</span></code>. Python has a short form for it, the <strong>list comprehension</strong>.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>rts = [<span class="t-n">512</span>, <span class="t-n">90</span>, <span class="t-n">478</span>, <span class="t-n">1903</span>]
+
+<span class="t-c"># the long way</span>
+good = []
+<span class="t-rep">for</span> rt <span class="t-rep">in</span> rts:
+    <span class="t-cho">if</span> rt &gt;= <span class="t-n">150</span>:
+        good.append(rt / <span class="t-n">1000</span>)
+
+<span class="t-c"># the short way</span>
+good = [rt / <span class="t-n">1000</span> <span class="t-rep">for</span> rt <span class="t-rep">in</span> rts <span class="t-cho">if</span> rt &gt;= <span class="t-n">150</span>]
+<span class="t-b">print</span>(good)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>[0.512, 0.478, 1.903]
+</pre></div></div><p>Read it as a sentence: <em>rt divided by 1000, for every rt in rts, if rt is at least 150</em>. The same form works for dictionaries and sets:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>names = [<span class="t-s">"Mila"</span>, <span class="t-s">"Noor"</span>, <span class="t-s">"Daan"</span>]
+scores = [<span class="t-n">18</span>, <span class="t-n">27</span>, <span class="t-n">9</span>]
+
+by_name = {name: score <span class="t-rep">for</span> name, score <span class="t-rep">in</span> <span class="t-b">zip</span>(names, scores)}
+<span class="t-b">print</span>(by_name)
+<span class="t-b">print</span>({score &gt;= <span class="t-n">14</span> <span class="t-rep">for</span> score <span class="t-rep">in</span> scores})
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>{'Mila': 18, 'Noor': 27, 'Daan': 9}
+{False, True}
+</pre></div></div><p>Use it for simple things. If you need more than one <code class="docutils literal notranslate"><span class="pre">if</span></code>, or if it does not fit on one line, a normal loop is easier to read.</p>
+<div class="video"><a href="https://www.youtube.com/watch?v=qYbyXy0VPNo" target="_blank" rel="noopener"><svg viewBox="0 0 48 34" aria-hidden="true"><rect width="48" height="34" rx="9"/><path d="M19 9.5 L32 17 L19 24.5 z"/></svg><span><span class="video-title">List comprehensions in Python [Python comprehensions #1]</span><span class="video-about">Video · Sebastiaan Mathôt · 18 minutes · YouTube</span></span></a><p><span class="badge badge-star" title="Intermediate and Advanced">★</span> List comprehensions, step by step. There are two more videos in this series: about <a href="https://www.youtube.com/watch?v=ILo3ImEMEWc">dictionaries</a> and about <a href="https://www.youtube.com/watch?v=uTUV2eONqSQ">sets</a>.</p></div></section>
+<section id="group-your-data">
+<span id="612--group-your-data"></span><h2>6.12 <span class="badge badge-star" title="Intermediate and Advanced">★</span> Group your data<a class="headerlink" href="#group-your-data" title="Link to this heading">¶</a></h2>
+<p>What is the mean score <em>per group</em>? Make a dictionary with a list for every group:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>rows = [(<span class="t-s">"control"</span>, <span class="t-n">62</span>), (<span class="t-s">"breathing"</span>, <span class="t-n">48</span>), (<span class="t-s">"control"</span>, <span class="t-n">70</span>),
+        (<span class="t-s">"breathing"</span>, <span class="t-n">55</span>), (<span class="t-s">"control"</span>, <span class="t-n">66</span>)]
+
+groups = {}
+<span class="t-rep">for</span> group, stress <span class="t-rep">in</span> rows:
+    <span class="t-cho">if</span> group <span class="t-k">not</span> <span class="t-rep">in</span> groups:
+        groups[group] = []
+    groups[group].append(stress)
+
+<span class="t-b">print</span>(groups)
+<span class="t-rep">for</span> group, values <span class="t-rep">in</span> groups.items():
+    <span class="t-b">print</span>(<span class="t-s">f"{group}: {sum(values) / len(values):.1f}"</span>)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>{'control': [62, 70, 66], 'breathing': [48, 55]}
+control: 66.0
+breathing: 51.5
+</pre></div></div><p>The <code class="docutils literal notranslate"><span class="pre">if</span></code> makes an empty list when a group appears for the first time. This works for any number of groups, and you do not have to know their names.</p>
+</section>
+<section id="more-tools-from-the-library">
+<span id="613--more-tools-from-the-library"></span><h2>6.13 <span class="badge badge-star2" title="Advanced">★★</span> More tools from the library<a class="headerlink" href="#more-tools-from-the-library" title="Link to this heading">¶</a></h2>
+<p>You are not the first person who wants to count or group. The module <code class="docutils literal notranslate"><span class="pre">collections</span></code> has tools for it:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">from</span> collections <span class="t-k">import</span> Counter, defaultdict
+
+answers = [<span class="t-s">"yes"</span>, <span class="t-s">"no"</span>, <span class="t-s">"yes"</span>, <span class="t-s">"maybe"</span>, <span class="t-s">"yes"</span>, <span class="t-s">"no"</span>]
+counts = Counter(answers)
+<span class="t-b">print</span>(counts.most_common(<span class="t-n">2</span>))
+
+groups = defaultdict(<span class="t-b">list</span>)     <span class="t-c"># a new key starts with an empty list</span>
+<span class="t-rep">for</span> group, stress <span class="t-rep">in</span> [(<span class="t-s">"control"</span>, <span class="t-n">62</span>), (<span class="t-s">"breathing"</span>, <span class="t-n">48</span>)]:
+    groups[group].append(stress)
+<span class="t-b">print</span>(<span class="t-b">dict</span>(groups))
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>[('yes', 3), ('no', 2)]
+{'control': [62], 'breathing': [48]}
+</pre></div></div><p><strong>Sort by anything.</strong> <code class="docutils literal notranslate"><span class="pre">key</span></code> gets a function that says what to compare. To sort by two things, let it give back a tuple:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>scores = {<span class="t-s">"Mila"</span>: <span class="t-n">18</span>, <span class="t-s">"Noor"</span>: <span class="t-n">27</span>, <span class="t-s">"Daan"</span>: <span class="t-n">9</span>, <span class="t-s">"Sem"</span>: <span class="t-n">18</span>}
+
+<span class="t-k">def</span> high_first(pair):
+    <span class="t-k">return</span> -pair[<span class="t-n">1</span>], pair[<span class="t-n">0</span>]     <span class="t-c"># the highest score, then the name</span>
+
+<span class="t-b">print</span>(<span class="t-b">sorted</span>(scores.items(), key=high_first))
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>[('Noor', 27), ('Mila', 18), ('Sem', 18), ('Daan', 9)]
+</pre></div></div><p><strong>Tuples can be keys.</strong> <code class="docutils literal notranslate"><span class="pre">values[(&quot;P01&quot;,</span> <span class="pre">&quot;baseline&quot;)]</span></code> is often simpler than a dictionary in a dictionary. A list cannot be a key, because it can change.</p>
+<p><strong>A copy is not always deep.</strong> <code class="docutils literal notranslate"><span class="pre">people.copy()</span></code> makes a new dictionary, but the lists inside it are still shared. <code class="docutils literal notranslate"><span class="pre">copy.deepcopy(people)</span></code> copies everything.</p>
+<div class="video"><a href="https://www.youtube.com/watch?v=SNTZpy0oDB8&t=1290s" target="_blank" rel="noopener"><svg viewBox="0 0 48 34" aria-hidden="true"><rect width="48" height="34" rx="9"/><path d="M19 9.5 L32 17 L19 24.5 z"/></svg><span><span class="video-title">7 More Tricks to Write Better Python Code</span><span class="video-about">Video · Sebastiaan Mathôt · starts at 21:30 · YouTube</span></span></a><p><span class="badge badge-star2" title="Advanced">★★</span> <code class="literal">defaultdict</code> and <code class="literal">Counter</code>.</p></div><div class="video"><a href="https://www.youtube.com/watch?v=EBlOpvOAbxc" target="_blank" rel="noopener"><svg viewBox="0 0 48 34" aria-hidden="true"><rect width="48" height="34" rx="9"/><path d="M19 9.5 L32 17 L19 24.5 z"/></svg><span><span class="video-title">Different ways to use objects and attributes in Python</span><span class="video-about">Video · Sebastiaan Mathôt · 21 minutes · YouTube</span></span></a><p><span class="badge badge-star2" title="Advanced">★★</span> When a dictionary per participant is not enough any more: tuples with names, and your own classes.</p></div></section>
+<section id="in-short">
+<span id="614-in-short"></span><h2>6.14 In short<a class="headerlink" href="#in-short" title="Link to this heading">¶</a></h2>
+<p>Which container? Ask these questions from top to bottom, and stop at the first yes:</p>
+<ol class="arabic simple">
+<li><p>Is it text? A <strong>string</strong>.</p></li>
+<li><p>Do you want to look things up by name? A <strong>dictionary</strong>.</p></li>
+<li><p>Do you only want to know which different things there are? A <strong>set</strong>.</p></li>
+<li><p>Is it a small package, always with the same parts? A <strong>tuple</strong>.</p></li>
+<li><p>Otherwise: a <strong>list</strong>.</p></li>
+</ol>
+<div class="patterns wide"><div class="pattern p-rep"><div><h4>Keep what you need</h4><p>An empty list, a loop, <code class="literal">append</code>.</p></div><pre class="hl"><code>good = []
+<span class="t-rep">for</span> rt <span class="t-rep">in</span> rts:
+    <span class="t-cho">if</span> rt &gt;= <span class="t-n">150</span>:
+        good.append(rt)</code></pre></div><div class="pattern p-rep"><div><h4>Count per category</h4><p><code class="literal">.get</code> with 0.</p></div><pre class="hl"><code>counts = {}
+<span class="t-rep">for</span> answer <span class="t-rep">in</span> answers:
+    counts[answer] = counts.get(answer, <span class="t-n">0</span>) + <span class="t-n">1</span></code></pre></div><div class="pattern p-rep"><div><h4>Group</h4><p>A list for every key.</p></div><pre class="hl"><code>groups = {}
+<span class="t-rep">for</span> group, value <span class="t-rep">in</span> rows:
+    <span class="t-cho">if</span> group <span class="t-k">not</span> <span class="t-rep">in</span> groups:
+        groups[group] = []
+    groups[group].append(value)</code></pre></div><div class="pattern p-any"><div><h4>Clean text</h4><p>Spaces and capitals.</p></div><pre class="hl"><code>answer = answer.strip().lower()</code></pre></div><div class="pattern p-any"><div><h4>Compare two groups</h4><p>With sets.</p></div><pre class="hl"><code>missing = <span class="t-b">set</span>(file_1) - <span class="t-b">set</span>(file_2)</code></pre></div></div><p><strong>Words to know</strong></p>
+<dl class="simple myst">
+<dt>Index</dt><dd><p>The position of a value. The first one is 0.</p>
+</dd>
+<dt>Slice</dt><dd><p>A part of a string or a list: <code class="docutils literal notranslate"><span class="pre">words[1:4]</span></code>.</p>
+</dd>
+<dt>Method</dt><dd><p>A function that belongs to a value: <code class="docutils literal notranslate"><span class="pre">word.upper()</span></code>.</p>
+</dd>
+<dt>List</dt><dd><p>Many values in order. You can change it.</p>
+</dd>
+<dt>Tuple</dt><dd><p>A small package that cannot change.</p>
+</dd>
+<dt>Dictionary</dt><dd><p>Pairs of a key and a value.</p>
+</dd>
+<dt>Set</dt><dd><p>Different things without order.</p>
+</dd>
+<dt>Mutable, immutable</dt><dd><p>Can change (list, dictionary, set); cannot change (string, tuple, number).</p>
+</dd>
+</dl>
+</section>
+<section id="exercises">
+<span id="615-exercises"></span><h2>6.15 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">¶</a></h2>
+<div class="exercise lv-core docutils container" id="ex-parts">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 6.1</span> <strong>Take it apart</strong></p><p>The name of a data file contains the participant, the task and the date. Take it apart with slices or with <code class="docutils literal notranslate"><span class="pre">split</span></code>.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code>filename = <span class="t-s">"P042_stroop_2027-02-12.csv"</span>
+
+participant =
+task =
+year =
+</code></pre></div></div><div class="check" hidden data-check="assert participant == &quot;P042&quot;, &quot;`participant` should be P042.&quot;
+assert task == &quot;stroop&quot;, &quot;`task` should be stroop.&quot;
+assert str(year) == &quot;2027&quot;, &quot;`year` should be 2027.&quot;"></div><details class="hint"><summary>Hint 1</summary><p><code class="docutils literal notranslate"><span class="pre">filename.split(&quot;_&quot;)</span></code> gives a list with three parts.</p>
+</details></div>
+<div class="exercise lv-core docutils container" id="ex-cleancodes">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 6.2</span> <strong>Clean the codes</strong></p><p>Make a new list <code class="docutils literal notranslate"><span class="pre">clean</span></code> in which every code has capitals and no spaces at the ends.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code>codes = [<span class="t-s">"P01"</span>, <span class="t-s">"p02"</span>, <span class="t-s">" P03"</span>, <span class="t-s">"p04 "</span>]
+</code></pre></div></div><div class="check" hidden data-check="assert clean == [&quot;P01&quot;, &quot;P02&quot;, &quot;P03&quot;, &quot;P04&quot;], &quot;Use `.strip()` and `.upper()` for every code.&quot;
+assert codes == [&quot;P01&quot;, &quot;p02&quot;, &quot; P03&quot;, &quot;p04 &quot;], &quot;Do not change the original list. Make a new one.&quot;"></div><details class="hint"><summary>Hint 1</summary><p>Start with <code class="docutils literal notranslate"><span class="pre">clean</span> <span class="pre">=</span> <span class="pre">[]</span></code>. Then go through the codes, and <code class="docutils literal notranslate"><span class="pre">append</span></code> the clean version.</p>
+</details></div>
+<div class="exercise lv-core docutils container" id="ex-rooms">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 6.3</span> <strong>Which rooms?</strong></p><p>Make a dictionary <code class="docutils literal notranslate"><span class="pre">rooms</span></code> in which Mila is in room 12, Noor in room 7 and Daan in room 9. Then Noor moves to room 12, and Sem arrives in room 3. Change the dictionary with two lines of code.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code>rooms =
+</code></pre></div></div><div class="check" hidden data-check="assert rooms == {&quot;Mila&quot;: 12, &quot;Noor&quot;: 12, &quot;Daan&quot;: 9, &quot;Sem&quot;: 3}, &quot;Look at the contents with `print(rooms)`.&quot;"></div></div>
+<div class="exercise lv-core docutils container" id="ex-countanswers">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 6.4</span> <strong>Count the answers</strong></p><p>How often was each key pressed? Make a dictionary <code class="docutils literal notranslate"><span class="pre">counts</span></code>.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code>keys = [<span class="t-s">"left"</span>, <span class="t-s">"right"</span>, <span class="t-s">"left"</span>, <span class="t-s">"space"</span>, <span class="t-s">"left"</span>, <span class="t-s">"right"</span>]
+</code></pre></div></div><div class="check" hidden data-check="assert counts == {&quot;left&quot;: 3, &quot;right&quot;: 2, &quot;space&quot;: 1}, &quot;Look at the pattern *Count per category*.&quot;"></div></div>
+<div class="exercise lv-core docutils container" id="ex-falsememory">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 6.5</span> <strong>Your own false memories</strong></p><p>These words were on the list, and these are the words that somebody wrote down. Make a set <code class="docutils literal notranslate"><span class="pre">intrusions</span></code> with the words that were <em>not</em> on the list. Make a number <code class="docutils literal notranslate"><span class="pre">n_correct</span></code> with how many words were remembered correctly.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code>presented = [<span class="t-s">"thread"</span>, <span class="t-s">"pin"</span>, <span class="t-s">"eye"</span>, <span class="t-s">"sewing"</span>, <span class="t-s">"sharp"</span>, <span class="t-s">"point"</span>]
+recalled = [<span class="t-s">"pin"</span>, <span class="t-s">"needle"</span>, <span class="t-s">"sharp"</span>, <span class="t-s">"thread"</span>, <span class="t-s">"knitting"</span>]
+</code></pre></div></div><div class="check" hidden data-check="assert set(intrusions) == {&quot;needle&quot;, &quot;knitting&quot;}, &quot;Two words were not on the list.&quot;
+assert n_correct == 3, &quot;Three words were remembered correctly.&quot;"></div><details class="hint"><summary>Hint 1</summary><p>First make sets of both lists.</p>
+</details></div>
+<div class="exercise lv-core docutils container" id="ex-meanperperson">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 6.6</span> <strong>Mean per participant</strong></p><p>Print the mean of every participant, with one decimal.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code>data = {<span class="t-s">"P01"</span>: [<span class="t-n">512</span>, <span class="t-n">478</span>, <span class="t-n">455</span>], <span class="t-s">"P02"</span>: [<span class="t-n">702</span>, <span class="t-n">698</span>], <span class="t-s">"P03"</span>: [<span class="t-n">430</span>]}
+</code></pre></div></div><div class="expect" data-expect="P01: 481.7
+P02: 700.0
+P03: 430.0"><span class="out-label">Your output should be</span><pre>P01: 481.7
+P02: 700.0
+P03: 430.0</pre></div><details class="hint"><summary>Hint 1</summary><p><code class="docutils literal notranslate"><span class="pre">for</span> <span class="pre">code,</span> <span class="pre">rts</span> <span class="pre">in</span> <span class="pre">data.items():</span></code></p>
+</details></div>
+<div class="exercise lv-core docutils container" id="ex-repair6">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 6.7</span> <strong>Repair it</strong></p><p>This function should give back a list without the practice trials (the first two). It also destroys the original data. Repair the function: it should not change the list it gets.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> without_practice(trials):
+    trials.remove(trials[<span class="t-n">0</span>])
+    trials.remove(trials[<span class="t-n">0</span>])
+    <span class="t-k">return</span> trials
+
+rts = [<span class="t-n">900</span>, <span class="t-n">850</span>, <span class="t-n">512</span>, <span class="t-n">478</span>]
+<span class="t-b">print</span>(without_practice(rts))
+<span class="t-b">print</span>(rts)
+</code></pre></div></div><div class="expect" data-expect="[512, 478]
+[900, 850, 512, 478]"><span class="out-label">Your output should be</span><pre>[512, 478]
+[900, 850, 512, 478]</pre></div><details class="hint"><summary>Hint 1</summary><p>A slice always gives you a new list.</p>
+</details></div>
+<div class="exercise lv-star docutils container" id="ex-comprehension">
+<p class="ex-head"><span class="badge badge-star" title="Intermediate and Advanced">★</span><span class="ex-no">Exercise 6.8</span> <strong>In one line</strong></p><p>Write each loop as a comprehension. Use the names <code class="docutils literal notranslate"><span class="pre">seconds</span></code>, <code class="docutils literal notranslate"><span class="pre">long_words</span></code> and <code class="docutils literal notranslate"><span class="pre">lengths</span></code>.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code>rts = [<span class="t-n">512</span>, <span class="t-n">478</span>, <span class="t-n">1903</span>]
+words = [<span class="t-s">"bed"</span>, <span class="t-s">"awake"</span>, <span class="t-s">"rest"</span>, <span class="t-s">"slumber"</span>]
+
+<span class="t-c"># 1. a list with all RTs in seconds</span>
+<span class="t-c"># 2. a list with only the words of 5 letters or more</span>
+<span class="t-c"># 3. a dictionary with the length of every word</span>
+</code></pre></div></div><div class="check" hidden data-check="assert seconds == [0.512, 0.478, 1.903], &quot;`seconds`: every RT divided by 1000.&quot;
+assert long_words == [&quot;awake&quot;, &quot;slumber&quot;], &quot;`long_words`: only awake and slumber.&quot;
+assert lengths == {&quot;bed&quot;: 3, &quot;awake&quot;: 5, &quot;rest&quot;: 4, &quot;slumber&quot;: 7}, &quot;`lengths`: for example, bed has length 3.&quot;"></div></div>
+<div class="exercise lv-star docutils container" id="ex-cleansex">
+<p class="ex-head"><span class="badge badge-star" title="Intermediate and Advanced">★</span><span class="ex-no">Exercise 6.9</span> <strong>One code for everyone</strong></p><p>Write <code class="docutils literal notranslate"><span class="pre">clean_sex(text)</span></code> that gives back <code class="docutils literal notranslate"><span class="pre">&quot;F&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;M&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code> (unknown). Use a dictionary that translates every variant, not a long row of <code class="docutils literal notranslate"><span class="pre">if</span></code> and <code class="docutils literal notranslate"><span class="pre">elif</span></code>.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> clean_sex(text):
+
+
+<span class="t-rep">for</span> text <span class="t-rep">in</span> [<span class="t-s">"F"</span>, <span class="t-s">"female"</span>, <span class="t-s">" Male"</span>, <span class="t-s">"m"</span>, <span class="t-s">""</span>, <span class="t-s">"unknown"</span>]:
+    <span class="t-b">print</span>(<span class="t-b">repr</span>(text), clean_sex(text))
+</code></pre></div></div><div class="check" hidden data-check="assert [clean_sex(t) for t in [&quot;F&quot;, &quot;f&quot;, &quot;female&quot;, &quot; Female &quot;]] == [&quot;F&quot;] * 4, &quot;All these variants mean F.&quot;
+assert [clean_sex(t) for t in [&quot;M&quot;, &quot;m&quot;, &quot;male&quot;, &quot; Male&quot;]] == [&quot;M&quot;] * 4, &quot;All these variants mean M.&quot;
+assert clean_sex(&quot;&quot;) is None and clean_sex(&quot;unknown&quot;) is None, &quot;Give back `None` when you do not know.&quot;
+assert clean_sex(None) is None, &quot;Sometimes the value is not text but `None`. Check that first.&quot;"></div><details class="hint"><summary>Hint 1</summary><p><code class="docutils literal notranslate"><span class="pre">codes</span> <span class="pre">=</span> <span class="pre">{&quot;f&quot;:</span> <span class="pre">&quot;F&quot;,</span> <span class="pre">&quot;female&quot;:</span> <span class="pre">&quot;F&quot;,</span> <span class="pre">...}</span></code>, and then <code class="docutils literal notranslate"><span class="pre">codes.get(...)</span></code>.</p>
+</details></div>
+<div class="exercise lv-star docutils container" id="ex-groupmeans">
+<p class="ex-head"><span class="badge badge-star" title="Intermediate and Advanced">★</span><span class="ex-no">Exercise 6.10</span> <strong>Mean per condition</strong></p><p>Write <code class="docutils literal notranslate"><span class="pre">mean_per_group(rows)</span></code>. Every row is a dictionary with <code class="docutils literal notranslate"><span class="pre">&quot;condition&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;rt&quot;</span></code>. Give back a dictionary with the mean RT of every condition.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> mean_per_group(rows):
+
+
+rows = [
+    {<span class="t-s">"condition"</span>: <span class="t-s">"congruent"</span>, <span class="t-s">"rt"</span>: <span class="t-s">"498"</span>},
+    {<span class="t-s">"condition"</span>: <span class="t-s">"incongruent"</span>, <span class="t-s">"rt"</span>: <span class="t-s">"634"</span>},
+    {<span class="t-s">"condition"</span>: <span class="t-s">"congruent"</span>, <span class="t-s">"rt"</span>: <span class="t-s">"512"</span>},
+    {<span class="t-s">"condition"</span>: <span class="t-s">"neutral"</span>, <span class="t-s">"rt"</span>: <span class="t-s">""</span>},
+    {<span class="t-s">"condition"</span>: <span class="t-s">"incongruent"</span>, <span class="t-s">"rt"</span>: <span class="t-s">"606"</span>},
+]
+<span class="t-b">print</span>(mean_per_group(rows))
+</code></pre></div></div><div class="check" hidden data-check="result = mean_per_group(rows)
+assert result.get(&quot;congruent&quot;) == 505, &quot;The mean of 498 and 512 is 505. The RTs are text.&quot;
+assert result.get(&quot;incongruent&quot;) == 620, &quot;The mean of 634 and 606 is 620.&quot;
+assert &quot;neutral&quot; not in result, &quot;There is no RT for neutral. Leave that condition out.&quot;"></div></div>
+<div class="exercise lv-star docutils container" id="ex-longest">
+<p class="ex-head"><span class="badge badge-star" title="Intermediate and Advanced">★</span><span class="ex-no">Exercise 6.11</span> <strong>The longest word</strong></p><p>Write <code class="docutils literal notranslate"><span class="pre">longest(words)</span></code> that gives back the longest word and its length, as a tuple. If two words have the same length, take the first one. For an empty list, give back <code class="docutils literal notranslate"><span class="pre">(&quot;&quot;,</span> <span class="pre">0)</span></code>.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> longest(words):
+
+
+sentence = <span class="t-s">"The participants pressed the space bar"</span>
+word, length = longest(sentence.split())
+<span class="t-b">print</span>(word, length)
+</code></pre></div></div><div class="check" hidden data-check="assert longest(&quot;The participants pressed the space bar&quot;.split()) == (&quot;participants&quot;, 12), &quot;The longest word is participants, with 12 letters.&quot;
+assert longest([&quot;bed&quot;, &quot;eye&quot;]) == (&quot;bed&quot;, 3), &quot;When two words are equally long, take the first one.&quot;
+assert longest([]) == (&quot;&quot;, 0), &quot;An empty list gives an empty word with length 0.&quot;"></div></div>
+<div class="exercise lv-star2 docutils container" id="ex-longwide">
+<p class="ex-head"><span class="badge badge-star2" title="Advanced">★★</span><span class="ex-no">Exercise 6.12</span> <strong>From long to wide</strong></p><p>In the data, every measurement has its own row. For many analyses you need one row per participant. Write <code class="docutils literal notranslate"><span class="pre">to_wide(rows)</span></code>. The example shows what it should give back.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> to_wide(rows):
+
+
+rows = [
+    (<span class="t-s">"P01"</span>, <span class="t-s">"before"</span>, <span class="t-n">14</span>), (<span class="t-s">"P01"</span>, <span class="t-s">"after"</span>, <span class="t-n">9</span>),
+    (<span class="t-s">"P02"</span>, <span class="t-s">"before"</span>, <span class="t-n">21</span>), (<span class="t-s">"P02"</span>, <span class="t-s">"after"</span>, <span class="t-n">20</span>),
+    (<span class="t-s">"P03"</span>, <span class="t-s">"before"</span>, <span class="t-n">17</span>),
+]
+<span class="t-rep">for</span> person <span class="t-rep">in</span> to_wide(rows):
+    <span class="t-b">print</span>(person)
+</code></pre></div></div><div class="expect" data-expect="{&#x27;id&#x27;: &#x27;P01&#x27;, &#x27;before&#x27;: 14, &#x27;after&#x27;: 9}
+{&#x27;id&#x27;: &#x27;P02&#x27;, &#x27;before&#x27;: 21, &#x27;after&#x27;: 20}
+{&#x27;id&#x27;: &#x27;P03&#x27;, &#x27;before&#x27;: 17}"><span class="out-label">Your output should be</span><pre>{'id': 'P01', 'before': 14, 'after': 9}
+{'id': 'P02', 'before': 21, 'after': 20}
+{'id': 'P03', 'before': 17}</pre></div><details class="hint"><summary>Hint 1</summary><p>First make a dictionary with the code as key. At the end you only need its values.</p>
+</details></div>
+<div class="exercise lv-star2 docutils container" id="ex-anagrams">
+<p class="ex-head"><span class="badge badge-star2" title="Advanced">★★</span><span class="ex-no">Exercise 6.13</span> <strong>Same letters</strong></p><p><em>Listen</em> and <em>silent</em> have the same letters. Researchers use such <em>anagrams</em> to study problem solving. Write <code class="docutils literal notranslate"><span class="pre">anagrams(words)</span></code> that gives back a list of groups: every group is a list of words with the same letters, in the order of the input. Leave out words without a partner.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> anagrams(words):
+
+
+words = [<span class="t-s">"listen"</span>, <span class="t-s">"stone"</span>, <span class="t-s">"silent"</span>, <span class="t-s">"bed"</span>, <span class="t-s">"notes"</span>, <span class="t-s">"onset"</span>]
+<span class="t-b">print</span>(anagrams(words))
+</code></pre></div></div><div class="check" hidden data-check="result = anagrams([&quot;listen&quot;, &quot;stone&quot;, &quot;silent&quot;, &quot;bed&quot;, &quot;notes&quot;, &quot;onset&quot;])
+assert sorted(map(list, result)) == [[&quot;listen&quot;, &quot;silent&quot;], [&quot;stone&quot;, &quot;notes&quot;, &quot;onset&quot;]], &quot;There are two groups: listen/silent, and stone/notes/onset.&quot;"></div><details class="hint"><summary>Hint 1</summary><p>What do two anagrams have in common? Sort their letters: <code class="docutils literal notranslate"><span class="pre">sorted(&quot;bed&quot;)</span></code> is <code class="docutils literal notranslate"><span class="pre">[&quot;b&quot;,</span> <span class="pre">&quot;d&quot;,</span> <span class="pre">&quot;e&quot;]</span></code>. A list cannot be a key of a dictionary, but a tuple or a string can.</p>
+</details></div>
+<div class="exercise lv-star2 docutils container" id="ex-trap">
+<p class="ex-head"><span class="badge badge-star2" title="Advanced">★★</span><span class="ex-no">Exercise 6.14</span> <strong>A trap in a default value</strong></p><p>Run this program. Why does the second participant have two trials? Repair the function, so that every call without a list starts with an empty one.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">def</span> add_trial(rt, trials=[]):
+    trials.append(rt)
+    <span class="t-k">return</span> trials
+
+<span class="t-b">print</span>(add_trial(<span class="t-n">512</span>))
+<span class="t-b">print</span>(add_trial(<span class="t-n">478</span>))
+</code></pre></div></div><div class="check" hidden data-check="assert add_trial(512) == [512], &quot;A call without a list should give a list with one trial.&quot;
+assert add_trial(478) == [478], &quot;The second call still remembers the first one.&quot;
+assert add_trial(455, [512]) == [512, 455], &quot;With a list, the trial is added to it.&quot;"></div><details class="hint"><summary>Hint 1</summary><p>Python makes the default value only once: when it reads the <code class="docutils literal notranslate"><span class="pre">def</span></code>. Use <code class="docutils literal notranslate"><span class="pre">None</span></code> as the default value, and make the list inside the function.</p>
+</details></div>
+</section>
+<section id="sources">
+<h2>Sources<a class="headerlink" href="#sources" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Roediger, H. L., &amp; McDermott, K. B. (1995). Creating false memories: Remembering words not presented in lists. <em>Journal of Experimental Psychology: Learning, Memory, and Cognition, 21</em>(4), 803-814. <a class="reference external" href="https://doi.org/10.1037/0278-7393.21.4.803">doi.org/10.1037/0278-7393.21.4.803</a></p></li>
+<li><p>Edwards, T., &amp; Holtzman, N. S. (2017). A meta-analysis of correlations between depression and first person singular pronoun use. <em>Journal of Research in Personality, 68</em>, 63-68. <a class="reference external" href="https://doi.org/10.1016/j.jrp.2017.02.005">doi.org/10.1016/j.jrp.2017.02.005</a></p></li>
+</ol>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="ch07_plotting.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">7. Plotting with matplotlib</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="ch05_recursion.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">5. Recursion</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; Peter Wentworth, Jeffrey Elkner, Allen B. Downey and Chris Meyers; edition 2026-2027: Mark Span
+            </div>
+            Made with 
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">6. Text, lists, dictionaries and sets</a><ul>
+<li><a class="reference internal" href="#five-containers">6.1 Five containers</a></li>
+<li><a class="reference internal" href="#positions-index-and-slice">6.2 Positions: index and slice</a></li>
+<li><a class="reference internal" href="#tools-for-text">6.3 Tools for text</a></li>
+<li><a class="reference internal" href="#lists-many-values">6.4 Lists: many values</a></li>
+<li><a class="reference internal" href="#two-names-for-one-list">6.5 Two names for one list</a></li>
+<li><a class="reference internal" href="#tuples-small-packages">6.6 Tuples: small packages</a></li>
+<li><a class="reference internal" href="#dictionaries-look-it-up">6.7 Dictionaries: look it up</a><ul>
+<li><a class="reference internal" href="#count-with-a-dictionary">Count with a dictionary</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#real-data-containers-in-containers">6.8 Real data: containers in containers</a></li>
+<li><a class="reference internal" href="#sets-which-ones-are-different">6.9 Sets: which ones are different?</a></li>
+<li><a class="reference internal" href="#when-it-goes-wrong">6.10 When it goes wrong</a></li>
+<li><a class="reference internal" href="#shorter-comprehensions">6.11 <span class="badge badge-star" title="Intermediate and Advanced">★</span> Shorter: comprehensions</a></li>
+<li><a class="reference internal" href="#group-your-data">6.12 <span class="badge badge-star" title="Intermediate and Advanced">★</span> Group your data</a></li>
+<li><a class="reference internal" href="#more-tools-from-the-library">6.13 <span class="badge badge-star2" title="Advanced">★★</span> More tools from the library</a></li>
+<li><a class="reference internal" href="#in-short">6.14 In short</a></li>
+<li><a class="reference internal" href="#exercises">6.15 Exercises</a></li>
+<li><a class="reference internal" href="#sources">Sources</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script>window.P4P = {"flow": {"for": "rep", "while": "rep", "in": "rep", "break": "rep", "continue": "rep", "if": "cho", "elif": "cho", "else": "cho"}, "key": ["False", "None", "True", "and", "as", "assert", "class", "def", "del", "except", "finally", "from", "global", "import", "is", "lambda", "nonlocal", "not", "or", "pass", "raise", "return", "try", "with", "yield"], "fn": ["abs", "all", "any", "bool", "dict", "enumerate", "float", "help", "input", "int", "isinstance", "len", "list", "max", "min", "open", "print", "range", "repr", "reversed", "round", "set", "sorted", "str", "sum", "tuple", "type", "zip"]};</script>
+    <script src="_static/documentation_options.js?v=7f41d439"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/book.js?v=785dfff1"></script>
+    </body>
+</html>

@@ -1,0 +1,785 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="author" title="About these documents" href="about.html"><link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="2. Values and variables" href="ch02_values-and-variables.html"><link rel="prev" title="Programming for Psychologists" href="index.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>1. Your first program - Programming for Psychologists</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/book.css?v=62bbe3ed" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --ink: #17202e;
+  --ink-2: #55617a;
+  --paper: #ffffff;
+  --panel: #f3f6fb;
+  --line: #dbe2ee;
+  --line-2: #b9c4d8;
+  --rep: #2a62c9;
+  --rep-text: #1f51b0;
+  --rep-solid: #2459bd;
+  --rep-soft: #e8f0fe;
+  --cho: #d9600f;
+  --cho-text: #a94400;
+  --cho-solid: #b84d06;
+  --cho-soft: #fdeee2;
+  --hero: #f3f6fb;
+  --lab: #eef3ee;
+  --now: #d9e6fd;
+  --select: #bcd2fb;
+  --focus: #7aa5f2;
+  --good: #1f7a45;
+  --good-text: #17613a;
+  --good-soft: #e4f4ea;
+  --bad: #c0303d;
+  --bad-text: #a8232f;
+  --bad-soft: #fdeaec;
+  --code-str: #17613a;
+  --code-num: #7a3aa0;
+  --code-fn: #3c4a63;
+  --ink-red: #cf2436;
+  --ink-green: #1a7f37;
+  --ink-blue: #1c5fd0;
+  --font-stack: "Atkinson Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-stack--monospace: "Atkinson Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --color-brand-primary: #1f51b0;
+  --color-brand-content: #1f51b0;
+  --color-brand-visited: #1f51b0;
+  --color-foreground-primary: #17202e;
+  --color-foreground-secondary: #55617a;
+  --color-foreground-muted: #55617a;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f3f6fb;
+  --color-background-border: #dbe2ee;
+  --color-sidebar-background: #f3f6fb;
+  --color-sidebar-background-border: #dbe2ee;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --ink: #e8ecf4;
+  --ink-2: #a4b0c6;
+  --paper: #10151f;
+  --panel: #171e2b;
+  --line: #283245;
+  --line-2: #42506a;
+  --rep: #4a86ec;
+  --rep-text: #8ab4ff;
+  --rep-solid: #2f66cc;
+  --rep-soft: #18263f;
+  --cho: #d9701f;
+  --cho-text: #ffa868;
+  --cho-solid: #b2530f;
+  --cho-soft: #33210f;
+  --hero: #131a27;
+  --lab: #16241d;
+  --now: #22365b;
+  --select: #34528a;
+  --focus: #6d9cf5;
+  --good: #46b877;
+  --good-text: #7ad7a0;
+  --good-soft: #12291d;
+  --bad: #ef6a76;
+  --bad-text: #ff9aa3;
+  --bad-soft: #331a1f;
+  --code-str: #8fd6a8;
+  --code-num: #d0a5ee;
+  --code-fn: #c3cde0;
+  --ink-red: #ff7b86;
+  --ink-green: #5fd08a;
+  --ink-blue: #7fb0ff;
+  --font-stack: "Atkinson Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-stack--monospace: "Atkinson Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --color-brand-primary: #8ab4ff;
+  --color-brand-content: #8ab4ff;
+  --color-brand-visited: #8ab4ff;
+  --color-foreground-primary: #e8ecf4;
+  --color-foreground-secondary: #a4b0c6;
+  --color-foreground-muted: #a4b0c6;
+  --color-background-primary: #10151f;
+  --color-background-secondary: #171e2b;
+  --color-background-border: #283245;
+  --color-sidebar-background: #171e2b;
+  --color-sidebar-background-border: #283245;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --ink: #e8ecf4;
+  --ink-2: #a4b0c6;
+  --paper: #10151f;
+  --panel: #171e2b;
+  --line: #283245;
+  --line-2: #42506a;
+  --rep: #4a86ec;
+  --rep-text: #8ab4ff;
+  --rep-solid: #2f66cc;
+  --rep-soft: #18263f;
+  --cho: #d9701f;
+  --cho-text: #ffa868;
+  --cho-solid: #b2530f;
+  --cho-soft: #33210f;
+  --hero: #131a27;
+  --lab: #16241d;
+  --now: #22365b;
+  --select: #34528a;
+  --focus: #6d9cf5;
+  --good: #46b877;
+  --good-text: #7ad7a0;
+  --good-soft: #12291d;
+  --bad: #ef6a76;
+  --bad-text: #ff9aa3;
+  --bad-soft: #331a1f;
+  --code-str: #8fd6a8;
+  --code-num: #d0a5ee;
+  --code-fn: #c3cde0;
+  --ink-red: #ff7b86;
+  --ink-green: #5fd08a;
+  --ink-blue: #7fb0ff;
+  --font-stack: "Atkinson Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-stack--monospace: "Atkinson Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --color-brand-primary: #8ab4ff;
+  --color-brand-content: #8ab4ff;
+  --color-brand-visited: #8ab4ff;
+  --color-foreground-primary: #e8ecf4;
+  --color-foreground-secondary: #a4b0c6;
+  --color-foreground-muted: #a4b0c6;
+  --color-background-primary: #10151f;
+  --color-background-secondary: #171e2b;
+  --color-background-border: #283245;
+  --color-sidebar-background: #171e2b;
+  --color-sidebar-background-border: #283245;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">Programming for Psychologists</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  
+  <span class="sidebar-brand-text">Programming for Psychologists</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Read</span></p>
+<ul class="current">
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">1. Your first program</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_values-and-variables.html">2. Values and variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_program-flow.html">3. Program flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_functions.html">4. Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_recursion.html">5. Recursion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_collections.html">6. Text, lists, dictionaries and sets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_plotting.html">7. Plotting with matplotlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_numpy.html">8. NumPy: whole tables at once</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_fitting.html">9. Fitting a model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_files.html">10. Files</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Work with the data</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="work01_first-numbers.html">Meeting 1: first numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="work02_all-rows.html">Meeting 2: all rows at once</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Look up</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="reference.html">Quick reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="next.html">After this course</a></li>
+<li class="toctree-l1"><a class="reference internal" href="about.html">About this book</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contrib.html">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gfdl.html">GNU Free Documentation License</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="your-first-program">
+<span id="1-your-first-program"></span><h1>1. Your first program<a class="headerlink" href="#your-first-program" title="Link to this heading">¶</a></h1>
+<header class="hero"><div class="hero-art" aria-hidden="true"><svg preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420"><defs><marker id="hero_01-i" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--ink-2)"/></marker><marker id="hero_01-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--rep)"/></marker><marker id="hero_01-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--cho)"/></marker></defs><path d="M-9 -13 V13 H11" transform="translate(29 30) rotate(270)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(105 30) rotate(0)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(173 50) rotate(0)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(238 41) rotate(180)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(324 48) rotate(180)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(378 50) rotate(180)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(464 33) rotate(180)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(520 49) rotate(180)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(584 43) rotate(270)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(666 32) rotate(270)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(730 51) rotate(180)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(792 35) rotate(180)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(886 40) rotate(270)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(944 35) rotate(270)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(1007 35) rotate(0)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(1074 39) rotate(180)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(1157 44) rotate(180)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(26 112) rotate(0)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(104 101) rotate(270)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(170 105) rotate(180)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(250 101) rotate(180)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(305 97) rotate(90)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(380 110) rotate(90)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(445 118) rotate(180)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(525 97) rotate(0)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(607 119) rotate(180)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(653 103) rotate(90)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(744 106) rotate(0)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(800 101) rotate(270)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(870 102) rotate(90)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(941 96) rotate(0)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(1015 105) rotate(180)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(1100 110) rotate(270)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(1169 106) rotate(90)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(25 165) rotate(90)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(109 187) rotate(0)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(177 178) rotate(180)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(260 167) rotate(180)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(324 174) rotate(90)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(385 170) rotate(270)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(456 169) rotate(270)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(519 185) rotate(90)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(596 165) rotate(180)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(659 177) rotate(90)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(734 170) rotate(180)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(793 186) rotate(0)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(890 174) rotate(0)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-12 -13 H12 M0 -13 V14" transform="translate(946 166) rotate(90)" fill="none" stroke="var(--cho)" stroke-width="7" opacity="1"/><path d="M-9 -13 V13 H11" transform="translate(1028 178) rotate(90)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(1081 180) rotate(180)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(1165 177) rotate(180)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(31 241) rotate(270)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(94 255) rotate(90)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(163 254) rotate(90)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(253 238) rotate(0)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(326 249) rotate(270)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(388 250) rotate(270)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(448 232) rotate(90)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(512 253) rotate(0)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(593 250) rotate(270)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(677 245) rotate(90)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(727 247) rotate(270)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(818 243) rotate(0)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(863 246) rotate(270)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(948 238) rotate(90)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(1003 234) rotate(0)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(1080 240) rotate(0)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(1144 245) rotate(270)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(28 323) rotate(270)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(99 312) rotate(270)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(165 303) rotate(180)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(246 310) rotate(270)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(304 321) rotate(90)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(390 322) rotate(270)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(454 319) rotate(90)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(522 304) rotate(90)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(591 321) rotate(180)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(667 322) rotate(90)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(722 307) rotate(0)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(806 317) rotate(270)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(877 312) rotate(270)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(956 309) rotate(90)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(1030 315) rotate(0)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(1089 308) rotate(270)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(1164 314) rotate(270)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(39 379) rotate(90)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(99 382) rotate(180)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(166 370) rotate(90)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(251 383) rotate(180)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(327 377) rotate(180)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(391 389) rotate(0)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(453 390) rotate(90)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(521 377) rotate(90)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(590 369) rotate(0)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(667 386) rotate(0)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(744 387) rotate(0)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(796 382) rotate(270)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(881 392) rotate(0)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(953 391) rotate(0)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(1007 379) rotate(90)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(1089 388) rotate(180)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/><path d="M-9 -13 V13 H11" transform="translate(1166 385) rotate(90)" fill="none" stroke="var(--rep)" stroke-width="5" opacity="0.55"/></svg></div><div class="hero-text"><p class="hero-kicker">Chapter 1</p><p class="hero-title">Your first program</p><p class="hero-lead">Give a computer clear instructions, and understand its complaints.</p><ul class="hero-meta"><li>For meeting 1</li><li>Reading and trying: about 40 minutes</li><li>Needs: nothing</li></ul><a class="hero-button" href="ch01_first-program.ipynb" download>Download as Jupyter notebook</a></div></header><p>Find the orange T in the picture above. Easy? Now imagine all letters are blue. Then you have to look at them one by one, and it takes longer. Psychologists study attention with hundreds of pictures like this. Nobody draws them by hand, and nobody measures the reaction times with a stopwatch. A program does that.</p>
+<p>In this chapter you write your first programs. They are small. But everything you learn here also holds for the big ones.</p>
+<div class="box box-goals docutils container">
+<p class="box-title">After this chapter you can</p><ul class="simple">
+<li><p>explain what a program is</p></li>
+<li><p>run Python in a Jupyter notebook</p></li>
+<li><p>show text and numbers with <code class="docutils literal notranslate"><span class="pre">print</span></code></p></li>
+<li><p>read an error message without panic</p></li>
+<li><p>find a mistake step by step</p></li>
+</ul>
+</div>
+<div class="box box-tip docutils container">
+<p class="box-title">How this book works</p><p><strong>Predict, then run.</strong> Say what a program will do before you run it. If you are right, you understand it. If you are wrong, you just found something to learn.</p>
+<p><strong>Change things.</strong> You can edit every example on this page and press <em>Run</em>. Nothing can break. Or download the notebook at the top and work in Jupyter, as you will in the exam.</p>
+<p><strong>Know your level.</strong> Sections without a badge are for everyone. <span class="badge badge-star" title="Intermediate and Advanced">★</span> is for Intermediate and Advanced, <span class="badge badge-star2" title="Advanced">★★</span> for Advanced. You may always read on.</p>
+<p><strong>Watch a video.</strong> Some sections have a link to a video by Sebastiaan Mathôt, a cognitive psychologist in Groningen who also teaches Python. The videos are extra. You can find them all in his <a class="reference external" href="https://www.youtube.com/playlist?list=PLR-r0edywujd8D-R2Kue1C_wYEK_4Ii71">playlist</a>.</p>
+</div>
+<section id="why-would-a-psychologist-program">
+<span id="11-why-would-a-psychologist-program"></span><h2>1.1 Why would a psychologist program?<a class="headerlink" href="#why-would-a-psychologist-program" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>To run experiments.</strong> A program shows a word for exactly 200 milliseconds, in random order, for every participant in the same way.</p></li>
+<li><p><strong>To work with data.</strong> One participant gives hundreds of numbers. A study gives a hundred thousand. A program cleans and summarises them in a second.</p></li>
+<li><p><strong>To show what you did.</strong> A program is a complete description of your analysis. Others can check it and repeat it. You can too, a year later.</p></li>
+</ul>
+<p>And there is a fourth reason. A computer does exactly what you say, not what you mean. So you have to make your thinking precise. That is useful in every science.</p>
+</section>
+<section id="what-is-a-program">
+<span id="12-what-is-a-program"></span><h2>1.2 What is a program?<a class="headerlink" href="#what-is-a-program" title="Link to this heading">¶</a></h2>
+<p>A <strong>program</strong> is a list of instructions for a computer. Most programs take something in, do something with it, and give something back.</p>
+<figure class="drawing"><div class="drawing-in"><svg role="img" aria-label="Three boxes with arrows between them. Input: a key press, a file, an answer. Steps: calculate, choose, repeat. Output: text, a figure, a file, a picture on the screen." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 764 144" width="764" height="144"><defs><marker id="program_parts-i" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--ink-2)"/></marker><marker id="program_parts-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--rep)"/></marker><marker id="program_parts-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--cho)"/></marker></defs><rect x="20" y="20" width="200" height="104" rx="14" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/><text x="120" y="52" font-size="19" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--font-stack)" xml:space="preserve" >input</text><text x="120" y="80" font-size="15" fill="var(--ink-2)" text-anchor="middle" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >a key press, a file,</text><text x="120" y="101" font-size="15" fill="var(--ink-2)" text-anchor="middle" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >an answer</text><rect x="282" y="20" width="200" height="104" rx="14" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="2"/><text x="382" y="52" font-size="19" fill="var(--rep)" text-anchor="middle" font-weight="700" font-family="var(--font-stack)" xml:space="preserve" >steps</text><text x="382" y="80" font-size="15" fill="var(--ink-2)" text-anchor="middle" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >calculate, choose,</text><text x="382" y="101" font-size="15" fill="var(--ink-2)" text-anchor="middle" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >repeat</text><path d="M226 72 H274" fill="none" stroke="var(--ink-2)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#program_parts-i)"/><rect x="544" y="20" width="200" height="104" rx="14" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/><text x="644" y="52" font-size="19" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--font-stack)" xml:space="preserve" >output</text><text x="644" y="80" font-size="15" fill="var(--ink-2)" text-anchor="middle" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >text, a figure, a file,</text><text x="644" y="101" font-size="15" fill="var(--ink-2)" text-anchor="middle" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >a picture on the screen</text><path d="M488 72 H536" fill="none" stroke="var(--ink-2)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#program_parts-i)"/></svg></div><figcaption>Input, steps, output. You will recognise this in every program in this book.</figcaption></figure><p>All programs, from a small calculation to a brain scanner, are made of only five kinds of instructions:</p>
+<ol class="arabic simple">
+<li><p>get <strong>input</strong></p></li>
+<li><p>show <strong>output</strong></p></li>
+<li><p><strong>calculate</strong></p></li>
+<li><p>do something only <strong>if</strong> something is true</p></li>
+<li><p><strong>repeat</strong> something</p></li>
+</ol>
+<p>You learn the first three in Chapters 1 and 2. The last two are the subject of Chapter 3.</p>
+<p>We write our programs in <strong>Python</strong>. It is free, it reads almost like English, and it is used a lot in psychology and brain research.</p>
+</section>
+<section id="python-in-jupyter">
+<span id="13-python-in-jupyter"></span><h2>1.3 Python in Jupyter<a class="headerlink" href="#python-in-jupyter" title="Link to this heading">¶</a></h2>
+<p>You write your programs in a <strong>notebook</strong> in Jupyter. A notebook is a page with <strong>cells</strong>. Some cells contain text, others contain code.</p>
+<figure class="drawing"><div class="drawing-in"><svg role="img" aria-label="A code cell with the line print Welcome to the lab. To the left of it stands the number 1, which says how many cells ran before. Below the cell stands the output: Welcome to the lab." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 162" width="800" height="162"><defs><marker id="notebook_cell-i" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--ink-2)"/></marker><marker id="notebook_cell-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--rep)"/></marker><marker id="notebook_cell-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--cho)"/></marker></defs><rect x="150" y="34" width="470" height="66" rx="10" fill="var(--panel)" stroke="var(--rep)" stroke-width="2"/><text x="60" y="74" font-size="17" fill="var(--ink-2)" text-anchor="start" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >[1]:</text><text x="170" y="74" font-size="18" fill="var(--ink)" text-anchor="start" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >print("Welcome to the lab")</text><text x="170" y="138" font-size="18" fill="var(--ink)" text-anchor="start" font-weight="450" font-family="var(--font-stack--monospace)" xml:space="preserve" >Welcome to the lab</text><text x="640" y="62" font-size="16" fill="var(--rep)" text-anchor="start" font-weight="700" font-family="var(--font-stack)" xml:space="preserve" >code cell</text><text x="640" y="84" font-size="15" fill="var(--ink-2)" text-anchor="start" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >you type here</text><text x="640" y="126" font-size="16" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--font-stack)" xml:space="preserve" >output</text><text x="640" y="148" font-size="15" fill="var(--ink-2)" text-anchor="start" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >Python answers here</text><text x="20" y="20" font-size="15" fill="var(--ink-2)" text-anchor="start" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >how many cells ran before this one</text><path d="M78 28 V54" fill="none" stroke="var(--ink-2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#notebook_cell-i)"/></svg></div></figure><ul class="simple">
+<li><p>Click in a code cell and press <strong>Shift+Enter</strong> to run it. The output appears below the cell.</p></li>
+<li><p>The number on the left, like <code class="docutils literal notranslate"><span class="pre">[1]</span></code>, tells you in which order the cells ran. A star, <code class="docutils literal notranslate"><span class="pre">[*]</span></code>, means: still busy.</p></li>
+<li><p>Press the <strong>+</strong> button to add a cell.</p></li>
+</ul>
+<div class="box box-watchout docutils container">
+<p class="box-title">The order is the order in which <em>you</em> run the cells</p><p>Jupyter does not run the page from top to bottom. It runs the cells that you run, when you run them. If things get confusing, choose <em>Kernel</em>, then <em>Restart Kernel and Run All Cells</em>. Then Python forgets everything and starts again at the top. Do this before you hand in a notebook: it shows whether your work really runs.</p>
+</div>
+</section>
+<section id="say-something-print">
+<span id="14-say-something-print"></span><h2>1.4 Say something: <code class="docutils literal notranslate"><span class="pre">print</span></code><a class="headerlink" href="#say-something-print" title="Link to this heading">¶</a></h2>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-b">print</span>(<span class="t-s">"Welcome to the lab"</span>)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>Welcome to the lab
+</pre></div></div><p><code class="docutils literal notranslate"><span class="pre">print</span></code> shows something on the screen. Between the brackets you write what it should show. The quotes tell Python that this is text. A piece of text is called a <strong>string</strong>. The quotes are not part of the text, so you do not see them in the output.</p>
+<p>Numbers do not need quotes:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-b">print</span>(<span class="t-n">512</span>)
+<span class="t-b">print</span>(<span class="t-n">500</span> + <span class="t-n">12</span>)
+<span class="t-b">print</span>(<span class="t-s">"500 + 12"</span>)
+</code></pre></div><details class="reveal"><summary>Show the output</summary><div class="out"><span class="out-label">Output</span><pre>512
+512
+500 + 12
+</pre></div></details></div><p>In the second line Python sees numbers, so it calculates. In the third line it sees text, and it shows the text as it is.</p>
+<p>You can show more things on one line. Put a comma between them. Python adds a space.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-b">print</span>(<span class="t-s">"The task has"</span>, <span class="t-n">3</span>, <span class="t-s">"blocks of"</span>, <span class="t-n">40</span>, <span class="t-s">"trials."</span>)
+<span class="t-b">print</span>(<span class="t-s">"That is"</span>, <span class="t-n">3</span> * <span class="t-n">40</span>, <span class="t-s">"trials in total."</span>)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>The task has 3 blocks of 40 trials.
+That is 120 trials in total.
+</pre></div></div><div class="quiz"><span class="kicker">Check yourself</span><p>Which line shows <code class="literal">Trials: 120</code>?</p><ul><li><button type="button" data-right="0"><span class="mark" aria-hidden="true"></span><span><code class="literal">print(Trials: 120)</code></span></button><p class="why" hidden>Text needs quotes. Without them Python tries to read the words as code, and stops.</p></li><li><button type="button" data-right="1"><span class="mark" aria-hidden="true"></span><span><code class="literal">print("Trials:", 3 * 40)</code></span></button><p class="why" hidden>Right: text in quotes, a comma, and a calculation that Python does for you.</p></li><li><button type="button" data-right="0"><span class="mark" aria-hidden="true"></span><span><code class="literal">print("Trials: 3 * 40")</code></span></button><p class="why" hidden>Everything between quotes is text. This shows <code class="literal">Trials: 3 * 40</code>.</p></li></ul><p class="sr" role="status"></p></div><section id="notes-to-yourself">
+<h3>Notes to yourself<a class="headerlink" href="#notes-to-yourself" title="Link to this heading">¶</a></h3>
+<p>Everything after a <code class="docutils literal notranslate"><span class="pre">#</span></code> is a <strong>comment</strong>. Python skips it. Comments are for people: for others who read your program, and for you, next month.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-c"># Duration of the attention task</span>
+trials = <span class="t-n">3</span> * <span class="t-n">40</span>
+seconds = trials * <span class="t-n">2.5</span>     <span class="t-c"># one trial takes about 2.5 seconds</span>
+<span class="t-b">print</span>(<span class="t-s">"Minutes:"</span>, seconds / <span class="t-n">60</span>)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>Minutes: 5.0
+</pre></div></div><p>Write in a comment <em>why</em> you do something. The code already shows <em>what</em> you do.</p>
+</section>
+</section>
+<section id="from-top-to-bottom">
+<span id="15-from-top-to-bottom"></span><h2>1.5 From top to bottom<a class="headerlink" href="#from-top-to-bottom" title="Link to this heading">¶</a></h2>
+<p>Python runs your lines one by one, from top to bottom. So the order matters.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-b">print</span>(<span class="t-s">"3"</span>)
+<span class="t-b">print</span>(<span class="t-s">"2"</span>)
+<span class="t-b">print</span>(<span class="t-s">"1"</span>)
+<span class="t-b">print</span>(<span class="t-s">"Start!"</span>)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>3
+2
+1
+Start!
+</pre></div></div><div class="parsons" data-answer="{&quot;indent&quot;: [0, 0, 0, 0], &quot;free&quot;: [], &quot;out&quot;: &quot;Welcome to the lab.\nYou will see letters. Press the space bar when you see a T.\nAre you ready?\nStart!\n&quot;, &quot;done&quot;: &quot;Right. First the welcome, then the instructions, then the start.&quot;}"><span class="kicker">Put the lines in order</span><p>Drag the lines, or use the arrows. Indent a line with <span class="key">⇥</span>.</p><ol><li data-i="3" draggable="true"><code><span class="t-b">print</span>(<span class="t-s">"Start!"</span>)</code></li><li data-i="1" draggable="true"><code><span class="t-b">print</span>(<span class="t-s">"You will see letters. Press the space bar when you see a T."</span>)</code></li><li data-i="0" draggable="true"><code><span class="t-b">print</span>(<span class="t-s">"Welcome to the lab."</span>)</code></li><li data-i="2" draggable="true"><code><span class="t-b">print</span>(<span class="t-s">"Are you ready?"</span>)</code></li></ol><p class="sr result" role="status"></p></div></section>
+<section id="three-kinds-of-mistakes">
+<span id="16-three-kinds-of-mistakes"></span><h2>1.6 Three kinds of mistakes<a class="headerlink" href="#three-kinds-of-mistakes" title="Link to this heading">¶</a></h2>
+<p>Everybody makes mistakes, also people who have programmed for twenty years. A mistake in a program is called a <strong>bug</strong>. Finding and repairing it is called <strong>debugging</strong>. There are three kinds.</p>
+<p><strong>1. Python cannot read it.</strong> This is a <strong>syntax error</strong>. A bracket is missing, or a quote. Python checks the whole program before it starts, so nothing runs at all.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-b">print</span>(<span class="t-s">"This line is fine"</span>)
+<span class="t-b">print</span>(<span class="t-s">"This one is not"</span>
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre><span class="out-error">SyntaxError: '(' was never closed</span></pre></div></div><p><strong>2. Python cannot do it.</strong> This is a <strong>runtime error</strong>. The program starts, and stops at the line that goes wrong.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-b">print</span>(<span class="t-s">"Mean reaction time:"</span>)
+<span class="t-b">print</span>(<span class="t-n">1500</span> / <span class="t-n">0</span>)
+<span class="t-b">print</span>(<span class="t-s">"This line is never reached"</span>)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>Mean reaction time:
+<span class="out-error">ZeroDivisionError: division by zero</span></pre></div></div><p><strong>3. Python does it, but you meant something else.</strong> This is a <strong>logic error</strong>. There is no message. The answer is just wrong.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-c"># the mean of three reaction times</span>
+<span class="t-b">print</span>(<span class="t-n">400</span> + <span class="t-n">500</span> + <span class="t-n">600</span> / <span class="t-n">3</span>)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>1100.0
+</pre></div></div><p>The mean is 500, not 1100. Python first does <code class="docutils literal notranslate"><span class="pre">600</span> <span class="pre">/</span> <span class="pre">3</span></code> and then adds, just as you learned in school. The program should say <code class="docutils literal notranslate"><span class="pre">(400</span> <span class="pre">+</span> <span class="pre">500</span> <span class="pre">+</span> <span class="pre">600)</span> <span class="pre">/</span> <span class="pre">3</span></code>. The third kind is the most dangerous one, because Python does not warn you. So always check an answer that you can predict.</p>
+<div class="quiz"><span class="kicker">Check yourself</span><p>You want to show the number of participants, 24. Your program shows 240. What kind of mistake is this?</p><ul><li><button type="button" data-right="0"><span class="mark" aria-hidden="true"></span><span>A syntax error</span></button><p class="why" hidden>Then you would see no output at all, only a message.</p></li><li><button type="button" data-right="0"><span class="mark" aria-hidden="true"></span><span>A runtime error</span></button><p class="why" hidden>Then Python would stop with a message.</p></li><li><button type="button" data-right="1"><span class="mark" aria-hidden="true"></span><span>A logic error</span></button><p class="why" hidden>Right. Python did what you wrote. It was not what you meant.</p></li></ul><p class="sr" role="status"></p></div></section>
+<section id="how-to-read-an-error-message">
+<span id="17-how-to-read-an-error-message"></span><h2>1.7 How to read an error message<a class="headerlink" href="#how-to-read-an-error-message" title="Link to this heading">¶</a></h2>
+<p>An error message looks scary, but it is written to help you. In Jupyter it can be many lines long. <strong>Start at the last line.</strong> It says what kind of error it is and what is wrong. Then look for the arrow: it points to the line where Python stopped.</p>
+<p>These four you will meet today:</p>
+<div class="errors"><div class="err"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-b">print</span>("Welcome to the lab)
+</code></pre></div><p class="err-msg">SyntaxError: unterminated string literal (detected at line 1)</p><p><strong>What it means.</strong> A quote opens the text, but no quote closes it.</p><p><strong>What to do.</strong> Put a quote at the end of the text.</p></div><div class="err"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-b">print</span>(<span class="t-s">"Welcome to the lab"</span>
+</code></pre></div><p class="err-msg">SyntaxError: '(' was never closed</p><p><strong>What it means.</strong> A bracket was opened, but not closed.</p><p><strong>What to do.</strong> Count the brackets. Every <code class="literal">(</code> needs a <code class="literal">)</code>.</p></div><div class="err"><div class="ed"><pre class="hl" tabindex="0"><code>Print(<span class="t-s">"Welcome to the lab"</span>)
+</code></pre></div><p class="err-msg">NameError: name 'Print' is not defined</p><p><strong>What it means.</strong> Python does not know the name <code class="literal">Print</code>. For Python, capitals and small letters are different.</p><p><strong>What to do.</strong> Check the spelling. Names of Python's own functions have small letters.</p></div><div class="err"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-b">print</span>(Welcome)
+</code></pre></div><p class="err-msg">NameError: name 'Welcome' is not defined</p><p><strong>What it means.</strong> Python thinks that <code class="literal">Welcome</code> is a name, and nothing has that name.</p><p><strong>What to do.</strong> Did you mean text? Then write quotes: <code class="literal">print("Welcome")</code>.</p></div></div></section>
+<section id="debugging-is-an-experiment">
+<span id="18-debugging-is-an-experiment"></span><h2>1.8 Debugging is an experiment<a class="headerlink" href="#debugging-is-an-experiment" title="Link to this heading">¶</a></h2>
+<p>You already know how to do this, because it is how science works:</p>
+<ol class="arabic simple">
+<li><p><strong>Observe.</strong> What did you expect, and what happened instead?</p></li>
+<li><p><strong>Make a hypothesis.</strong> “I think the division comes too early.”</p></li>
+<li><p><strong>Predict and test.</strong> Change <em>one</em> thing and run again. If you change three things at the same time, you do not know which one helped.</p></li>
+<li><p><strong>Repeat</strong> until prediction and result are the same.</p></li>
+</ol>
+<p>Two tricks that always help:</p>
+<ul class="simple">
+<li><p>Add a <code class="docutils literal notranslate"><span class="pre">print</span></code> in the middle of your program to see what is going on there.</p></li>
+<li><p>Explain your program line by line, aloud, to someone who knows nothing about it. Many programmers use a rubber duck. Explaining things to yourself helps you to understand a text better [1], and it works for code too. Often you hear the mistake before the sentence is finished.</p></li>
+</ul>
+<div class="box box-ai docutils container">
+<p class="box-title">Use AI to learn, not to finish</p><p>During the course you may use AI, in the exam you may not. So let it explain, and do the writing yourself. Good questions are: “Explain this error message to a beginner” and “Give me a hint, but not the answer”.</p>
+</div>
+</section>
+<section id="more-about-print">
+<span id="19--more-about-print"></span><h2>1.9 <span class="badge badge-star" title="Intermediate and Advanced">★</span> More about <code class="docutils literal notranslate"><span class="pre">print</span></code><a class="headerlink" href="#more-about-print" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">print</span></code> puts a space between the values, and a new line at the end. You can change both, with <code class="docutils literal notranslate"><span class="pre">sep</span></code> (separator) and <code class="docutils literal notranslate"><span class="pre">end</span></code>.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-b">print</span>(<span class="t-s">"P01"</span>, <span class="t-n">512</span>, <span class="t-s">"correct"</span>, sep=<span class="t-s">";"</span>)
+<span class="t-b">print</span>(<span class="t-s">"Loading"</span>, end=<span class="t-s">""</span>)
+<span class="t-b">print</span>(<span class="t-s">"..."</span>, end=<span class="t-s">" "</span>)
+<span class="t-b">print</span>(<span class="t-s">"ready"</span>)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>P01;512;correct
+Loading... ready
+</pre></div></div><p>A string can contain a new line. You write it as <code class="docutils literal notranslate"><span class="pre">\n</span></code>. For longer texts, use three quotes: then the text may go over more than one line.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-b">print</span>(<span class="t-s">"First line\nSecond line"</span>)
+<span class="t-b">print</span>(<span class="t-s">"""
+INSTRUCTIONS
+Look at the cross in the middle.
+Press the space bar when you see a T.
+"""</span>)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>First line
+Second line
+
+INSTRUCTIONS
+Look at the cross in the middle.
+Press the space bar when you see a T.
+
+</pre></div></div><p>Do you need a quote inside your text? Then use the other kind of quote around it.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-b">print</span>(<span class="t-s">"Don't look away from the cross."</span>)
+<span class="t-b">print</span>(<span class="t-s">'Press the key when you see the word "yes".'</span>)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>Don't look away from the cross.
+Press the key when you see the word "yes".
+</pre></div></div></section>
+<section id="human-language-and-computer-language">
+<span id="110--human-language-and-computer-language"></span><h2>1.10 <span class="badge badge-star" title="Intermediate and Advanced">★</span> Human language and computer language<a class="headerlink" href="#human-language-and-computer-language" title="Link to this heading">¶</a></h2>
+<p>Read this sentence: <em>The old man the boat.</em> Most people stop halfway and read it again. You first think that “man” is a noun, but here it is a verb: old people are on the boat. Psycholinguists call this a <em>garden path sentence</em>: it leads you down the wrong path.</p>
+<p>People repair such sentences without effort. We use context, we guess, and we forgive mistakes. A computer does none of that.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Human language</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Can a sentence mean two things?</p></td>
+<td><p>Often</p></td>
+<td><p>Never</p></td>
+</tr>
+<tr class="row-odd"><td><p>Is there extra information?</p></td>
+<td><p>Yes, we repeat a lot</p></td>
+<td><p>No, every character counts</p></td>
+</tr>
+<tr class="row-even"><td><p>What about a small mistake?</p></td>
+<td><p>You still understand it</p></td>
+<td><p>The program stops</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>So read a program differently from a story. Go slowly. Look at every character. And do not read it only from left to right: look for the structure, as you do with a formula.</p>
+</section>
+<section id="what-happens-when-you-press-run">
+<span id="111--what-happens-when-you-press-run"></span><h2>1.11 <span class="badge badge-star2" title="Advanced">★★</span> What happens when you press Run?<a class="headerlink" href="#what-happens-when-you-press-run" title="Link to this heading">¶</a></h2>
+<p>Your computer does not understand Python. The <strong>interpreter</strong> does: it is the program that reads your lines and carries them out. First it translates your code to smaller instructions, called <em>bytecode</em>. You can look at them:</p>
+<div class="cell"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> dis
+
+dis.dis(<span class="t-s">"mean = (400 + 600) / 2"</span>)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>  0           RESUME                   0
+
+  1           LOAD_CONST               2 (500.0)
+              STORE_NAME               0 (mean)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+</pre></div></div><p>The output differs between versions of Python. Here Python calculated the answer already while it was translating: it loads the constant 500.0 and gives it the name <code class="docutils literal notranslate"><span class="pre">mean</span></code>.</p>
+<p>It helps to know your version of Python when you search for help:</p>
+<div class="cell"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> sys
+
+<span class="t-b">print</span>(sys.version_info.major, sys.version_info.minor)
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>3 14
+</pre></div></div></section>
+<section id="in-short">
+<span id="112-in-short"></span><h2>1.12 In short<a class="headerlink" href="#in-short" title="Link to this heading">¶</a></h2>
+<div class="patterns"><div class="pattern p-any"><div><h4>Show something</h4><p>Text in quotes, commas between values.</p></div><pre class="hl"><code><span class="t-b">print</span>(<span class="t-s">"Mean:"</span>, <span class="t-n">512</span>, <span class="t-s">"ms"</span>)</code></pre></div><div class="pattern p-any"><div><h4>Explain why</h4><p>Python skips everything after <code class="literal">#</code>.</p></div><pre class="hl"><code><span class="t-c"># the first block is practice</span>
+<span class="t-b">print</span>(<span class="t-n">3</span> * <span class="t-n">40</span>)</code></pre></div></div><p><strong>Words to know</strong></p>
+<dl class="simple myst">
+<dt>Program</dt><dd><p>A list of instructions for a computer.</p>
+</dd>
+<dt>Output</dt><dd><p>What a program gives back: text, a figure, a file.</p>
+</dd>
+<dt>String</dt><dd><p>A piece of text, between quotes.</p>
+</dd>
+<dt>Comment</dt><dd><p>A note for people. It starts with <code class="docutils literal notranslate"><span class="pre">#</span></code>.</p>
+</dd>
+<dt>Bug, debugging</dt><dd><p>A mistake in a program; finding and repairing it.</p>
+</dd>
+<dt>Syntax error</dt><dd><p>Python cannot read the program. Nothing runs.</p>
+</dd>
+<dt>Runtime error</dt><dd><p>Python stops while the program runs.</p>
+</dd>
+<dt>Logic error</dt><dd><p>The program runs, but does not do what you meant.</p>
+</dd>
+</dl>
+</section>
+<section id="exercises">
+<span id="113-exercises"></span><h2>1.13 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">¶</a></h2>
+<p>Do the exercises of your own level and of the levels below it. <span class="badge badge-core" title="Everyone">Core</span> is for everyone.</p>
+<p><em>Check my answer</em> tells you whether you are there.</p>
+<div class="exercise lv-core docutils container" id="ex-welcome">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 1.1</span> <strong>Welcome</strong></p><p>Write a program that shows these two lines.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-c"># your code here</span>
+</code></pre></div></div><div class="expect" data-expect="Welcome to the attention task.
+Please turn off your phone."><span class="out-label">Your output should be</span><pre>Welcome to the attention task.
+Please turn off your phone.</pre></div><details class="hint"><summary>Hint 1</summary><p>You need two lines of code. Each has a <code class="docutils literal notranslate"><span class="pre">print</span></code>, brackets and quotes.</p>
+</details></div>
+<div class="exercise lv-core docutils container" id="ex-calculate">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 1.2</span> <strong>Let Python calculate</strong></p><p>A task has 4 blocks of 36 trials. Show the total number of trials. Let Python do the calculation.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-b">print</span>(<span class="t-s">"Trials in total:"</span>, )
+</code></pre></div></div><div class="expect" data-expect="Trials in total: 144"><span class="out-label">Your output should be</span><pre>Trials in total: 144</pre></div><details class="hint"><summary>Hint 1</summary><p>Put <code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">*</span> <span class="pre">36</span></code> after the comma, without quotes.</p>
+</details></div>
+<div class="exercise lv-core docutils container" id="ex-repair1">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 1.3</span> <strong>Repair it</strong></p><p>This program has three mistakes. Repair them one by one, and read the message each time.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-b">print</span>("Block <span class="t-n">1</span> <span class="t-k">is</span> finished.)
+Print(<span class="t-s">"Take a break of"</span>, <span class="t-n">2</span> <span class="t-s">"minutes."</span>)
+</code></pre></div></div><div class="expect" data-expect="Block 1 is finished.
+Take a break of 2 minutes."><span class="out-label">Your output should be</span><pre>Block 1 is finished.
+Take a break of 2 minutes.</pre></div><details class="hint"><summary>Hint 1</summary><p>Look at the quotes in the first line. Look at the first letter of the second line.</p>
+</details><details class="hint"><summary>Hint 2</summary><p>Between the number and the text after it, something is missing.</p>
+</details></div>
+<div class="exercise lv-core docutils container" id="ex-meanage">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 1.4</span> <strong>Wrong, but no message</strong></p><p>This program should show the mean age of four participants. It runs, but the answer cannot be right. Why not? Repair it.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-c"># mean age of four participants</span>
+<span class="t-b">print</span>(<span class="t-s">"Mean age:"</span>, <span class="t-n">19</span> + <span class="t-n">21</span> + <span class="t-n">24</span> + <span class="t-n">20</span> / <span class="t-n">4</span>)
+</code></pre></div></div><div class="expect" data-expect="Mean age: 21.0"><span class="out-label">Your output should be</span><pre>Mean age: 21.0</pre></div><details class="hint"><summary>Hint 1</summary><p>Nobody in this group is 69. Which calculation does Python do first? Use brackets.</p>
+</details></div>
+<div class="exercise lv-star docutils container" id="ex-dataline">
+<p class="ex-head"><span class="badge badge-star" title="Intermediate and Advanced">★</span><span class="ex-no">Exercise 1.5</span> <strong>A line of data</strong></p><p>Data files often look like this. Make this line with one <code class="docutils literal notranslate"><span class="pre">print</span></code> and four values. Use <code class="docutils literal notranslate"><span class="pre">sep</span></code>.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-b">print</span>(<span class="t-s">"P07"</span>, <span class="t-s">"red"</span>, <span class="t-n">634</span>, <span class="t-s">"correct"</span>)
+</code></pre></div></div><div class="expect" data-expect="P07,red,634,correct"><span class="out-label">Your output should be</span><pre>P07,red,634,correct</pre></div><details class="hint"><summary>Hint 1</summary><p>Look at the first example in section 1.9.</p>
+</details></div>
+<div class="exercise lv-star docutils container" id="ex-stimulus">
+<p class="ex-head"><span class="badge badge-star" title="Intermediate and Advanced">★</span><span class="ex-no">Exercise 1.6</span> <strong>Draw a stimulus</strong></p><p>Show this picture: a cross in a frame. Use one <code class="docutils literal notranslate"><span class="pre">print</span></code> and a text with three quotes.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-c"># your code here</span>
+</code></pre></div></div><div class="expect" data-expect="+-------+
+|   |   |
+| --+-- |
+|   |   |
++-------+"><span class="out-label">Your output should be</span><pre>+-------+
+|   |   |
+| --+-- |
+|   |   |
++-------+</pre></div><details class="hint"><summary>Hint 1</summary><p>If your output starts with an empty line, that is fine. It comes from the new line after the first three quotes.</p>
+</details></div>
+<div class="exercise lv-star docutils container" id="ex-loading">
+<p class="ex-head"><span class="badge badge-star" title="Intermediate and Advanced">★</span><span class="ex-no">Exercise 1.7</span> <strong>Loading</strong></p><p>Use <strong>three</strong> <code class="docutils literal notranslate"><span class="pre">print</span></code> lines to make this <strong>one</strong> line of output.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-b">print</span>(<span class="t-s">"Block 1"</span>)
+<span class="t-b">print</span>(<span class="t-s">"Block 2"</span>)
+<span class="t-b">print</span>(<span class="t-s">"Block 3"</span>)
+</code></pre></div></div><div class="expect" data-expect="Block 1 &gt; Block 2 &gt; Block 3"><span class="out-label">Your output should be</span><pre>Block 1 &gt; Block 2 &gt; Block 3</pre></div><details class="hint"><summary>Hint 1</summary><p>A <code class="docutils literal notranslate"><span class="pre">print</span></code> normally ends with a new line. With <code class="docutils literal notranslate"><span class="pre">end</span></code> you choose something else.</p>
+</details></div>
+<div class="exercise lv-star2 docutils container" id="ex-zen">
+<p class="ex-head"><span class="badge badge-star2" title="Advanced">★★</span><span class="ex-no">Exercise 1.8</span> <strong>Read the source</strong></p><p>Python has a hidden text about good programs. Run <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">this</span></code> in an empty cell to read it. Then show the line that fits what you learned in this chapter about errors: the line about errors that pass silently.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-c"># your code here</span>
+</code></pre></div></div><div class="expect" data-expect="Errors should never pass silently."><span class="out-label">Your output should be</span><pre>Errors should never pass silently.</pre></div><details class="hint"><summary>Hint 1</summary><p>You only have to print that one line yourself. The question is whether you can find it, and whether you agree with it.</p>
+</details></div>
+</section>
+<section id="sources">
+<h2>Sources<a class="headerlink" href="#sources" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Chi, M. T. H., De Leeuw, N., Chiu, M.-H., &amp; LaVancher, C. (1994). Eliciting self-explanations improves understanding. <em>Cognitive Science, 18</em>(3), 439-477. <a class="reference external" href="https://doi.org/10.1207/s15516709cog1803_3">doi.org/10.1207/s15516709cog1803_3</a></p></li>
+</ol>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="ch02_values-and-variables.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">2. Values and variables</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="index.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Home</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; Peter Wentworth, Jeffrey Elkner, Allen B. Downey and Chris Meyers; edition 2026-2027: Mark Span
+            </div>
+            Made with 
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">1. Your first program</a><ul>
+<li><a class="reference internal" href="#why-would-a-psychologist-program">1.1 Why would a psychologist program?</a></li>
+<li><a class="reference internal" href="#what-is-a-program">1.2 What is a program?</a></li>
+<li><a class="reference internal" href="#python-in-jupyter">1.3 Python in Jupyter</a></li>
+<li><a class="reference internal" href="#say-something-print">1.4 Say something: <code class="docutils literal notranslate"><span class="pre">print</span></code></a><ul>
+<li><a class="reference internal" href="#notes-to-yourself">Notes to yourself</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#from-top-to-bottom">1.5 From top to bottom</a></li>
+<li><a class="reference internal" href="#three-kinds-of-mistakes">1.6 Three kinds of mistakes</a></li>
+<li><a class="reference internal" href="#how-to-read-an-error-message">1.7 How to read an error message</a></li>
+<li><a class="reference internal" href="#debugging-is-an-experiment">1.8 Debugging is an experiment</a></li>
+<li><a class="reference internal" href="#more-about-print">1.9 <span class="badge badge-star" title="Intermediate and Advanced">★</span> More about <code class="docutils literal notranslate"><span class="pre">print</span></code></a></li>
+<li><a class="reference internal" href="#human-language-and-computer-language">1.10 <span class="badge badge-star" title="Intermediate and Advanced">★</span> Human language and computer language</a></li>
+<li><a class="reference internal" href="#what-happens-when-you-press-run">1.11 <span class="badge badge-star2" title="Advanced">★★</span> What happens when you press Run?</a></li>
+<li><a class="reference internal" href="#in-short">1.12 In short</a></li>
+<li><a class="reference internal" href="#exercises">1.13 Exercises</a></li>
+<li><a class="reference internal" href="#sources">Sources</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script>window.P4P = {"flow": {"for": "rep", "while": "rep", "in": "rep", "break": "rep", "continue": "rep", "if": "cho", "elif": "cho", "else": "cho"}, "key": ["False", "None", "True", "and", "as", "assert", "class", "def", "del", "except", "finally", "from", "global", "import", "is", "lambda", "nonlocal", "not", "or", "pass", "raise", "return", "try", "with", "yield"], "fn": ["abs", "all", "any", "bool", "dict", "enumerate", "float", "help", "input", "int", "isinstance", "len", "list", "max", "min", "open", "print", "range", "repr", "reversed", "round", "set", "sorted", "str", "sum", "tuple", "type", "zip"]};</script>
+    <script src="_static/documentation_options.js?v=7f41d439"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/book.js?v=785dfff1"></script>
+    </body>
+</html>

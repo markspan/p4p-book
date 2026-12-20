@@ -1,0 +1,628 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="author" title="About these documents" href="about.html"><link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Quick reference" href="reference.html"><link rel="prev" title="Meeting 1: first numbers" href="work01_first-numbers.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Meeting 2: all rows at once - Programming for Psychologists</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/book.css?v=62bbe3ed" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --ink: #17202e;
+  --ink-2: #55617a;
+  --paper: #ffffff;
+  --panel: #f3f6fb;
+  --line: #dbe2ee;
+  --line-2: #b9c4d8;
+  --rep: #2a62c9;
+  --rep-text: #1f51b0;
+  --rep-solid: #2459bd;
+  --rep-soft: #e8f0fe;
+  --cho: #d9600f;
+  --cho-text: #a94400;
+  --cho-solid: #b84d06;
+  --cho-soft: #fdeee2;
+  --hero: #f3f6fb;
+  --lab: #eef3ee;
+  --now: #d9e6fd;
+  --select: #bcd2fb;
+  --focus: #7aa5f2;
+  --good: #1f7a45;
+  --good-text: #17613a;
+  --good-soft: #e4f4ea;
+  --bad: #c0303d;
+  --bad-text: #a8232f;
+  --bad-soft: #fdeaec;
+  --code-str: #17613a;
+  --code-num: #7a3aa0;
+  --code-fn: #3c4a63;
+  --ink-red: #cf2436;
+  --ink-green: #1a7f37;
+  --ink-blue: #1c5fd0;
+  --font-stack: "Atkinson Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-stack--monospace: "Atkinson Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --color-brand-primary: #1f51b0;
+  --color-brand-content: #1f51b0;
+  --color-brand-visited: #1f51b0;
+  --color-foreground-primary: #17202e;
+  --color-foreground-secondary: #55617a;
+  --color-foreground-muted: #55617a;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f3f6fb;
+  --color-background-border: #dbe2ee;
+  --color-sidebar-background: #f3f6fb;
+  --color-sidebar-background-border: #dbe2ee;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --ink: #e8ecf4;
+  --ink-2: #a4b0c6;
+  --paper: #10151f;
+  --panel: #171e2b;
+  --line: #283245;
+  --line-2: #42506a;
+  --rep: #4a86ec;
+  --rep-text: #8ab4ff;
+  --rep-solid: #2f66cc;
+  --rep-soft: #18263f;
+  --cho: #d9701f;
+  --cho-text: #ffa868;
+  --cho-solid: #b2530f;
+  --cho-soft: #33210f;
+  --hero: #131a27;
+  --lab: #16241d;
+  --now: #22365b;
+  --select: #34528a;
+  --focus: #6d9cf5;
+  --good: #46b877;
+  --good-text: #7ad7a0;
+  --good-soft: #12291d;
+  --bad: #ef6a76;
+  --bad-text: #ff9aa3;
+  --bad-soft: #331a1f;
+  --code-str: #8fd6a8;
+  --code-num: #d0a5ee;
+  --code-fn: #c3cde0;
+  --ink-red: #ff7b86;
+  --ink-green: #5fd08a;
+  --ink-blue: #7fb0ff;
+  --font-stack: "Atkinson Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-stack--monospace: "Atkinson Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --color-brand-primary: #8ab4ff;
+  --color-brand-content: #8ab4ff;
+  --color-brand-visited: #8ab4ff;
+  --color-foreground-primary: #e8ecf4;
+  --color-foreground-secondary: #a4b0c6;
+  --color-foreground-muted: #a4b0c6;
+  --color-background-primary: #10151f;
+  --color-background-secondary: #171e2b;
+  --color-background-border: #283245;
+  --color-sidebar-background: #171e2b;
+  --color-sidebar-background-border: #283245;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --ink: #e8ecf4;
+  --ink-2: #a4b0c6;
+  --paper: #10151f;
+  --panel: #171e2b;
+  --line: #283245;
+  --line-2: #42506a;
+  --rep: #4a86ec;
+  --rep-text: #8ab4ff;
+  --rep-solid: #2f66cc;
+  --rep-soft: #18263f;
+  --cho: #d9701f;
+  --cho-text: #ffa868;
+  --cho-solid: #b2530f;
+  --cho-soft: #33210f;
+  --hero: #131a27;
+  --lab: #16241d;
+  --now: #22365b;
+  --select: #34528a;
+  --focus: #6d9cf5;
+  --good: #46b877;
+  --good-text: #7ad7a0;
+  --good-soft: #12291d;
+  --bad: #ef6a76;
+  --bad-text: #ff9aa3;
+  --bad-soft: #331a1f;
+  --code-str: #8fd6a8;
+  --code-num: #d0a5ee;
+  --code-fn: #c3cde0;
+  --ink-red: #ff7b86;
+  --ink-green: #5fd08a;
+  --ink-blue: #7fb0ff;
+  --font-stack: "Atkinson Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-stack--monospace: "Atkinson Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --color-brand-primary: #8ab4ff;
+  --color-brand-content: #8ab4ff;
+  --color-brand-visited: #8ab4ff;
+  --color-foreground-primary: #e8ecf4;
+  --color-foreground-secondary: #a4b0c6;
+  --color-foreground-muted: #a4b0c6;
+  --color-background-primary: #10151f;
+  --color-background-secondary: #171e2b;
+  --color-background-border: #283245;
+  --color-sidebar-background: #171e2b;
+  --color-sidebar-background-border: #283245;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">Programming for Psychologists</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  
+  <span class="sidebar-brand-text">Programming for Psychologists</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Read</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch01_first-program.html">1. Your first program</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_values-and-variables.html">2. Values and variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_program-flow.html">3. Program flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_functions.html">4. Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_recursion.html">5. Recursion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_collections.html">6. Text, lists, dictionaries and sets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_plotting.html">7. Plotting with matplotlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_numpy.html">8. NumPy: whole tables at once</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_fitting.html">9. Fitting a model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_files.html">10. Files</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Work with the data</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="work01_first-numbers.html">Meeting 1: first numbers</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Meeting 2: all rows at once</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Look up</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="reference.html">Quick reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="next.html">After this course</a></li>
+<li class="toctree-l1"><a class="reference internal" href="about.html">About this book</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contrib.html">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gfdl.html">GNU Free Documentation License</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="meeting-2-all-rows-at-once">
+<h1>Meeting 2: all rows at once<a class="headerlink" href="#meeting-2-all-rows-at-once" title="Link to this heading">¶</a></h1>
+<header class="hero"><div class="hero-art" aria-hidden="true"><svg preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420"><defs><marker id="hero_work-i" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--ink-2)"/></marker><marker id="hero_work-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--rep)"/></marker><marker id="hero_work-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--cho)"/></marker></defs><path opacity=".5" d="M0 361 L15 361 L30 361 L45 361 L60 361 L75 361 L90 361 L105 361 L120 361 L135 361 L150 361 L165 361 L180 361 L195 361 L210 361 L225 361 L240 361 L255 361 L270 361 L285 361 L300 361 L315 359 L330 357 L345 352 L360 343 L375 328 L390 306 L405 275 L420 238 L435 199 L450 162 L465 137 L480 128 L495 136 L510 144 L525 152 L540 159 L555 166 L570 173 L585 179 L600 186 L615 192 L630 198 L645 204 L660 209 L675 214 L690 219 L705 224 L720 229 L735 234 L750 238 L765 243 L780 247 L795 251 L810 255 L825 258 L840 262 L855 265 L870 269 L885 272 L900 275 L915 278 L930 281 L945 284 L960 287 L975 289 L990 292 L1005 294 L1020 296 L1035 299 L1050 301 L1065 303 L1080 305 L1095 307 L1110 309 L1125 311 L1140 313 L1155 314 L1170 316 L1185 317 L1200 319" fill="none" stroke="var(--rep)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 380 L15 380 L30 380 L45 380 L60 380 L75 380 L90 380 L105 380 L120 380 L135 380 L150 380 L165 380 L180 380 L195 380 L210 380 L225 380 L240 380 L255 380 L270 380 L285 379 L300 379 L315 377 L330 374 L345 368 L360 356 L375 337 L390 307 L405 267 L420 218 L435 166 L450 119 L465 86 L480 74 L495 102 L510 127 L525 150 L540 171 L555 190 L570 207 L585 223 L600 237 L615 250 L630 262 L645 273 L660 282 L675 291 L690 299 L705 307 L720 313 L735 319 L750 325 L765 330 L780 334 L795 338 L810 342 L825 346 L840 349 L855 352 L870 354 L885 356 L900 359 L915 360 L930 362 L945 364 L960 365 L975 367 L990 368 L1005 369 L1020 370 L1035 371 L1050 372 L1065 372 L1080 373 L1095 374 L1110 374 L1125 375 L1140 375 L1155 376 L1170 376 L1185 376 L1200 377" fill="none" stroke="var(--cho)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 376 L15 376 L30 376 L45 376 L60 376 L75 376 L90 376 L105 376 L120 376 L135 376 L150 376 L165 376 L180 376 L195 376 L210 376 L225 376 L240 376 L255 376 L270 376 L285 376 L300 375 L315 373 L330 370 L345 364 L360 352 L375 332 L390 302 L405 261 L420 212 L435 158 L450 110 L465 76 L480 64 L495 79 L510 93 L525 106 L540 118 L555 130 L570 142 L585 153 L600 163 L615 173 L630 183 L645 192 L660 200 L675 208 L690 216 L705 224 L720 231 L735 237 L750 244 L765 250 L780 256 L795 262 L810 267 L825 272 L840 277 L855 281 L870 286 L885 290 L900 294 L915 298 L930 301 L945 305 L960 308 L975 311 L990 314 L1005 317 L1020 320 L1035 323 L1050 325 L1065 327 L1080 330 L1095 332 L1110 334 L1125 336 L1140 338 L1155 340 L1170 341 L1185 343 L1200 344" fill="none" stroke="var(--rep)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 378 L15 378 L30 378 L45 378 L60 378 L75 378 L90 378 L105 378 L120 378 L135 378 L150 378 L165 378 L180 378 L195 378 L210 378 L225 378 L240 378 L255 378 L270 378 L285 378 L300 377 L315 376 L330 373 L345 368 L360 358 L375 341 L390 316 L405 282 L420 240 L435 196 L450 156 L465 127 L480 117 L495 139 L510 159 L525 178 L540 194 L555 210 L570 224 L585 237 L600 249 L615 260 L630 270 L645 279 L660 287 L675 295 L690 302 L705 308 L720 314 L735 319 L750 324 L765 329 L780 333 L795 337 L810 340 L825 343 L840 346 L855 349 L870 351 L885 354 L900 356 L915 358 L930 359 L945 361 L960 362 L975 364 L990 365 L1005 366 L1020 367 L1035 368 L1050 369 L1065 370 L1080 370 L1095 371 L1110 371 L1125 372 L1140 373 L1155 373 L1170 373 L1185 374 L1200 374" fill="none" stroke="var(--cho)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 357 L15 357 L30 357 L45 357 L60 357 L75 357 L90 357 L105 357 L120 357 L135 357 L150 357 L165 357 L180 357 L195 357 L210 357 L225 357 L240 357 L255 357 L270 357 L285 357 L300 357 L315 355 L330 352 L345 347 L360 336 L375 318 L390 292 L405 256 L420 212 L435 164 L450 122 L465 92 L480 81 L495 95 L510 108 L525 121 L540 133 L555 145 L570 156 L585 166 L600 176 L615 185 L630 194 L645 202 L660 210 L675 218 L690 225 L705 232 L720 238 L735 244 L750 250 L765 256 L780 261 L795 266 L810 271 L825 275 L840 279 L855 283 L870 287 L885 291 L900 294 L915 297 L930 300 L945 303 L960 306 L975 309 L990 311 L1005 314 L1020 316 L1035 318 L1050 320 L1065 322 L1080 324 L1095 326 L1110 327 L1125 329 L1140 330 L1155 332 L1170 333 L1185 334 L1200 335" fill="none" stroke="var(--rep)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 368 L15 368 L30 368 L45 368 L60 368 L75 368 L90 368 L105 368 L120 368 L135 368 L150 368 L165 368 L180 368 L195 368 L210 368 L225 368 L240 368 L255 368 L270 368 L285 368 L300 368 L315 367 L330 365 L345 361 L360 354 L375 343 L390 326 L405 303 L420 274 L435 244 L450 216 L465 197 L480 190 L495 202 L510 214 L525 224 L540 234 L555 244 L570 252 L585 260 L600 268 L615 275 L630 281 L645 287 L660 293 L675 298 L690 303 L705 307 L720 312 L735 316 L750 319 L765 323 L780 326 L795 329 L810 331 L825 334 L840 336 L855 338 L870 341 L885 342 L900 344 L915 346 L930 347 L945 349 L960 350 L975 351 L990 353 L1005 354 L1020 355 L1035 356 L1050 356 L1065 357 L1080 358 L1095 359 L1110 359 L1125 360 L1140 361 L1155 361 L1170 362 L1185 362 L1200 362" fill="none" stroke="var(--cho)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 334 L15 334 L30 334 L45 334 L60 334 L75 334 L90 334 L105 334 L120 334 L135 334 L150 334 L165 334 L180 334 L195 334 L210 334 L225 334 L240 334 L255 334 L270 334 L285 334 L300 333 L315 332 L330 329 L345 324 L360 315 L375 300 L390 277 L405 245 L420 207 L435 166 L450 128 L465 102 L480 93 L495 104 L510 115 L525 126 L540 135 L555 145 L570 154 L585 162 L600 171 L615 178 L630 186 L645 193 L660 200 L675 206 L690 212 L705 218 L720 223 L735 229 L750 234 L765 238 L780 243 L795 247 L810 251 L825 255 L840 259 L855 263 L870 266 L885 269 L900 272 L915 275 L930 278 L945 281 L960 283 L975 286 L990 288 L1005 290 L1020 292 L1035 294 L1050 296 L1065 298 L1080 300 L1095 301 L1110 303 L1125 304 L1140 306 L1155 307 L1170 308 L1185 309 L1200 311" fill="none" stroke="var(--rep)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 361 L15 361 L30 361 L45 361 L60 361 L75 361 L90 361 L105 361 L120 361 L135 361 L150 361 L165 361 L180 361 L195 361 L210 361 L225 361 L240 361 L255 361 L270 361 L285 360 L300 360 L315 359 L330 356 L345 349 L360 338 L375 320 L390 292 L405 254 L420 208 L435 159 L450 114 L465 83 L480 71 L495 102 L510 129 L525 153 L540 175 L555 194 L570 211 L585 227 L600 241 L615 253 L630 265 L645 275 L660 284 L675 292 L690 299 L705 305 L720 311 L735 316 L750 321 L765 325 L780 329 L795 332 L810 335 L825 338 L840 340 L855 342 L870 344 L885 346 L900 348 L915 349 L930 350 L945 351 L960 352 L975 353 L990 354 L1005 355 L1020 355 L1035 356 L1050 356 L1065 357 L1080 357 L1095 358 L1110 358 L1125 358 L1140 359 L1155 359 L1170 359 L1185 359 L1200 359" fill="none" stroke="var(--cho)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 365 L15 365 L30 365 L45 365 L60 365 L75 365 L90 365 L105 365 L120 365 L135 365 L150 365 L165 365 L180 365 L195 365 L210 365 L225 365 L240 365 L255 365 L270 365 L285 365 L300 365 L315 364 L330 362 L345 359 L360 352 L375 342 L390 326 L405 304 L420 277 L435 248 L450 222 L465 204 L480 197 L495 206 L510 214 L525 221 L540 228 L555 235 L570 242 L585 248 L600 254 L615 259 L630 265 L645 270 L660 274 L675 279 L690 283 L705 287 L720 291 L735 295 L750 299 L765 302 L780 305 L795 308 L810 311 L825 314 L840 316 L855 319 L870 321 L885 323 L900 325 L915 327 L930 329 L945 331 L960 333 L975 334 L990 336 L1005 337 L1020 339 L1035 340 L1050 341 L1065 343 L1080 344 L1095 345 L1110 346 L1125 347 L1140 348 L1155 349 L1170 349 L1185 350 L1200 351" fill="none" stroke="var(--rep)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 359 L15 359 L30 359 L45 359 L60 359 L75 359 L90 359 L105 359 L120 359 L135 359 L150 359 L165 359 L180 359 L195 359 L210 359 L225 359 L240 359 L255 359 L270 359 L285 359 L300 358 L315 357 L330 354 L345 348 L360 337 L375 319 L390 292 L405 256 L420 211 L435 163 L450 120 L465 89 L480 78 L495 97 L510 115 L525 132 L540 147 L555 162 L570 175 L585 187 L600 199 L615 210 L630 220 L645 230 L660 238 L675 247 L690 254 L705 261 L720 268 L735 274 L750 280 L765 285 L780 290 L795 295 L810 299 L825 303 L840 307 L855 311 L870 314 L885 317 L900 320 L915 322 L930 325 L945 327 L960 329 L975 331 L990 333 L1005 335 L1020 337 L1035 338 L1050 340 L1065 341 L1080 342 L1095 343 L1110 344 L1125 345 L1140 346 L1155 347 L1170 348 L1185 349 L1200 349" fill="none" stroke="var(--cho)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 370 L15 370 L30 370 L45 370 L60 370 L75 370 L90 370 L105 370 L120 370 L135 370 L150 370 L165 370 L180 370 L195 370 L210 370 L225 370 L240 369 L255 369 L270 369 L285 369 L300 369 L315 368 L330 366 L345 362 L360 354 L375 342 L390 323 L405 297 L420 265 L435 231 L450 201 L465 179 L480 171 L495 179 L510 187 L525 194 L540 201 L555 207 L570 213 L585 220 L600 225 L615 231 L630 236 L645 242 L660 247 L675 251 L690 256 L705 260 L720 265 L735 269 L750 273 L765 276 L780 280 L795 284 L810 287 L825 290 L840 293 L855 296 L870 299 L885 302 L900 304 L915 307 L930 309 L945 312 L960 314 L975 316 L990 318 L1005 320 L1020 322 L1035 324 L1050 326 L1065 327 L1080 329 L1095 331 L1110 332 L1125 334 L1140 335 L1155 336 L1170 338 L1185 339 L1200 340" fill="none" stroke="var(--rep)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 370 L15 370 L30 370 L45 370 L60 370 L75 370 L90 370 L105 370 L120 370 L135 370 L150 370 L165 370 L180 370 L195 370 L210 370 L225 370 L240 370 L255 370 L270 370 L285 370 L300 369 L315 368 L330 365 L345 358 L360 347 L375 328 L390 300 L405 261 L420 214 L435 164 L450 118 L465 86 L480 74 L495 107 L510 137 L525 163 L540 186 L555 207 L570 225 L585 241 L600 256 L615 268 L630 280 L645 290 L660 299 L675 307 L690 314 L705 320 L720 326 L735 331 L750 335 L765 339 L780 342 L795 346 L810 348 L825 351 L840 353 L855 355 L870 357 L885 358 L900 359 L915 361 L930 362 L945 363 L960 363 L975 364 L990 365 L1005 365 L1020 366 L1035 366 L1050 367 L1065 367 L1080 367 L1095 368 L1110 368 L1125 368 L1140 368 L1155 369 L1170 369 L1185 369 L1200 369" fill="none" stroke="var(--cho)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 377 L15 377 L30 377 L45 377 L60 377 L75 377 L90 377 L105 377 L120 377 L135 377 L150 377 L165 377 L180 377 L195 377 L210 377 L225 377 L240 377 L255 377 L270 377 L285 377 L300 376 L315 375 L330 372 L345 365 L360 353 L375 334 L390 304 L405 264 L420 215 L435 162 L450 115 L465 81 L480 69 L495 82 L510 94 L525 106 L540 117 L555 128 L570 138 L585 148 L600 158 L615 167 L630 176 L645 184 L660 192 L675 200 L690 207 L705 214 L720 221 L735 228 L750 234 L765 240 L780 246 L795 251 L810 256 L825 261 L840 266 L855 271 L870 275 L885 280 L900 284 L915 288 L930 291 L945 295 L960 298 L975 302 L990 305 L1005 308 L1020 311 L1035 313 L1050 316 L1065 319 L1080 321 L1095 323 L1110 326 L1125 328 L1140 330 L1155 332 L1170 334 L1185 336 L1200 337" fill="none" stroke="var(--rep)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 379 L15 379 L30 379 L45 379 L60 379 L75 379 L90 379 L105 379 L120 379 L135 379 L150 379 L165 379 L180 379 L195 379 L210 379 L225 379 L240 379 L255 379 L270 379 L285 379 L300 378 L315 377 L330 374 L345 369 L360 360 L375 345 L390 322 L405 291 L420 253 L435 212 L450 176 L465 150 L480 140 L495 161 L510 180 L525 197 L540 213 L555 227 L570 240 L585 252 L600 263 L615 273 L630 283 L645 291 L660 299 L675 306 L690 312 L705 318 L720 323 L735 328 L750 332 L765 336 L780 340 L795 343 L810 346 L825 349 L840 352 L855 354 L870 356 L885 358 L900 360 L915 362 L930 363 L945 365 L960 366 L975 367 L990 368 L1005 369 L1020 370 L1035 371 L1050 371 L1065 372 L1080 373 L1095 373 L1110 374 L1125 374 L1140 374 L1155 375 L1170 375 L1185 375 L1200 376" fill="none" stroke="var(--cho)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 374 L15 374 L30 374 L45 374 L60 374 L75 374 L90 374 L105 374 L120 374 L135 374 L150 374 L165 374 L180 374 L195 374 L210 374 L225 374 L240 374 L255 374 L270 374 L285 374 L300 373 L315 372 L330 369 L345 362 L360 350 L375 330 L390 300 L405 259 L420 209 L435 156 L450 108 L465 74 L480 61 L495 76 L510 90 L525 104 L540 117 L555 129 L570 141 L585 152 L600 163 L615 173 L630 182 L645 192 L660 200 L675 209 L690 217 L705 224 L720 231 L735 238 L750 245 L765 251 L780 257 L795 262 L810 268 L825 273 L840 278 L855 282 L870 287 L885 291 L900 295 L915 299 L930 302 L945 306 L960 309 L975 312 L990 315 L1005 318 L1020 321 L1035 323 L1050 326 L1065 328 L1080 330 L1095 332 L1110 334 L1125 336 L1140 338 L1155 340 L1170 341 L1185 343 L1200 345" fill="none" stroke="var(--rep)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 351 L15 351 L30 351 L45 351 L60 351 L75 351 L90 351 L105 351 L120 351 L135 351 L150 351 L165 351 L180 351 L195 351 L210 351 L225 351 L240 351 L255 351 L270 351 L285 351 L300 351 L315 350 L330 348 L345 344 L360 338 L375 327 L390 310 L405 288 L420 260 L435 231 L450 205 L465 186 L480 179 L495 199 L510 216 L525 231 L540 244 L555 256 L570 267 L585 276 L600 285 L615 292 L630 299 L645 305 L660 310 L675 315 L690 319 L705 322 L720 326 L735 328 L750 331 L765 333 L780 335 L795 337 L810 339 L825 340 L840 341 L855 342 L870 343 L885 344 L900 345 L915 346 L930 346 L945 347 L960 347 L975 348 L990 348 L1005 348 L1020 349 L1035 349 L1050 349 L1065 349 L1080 350 L1095 350 L1110 350 L1125 350 L1140 350 L1155 350 L1170 350 L1185 350 L1200 351" fill="none" stroke="var(--cho)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 380 L15 380 L30 380 L45 380 L60 380 L75 380 L90 380 L105 380 L120 380 L135 380 L150 380 L165 380 L180 380 L195 380 L210 380 L225 380 L240 380 L255 380 L270 380 L285 379 L300 379 L315 378 L330 376 L345 372 L360 365 L375 353 L390 335 L405 311 L420 281 L435 249 L450 221 L465 200 L480 193 L495 199 L510 205 L525 211 L540 217 L555 222 L570 227 L585 232 L600 237 L615 242 L630 247 L645 251 L660 255 L675 260 L690 264 L705 267 L720 271 L735 275 L750 278 L765 282 L780 285 L795 288 L810 291 L825 294 L840 297 L855 300 L870 302 L885 305 L900 307 L915 310 L930 312 L945 314 L960 317 L975 319 L990 321 L1005 323 L1020 325 L1035 326 L1050 328 L1065 330 L1080 332 L1095 333 L1110 335 L1125 336 L1140 338 L1155 339 L1170 340 L1185 342 L1200 343" fill="none" stroke="var(--rep)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 379 L15 379 L30 379 L45 379 L60 379 L75 379 L90 379 L105 379 L120 379 L135 379 L150 379 L165 379 L180 379 L195 379 L210 379 L225 379 L240 379 L255 379 L270 379 L285 379 L300 378 L315 377 L330 375 L345 369 L360 360 L375 344 L390 321 L405 288 L420 249 L435 207 L450 169 L465 142 L480 132 L495 149 L510 164 L525 179 L540 192 L555 205 L570 217 L585 228 L600 238 L615 248 L630 257 L645 265 L660 273 L675 280 L690 287 L705 293 L720 299 L735 304 L750 309 L765 314 L780 318 L795 323 L810 326 L825 330 L840 333 L855 336 L870 339 L885 342 L900 345 L915 347 L930 349 L945 351 L960 353 L975 355 L990 356 L1005 358 L1020 359 L1035 361 L1050 362 L1065 363 L1080 364 L1095 365 L1110 366 L1125 367 L1140 368 L1155 369 L1170 369 L1185 370 L1200 371" fill="none" stroke="var(--cho)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 334 L15 334 L30 334 L45 334 L60 334 L75 334 L90 334 L105 334 L120 334 L135 334 L150 334 L165 334 L180 334 L195 334 L210 334 L225 334 L240 334 L255 334 L270 334 L285 334 L300 333 L315 332 L330 330 L345 325 L360 315 L375 300 L390 277 L405 246 L420 208 L435 167 L450 130 L465 104 L480 95 L495 105 L510 115 L525 124 L540 133 L555 142 L570 150 L585 158 L600 165 L615 173 L630 179 L645 186 L660 192 L675 198 L690 204 L705 210 L720 215 L735 220 L750 225 L765 230 L780 234 L795 238 L810 243 L825 247 L840 250 L855 254 L870 257 L885 261 L900 264 L915 267 L930 270 L945 272 L960 275 L975 278 L990 280 L1005 282 L1020 284 L1035 287 L1050 289 L1065 291 L1080 292 L1095 294 L1110 296 L1125 298 L1140 299 L1155 301 L1170 302 L1185 303 L1200 305" fill="none" stroke="var(--rep)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 348 L15 348 L30 348 L45 348 L60 348 L75 348 L90 348 L105 348 L120 348 L135 348 L150 348 L165 348 L180 348 L195 348 L210 348 L225 348 L240 348 L255 348 L270 348 L285 348 L300 347 L315 346 L330 344 L345 339 L360 331 L375 317 L390 296 L405 267 L420 231 L435 193 L450 159 L465 135 L480 126 L495 142 L510 156 L525 169 L540 181 L555 192 L570 203 L585 213 L600 222 L615 231 L630 239 L645 246 L660 253 L675 260 L690 266 L705 271 L720 277 L735 281 L750 286 L765 290 L780 294 L795 298 L810 301 L825 305 L840 307 L855 310 L870 313 L885 315 L900 317 L915 320 L930 322 L945 323 L960 325 L975 327 L990 328 L1005 329 L1020 331 L1035 332 L1050 333 L1065 334 L1080 335 L1095 336 L1110 337 L1125 337 L1140 338 L1155 339 L1170 340 L1185 340 L1200 341" fill="none" stroke="var(--cho)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 371 L15 371 L30 371 L45 371 L60 371 L75 371 L90 371 L105 371 L120 371 L135 371 L150 371 L165 371 L180 371 L195 371 L210 371 L225 371 L240 371 L255 371 L270 371 L285 371 L300 371 L315 369 L330 367 L345 361 L360 352 L375 336 L390 311 L405 278 L420 237 L435 194 L450 155 L465 127 L480 117 L495 129 L510 141 L525 152 L540 163 L555 173 L570 182 L585 191 L600 200 L615 208 L630 216 L645 223 L660 231 L675 237 L690 244 L705 250 L720 256 L735 261 L750 267 L765 272 L780 276 L795 281 L810 285 L825 290 L840 293 L855 297 L870 301 L885 304 L900 307 L915 311 L930 313 L945 316 L960 319 L975 321 L990 324 L1005 326 L1020 328 L1035 330 L1050 332 L1065 334 L1080 336 L1095 338 L1110 339 L1125 341 L1140 342 L1155 344 L1170 345 L1185 346 L1200 348" fill="none" stroke="var(--rep)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 377 L15 377 L30 377 L45 377 L60 377 L75 377 L90 377 L105 377 L120 377 L135 377 L150 377 L165 377 L180 377 L195 377 L210 377 L225 377 L240 377 L255 377 L270 377 L285 377 L300 376 L315 375 L330 371 L345 365 L360 352 L375 332 L390 301 L405 259 L420 207 L435 152 L450 102 L465 67 L480 55 L495 85 L510 113 L525 137 L540 160 L555 180 L570 199 L585 216 L600 231 L615 245 L630 257 L645 268 L660 279 L675 288 L690 296 L705 304 L720 311 L735 317 L750 323 L765 328 L780 332 L795 337 L810 340 L825 344 L840 347 L855 350 L870 352 L885 355 L900 357 L915 359 L930 361 L945 362 L960 364 L975 365 L990 366 L1005 367 L1020 368 L1035 369 L1050 370 L1065 370 L1080 371 L1095 372 L1110 372 L1125 373 L1140 373 L1155 373 L1170 374 L1185 374 L1200 374" fill="none" stroke="var(--cho)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 373 L15 373 L30 373 L45 373 L60 373 L75 373 L90 373 L105 373 L120 373 L135 373 L150 373 L165 373 L180 373 L195 373 L210 373 L225 373 L240 373 L255 373 L270 372 L285 372 L300 372 L315 370 L330 368 L345 362 L360 353 L375 336 L390 311 L405 277 L420 236 L435 192 L450 152 L465 124 L480 113 L495 123 L510 133 L525 142 L540 151 L555 160 L570 168 L585 176 L600 183 L615 191 L630 198 L645 204 L660 211 L675 217 L690 223 L705 229 L720 234 L735 240 L750 245 L765 250 L780 255 L795 259 L810 263 L825 268 L840 272 L855 276 L870 279 L885 283 L900 286 L915 290 L930 293 L945 296 L960 299 L975 302 L990 305 L1005 307 L1020 310 L1035 312 L1050 314 L1065 317 L1080 319 L1095 321 L1110 323 L1125 325 L1140 327 L1155 328 L1170 330 L1185 332 L1200 333" fill="none" stroke="var(--rep)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 330 L15 330 L30 330 L45 330 L60 330 L75 330 L90 330 L105 330 L120 330 L135 330 L150 330 L165 330 L180 330 L195 330 L210 330 L225 330 L240 330 L255 330 L270 330 L285 330 L300 329 L315 327 L330 324 L345 317 L360 305 L375 284 L390 252 L405 209 L420 157 L435 101 L450 50 L465 14 L480 1 L495 24 L510 45 L525 65 L540 84 L555 101 L570 117 L585 132 L600 146 L615 159 L630 171 L645 182 L660 192 L675 202 L690 211 L705 219 L720 227 L735 234 L750 241 L765 247 L780 253 L795 258 L810 263 L825 268 L840 272 L855 276 L870 280 L885 284 L900 287 L915 290 L930 293 L945 295 L960 298 L975 300 L990 302 L1005 304 L1020 306 L1035 308 L1050 309 L1065 311 L1080 312 L1095 313 L1110 314 L1125 315 L1140 317 L1155 317 L1170 318 L1185 319 L1200 320" fill="none" stroke="var(--cho)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 332 L15 332 L30 332 L45 332 L60 332 L75 332 L90 332 L105 332 L120 332 L135 332 L150 332 L165 332 L180 332 L195 332 L210 332 L225 332 L240 332 L255 332 L270 332 L285 332 L300 332 L315 330 L330 327 L345 322 L360 311 L375 293 L390 267 L405 231 L420 186 L435 139 L450 96 L465 66 L480 55 L495 66 L510 76 L525 86 L540 95 L555 104 L570 113 L585 121 L600 129 L615 136 L630 144 L645 151 L660 158 L675 164 L690 171 L705 177 L720 183 L735 188 L750 194 L765 199 L780 204 L795 209 L810 214 L825 218 L840 222 L855 226 L870 230 L885 234 L900 238 L915 242 L930 245 L945 248 L960 251 L975 255 L990 257 L1005 260 L1020 263 L1035 266 L1050 268 L1065 271 L1080 273 L1095 275 L1110 277 L1125 279 L1140 281 L1155 283 L1170 285 L1185 287 L1200 289" fill="none" stroke="var(--rep)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 378 L15 378 L30 378 L45 378 L60 378 L75 378 L90 378 L105 378 L120 378 L135 378 L150 378 L165 378 L180 378 L195 378 L210 378 L225 378 L240 378 L255 378 L270 378 L285 378 L300 377 L315 376 L330 373 L345 368 L360 358 L375 341 L390 316 L405 282 L420 241 L435 196 L450 156 L465 128 L480 118 L495 140 L510 159 L525 178 L540 194 L555 210 L570 224 L585 237 L600 248 L615 259 L630 269 L645 278 L660 287 L675 294 L690 301 L705 308 L720 313 L735 319 L750 324 L765 328 L780 332 L795 336 L810 340 L825 343 L840 346 L855 348 L870 351 L885 353 L900 355 L915 357 L930 359 L945 360 L960 362 L975 363 L990 364 L1005 366 L1020 367 L1035 368 L1050 368 L1065 369 L1080 370 L1095 371 L1110 371 L1125 372 L1140 372 L1155 373 L1170 373 L1185 374 L1200 374" fill="none" stroke="var(--cho)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 350 L15 350 L30 350 L45 350 L60 350 L75 350 L90 350 L105 350 L120 350 L135 350 L150 350 L165 350 L180 350 L195 350 L210 350 L225 350 L240 350 L255 350 L270 350 L285 350 L300 350 L315 348 L330 346 L345 340 L360 330 L375 312 L390 286 L405 251 L420 207 L435 161 L450 119 L465 90 L480 79 L495 93 L510 107 L525 120 L540 132 L555 144 L570 154 L585 165 L600 175 L615 184 L630 193 L645 201 L660 209 L675 216 L690 223 L705 230 L720 236 L735 242 L750 248 L765 254 L780 259 L795 263 L810 268 L825 272 L840 277 L855 280 L870 284 L885 288 L900 291 L915 294 L930 297 L945 300 L960 303 L975 305 L990 307 L1005 310 L1020 312 L1035 314 L1050 316 L1065 318 L1080 319 L1095 321 L1110 323 L1125 324 L1140 325 L1155 327 L1170 328 L1185 329 L1200 330" fill="none" stroke="var(--rep)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 363 L15 363 L30 363 L45 363 L60 363 L75 363 L90 363 L105 363 L120 363 L135 363 L150 363 L165 363 L180 363 L195 363 L210 363 L225 363 L240 363 L255 363 L270 363 L285 362 L300 362 L315 361 L330 360 L345 356 L360 350 L375 339 L390 323 L405 302 L420 275 L435 247 L450 222 L465 204 L480 197 L495 215 L510 232 L525 246 L540 259 L555 271 L570 281 L585 290 L600 298 L615 305 L630 311 L645 317 L660 322 L675 327 L690 331 L705 334 L720 337 L735 340 L750 343 L765 345 L780 347 L795 349 L810 350 L825 351 L840 353 L855 354 L870 355 L885 356 L900 356 L915 357 L930 358 L945 358 L960 359 L975 359 L990 360 L1005 360 L1020 360 L1035 360 L1050 361 L1065 361 L1080 361 L1095 361 L1110 361 L1125 362 L1140 362 L1155 362 L1170 362 L1185 362 L1200 362" fill="none" stroke="var(--cho)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 357 L15 357 L30 357 L45 357 L60 357 L75 357 L90 357 L105 357 L120 357 L135 357 L150 357 L165 357 L180 357 L195 357 L210 357 L225 357 L240 357 L255 357 L270 357 L285 357 L300 357 L315 355 L330 353 L345 347 L360 338 L375 321 L390 297 L405 264 L420 223 L435 179 L450 140 L465 112 L480 102 L495 113 L510 123 L525 133 L540 143 L555 152 L570 161 L585 169 L600 177 L615 185 L630 192 L645 199 L660 206 L675 212 L690 218 L705 224 L720 230 L735 235 L750 240 L765 245 L780 250 L795 255 L810 259 L825 263 L840 267 L855 271 L870 275 L885 278 L900 281 L915 285 L930 288 L945 291 L960 294 L975 296 L990 299 L1005 301 L1020 304 L1035 306 L1050 308 L1065 310 L1080 312 L1095 314 L1110 316 L1125 318 L1140 319 L1155 321 L1170 323 L1185 324 L1200 325" fill="none" stroke="var(--rep)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 351 L15 351 L30 351 L45 351 L60 351 L75 351 L90 351 L105 351 L120 351 L135 351 L150 351 L165 351 L180 351 L195 351 L210 351 L225 351 L240 351 L255 351 L270 351 L285 351 L300 350 L315 349 L330 345 L345 338 L360 326 L375 305 L390 274 L405 231 L420 179 L435 123 L450 72 L465 37 L480 24 L495 45 L510 64 L525 83 L540 100 L555 116 L570 131 L585 145 L600 158 L615 171 L630 182 L645 193 L660 203 L675 213 L690 222 L705 230 L720 238 L735 245 L750 252 L765 258 L780 264 L795 270 L810 275 L825 280 L840 284 L855 289 L870 293 L885 296 L900 300 L915 303 L930 306 L945 309 L960 312 L975 314 L990 317 L1005 319 L1020 321 L1035 323 L1050 325 L1065 327 L1080 328 L1095 330 L1110 331 L1125 332 L1140 333 L1155 335 L1170 336 L1185 337 L1200 338" fill="none" stroke="var(--cho)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 364 L15 364 L30 364 L45 364 L60 364 L75 364 L90 364 L105 364 L120 364 L135 364 L150 364 L165 364 L180 364 L195 364 L210 364 L225 364 L240 364 L255 364 L270 363 L285 363 L300 363 L315 361 L330 358 L345 352 L360 341 L375 322 L390 294 L405 255 L420 209 L435 159 L450 113 L465 81 L480 70 L495 82 L510 95 L525 106 L540 117 L555 128 L570 138 L585 148 L600 157 L615 166 L630 175 L645 183 L660 191 L675 198 L690 205 L705 212 L720 219 L735 225 L750 231 L765 237 L780 242 L795 247 L810 252 L825 257 L840 262 L855 266 L870 270 L885 274 L900 278 L915 282 L930 285 L945 289 L960 292 L975 295 L990 298 L1005 301 L1020 304 L1035 306 L1050 309 L1065 311 L1080 313 L1095 316 L1110 318 L1125 320 L1140 322 L1155 323 L1170 325 L1185 327 L1200 328" fill="none" stroke="var(--rep)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 358 L15 358 L30 358 L45 358 L60 358 L75 358 L90 358 L105 358 L120 358 L135 358 L150 358 L165 358 L180 358 L195 358 L210 358 L225 358 L240 358 L255 358 L270 358 L285 358 L300 357 L315 356 L330 354 L345 350 L360 343 L375 331 L390 313 L405 288 L420 258 L435 226 L450 197 L465 177 L480 169 L495 185 L510 199 L525 212 L540 224 L555 234 L570 244 L585 254 L600 262 L615 270 L630 277 L645 284 L660 290 L675 295 L690 300 L705 305 L720 309 L735 313 L750 317 L765 320 L780 323 L795 326 L810 329 L825 331 L840 333 L855 335 L870 337 L885 339 L900 340 L915 342 L930 343 L945 344 L960 345 L975 346 L990 347 L1005 348 L1020 349 L1035 350 L1050 350 L1065 351 L1080 351 L1095 352 L1110 352 L1125 353 L1140 353 L1155 354 L1170 354 L1185 354 L1200 355" fill="none" stroke="var(--cho)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 349 L15 349 L30 349 L45 349 L60 349 L75 349 L90 349 L105 349 L120 349 L135 349 L150 349 L165 349 L180 349 L195 349 L210 349 L225 349 L240 349 L255 349 L270 348 L285 348 L300 348 L315 347 L330 345 L345 342 L360 336 L375 325 L390 309 L405 287 L420 261 L435 233 L450 207 L465 189 L480 183 L495 188 L510 194 L525 199 L540 204 L555 209 L570 214 L585 218 L600 223 L615 227 L630 231 L645 235 L660 239 L675 243 L690 246 L705 250 L720 253 L735 256 L750 259 L765 262 L780 265 L795 268 L810 271 L825 273 L840 276 L855 278 L870 281 L885 283 L900 285 L915 288 L930 290 L945 292 L960 294 L975 295 L990 297 L1005 299 L1020 301 L1035 302 L1050 304 L1065 305 L1080 307 L1095 308 L1110 310 L1125 311 L1140 312 L1155 313 L1170 315 L1185 316 L1200 317" fill="none" stroke="var(--rep)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 379 L15 379 L30 379 L45 379 L60 379 L75 379 L90 379 L105 379 L120 379 L135 379 L150 379 L165 379 L180 379 L195 379 L210 379 L225 379 L240 379 L255 379 L270 379 L285 378 L300 378 L315 376 L330 373 L345 367 L360 356 L375 338 L390 310 L405 272 L420 225 L435 176 L450 131 L465 99 L480 88 L495 119 L510 146 L525 171 L540 193 L555 213 L570 230 L585 246 L600 260 L615 273 L630 284 L645 294 L660 303 L675 311 L690 318 L705 325 L720 330 L735 336 L750 340 L765 344 L780 348 L795 351 L810 354 L825 357 L840 359 L855 361 L870 363 L885 365 L900 366 L915 368 L930 369 L945 370 L960 371 L975 372 L990 372 L1005 373 L1020 374 L1035 374 L1050 375 L1065 375 L1080 375 L1095 376 L1110 376 L1125 376 L1140 377 L1155 377 L1170 377 L1185 377 L1200 377" fill="none" stroke="var(--cho)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 355 L15 355 L30 355 L45 355 L60 355 L75 355 L90 355 L105 355 L120 355 L135 355 L150 355 L165 355 L180 355 L195 355 L210 355 L225 355 L240 355 L255 355 L270 355 L285 355 L300 354 L315 353 L330 350 L345 344 L360 332 L375 314 L390 285 L405 246 L420 199 L435 149 L450 103 L465 71 L480 60 L495 75 L510 89 L525 103 L540 115 L555 128 L570 139 L585 150 L600 161 L615 171 L630 180 L645 189 L660 197 L675 205 L690 213 L705 220 L720 227 L735 234 L750 240 L765 246 L780 251 L795 257 L810 262 L825 266 L840 271 L855 275 L870 279 L885 283 L900 287 L915 290 L930 294 L945 297 L960 300 L975 302 L990 305 L1005 308 L1020 310 L1035 312 L1050 315 L1065 317 L1080 319 L1095 320 L1110 322 L1125 324 L1140 325 L1155 327 L1170 328 L1185 330 L1200 331" fill="none" stroke="var(--rep)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 343 L15 343 L30 343 L45 343 L60 343 L75 343 L90 343 L105 343 L120 343 L135 343 L150 343 L165 343 L180 343 L195 343 L210 343 L225 343 L240 343 L255 343 L270 343 L285 343 L300 343 L315 342 L330 340 L345 335 L360 328 L375 316 L390 297 L405 271 L420 240 L435 207 L450 177 L465 156 L480 148 L495 165 L510 181 L525 195 L540 208 L555 219 L570 230 L585 240 L600 249 L615 257 L630 265 L645 271 L660 278 L675 283 L690 289 L705 293 L720 298 L735 302 L750 305 L765 308 L780 311 L795 314 L810 317 L825 319 L840 321 L855 323 L870 325 L885 326 L900 328 L915 329 L930 330 L945 331 L960 332 L975 333 L990 334 L1005 335 L1020 336 L1035 336 L1050 337 L1065 337 L1080 338 L1095 338 L1110 339 L1125 339 L1140 340 L1155 340 L1170 340 L1185 340 L1200 341" fill="none" stroke="var(--cho)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 332 L15 332 L30 332 L45 332 L60 332 L75 332 L90 332 L105 332 L120 332 L135 332 L150 332 L165 332 L180 332 L195 332 L210 332 L225 332 L240 332 L255 332 L270 332 L285 332 L300 331 L315 330 L330 328 L345 324 L360 317 L375 305 L390 286 L405 261 L420 231 L435 198 L450 169 L465 148 L480 140 L495 148 L510 156 L525 164 L540 171 L555 177 L570 184 L585 190 L600 196 L615 202 L630 207 L645 213 L660 218 L675 223 L690 227 L705 232 L720 236 L735 240 L750 244 L765 248 L780 251 L795 255 L810 258 L825 261 L840 264 L855 267 L870 270 L885 272 L900 275 L915 277 L930 279 L945 282 L960 284 L975 286 L990 288 L1005 290 L1020 291 L1035 293 L1050 295 L1065 296 L1080 298 L1095 299 L1110 301 L1125 302 L1140 303 L1155 304 L1170 306 L1185 307 L1200 308" fill="none" stroke="var(--rep)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 337 L15 337 L30 337 L45 337 L60 337 L75 337 L90 337 L105 337 L120 337 L135 337 L150 337 L165 337 L180 337 L195 337 L210 337 L225 337 L240 337 L255 337 L270 337 L285 337 L300 336 L315 335 L330 333 L345 329 L360 320 L375 306 L390 286 L405 257 L420 223 L435 186 L450 152 L465 128 L480 120 L495 138 L510 155 L525 170 L540 184 L555 197 L570 209 L585 219 L600 229 L615 238 L630 246 L645 254 L660 261 L675 267 L690 273 L705 279 L720 283 L735 288 L750 292 L765 296 L780 299 L795 302 L810 305 L825 308 L840 310 L855 313 L870 315 L885 317 L900 318 L915 320 L930 321 L945 323 L960 324 L975 325 L990 326 L1005 327 L1020 328 L1035 328 L1050 329 L1065 330 L1080 330 L1095 331 L1110 331 L1125 332 L1140 332 L1155 333 L1170 333 L1185 333 L1200 334" fill="none" stroke="var(--cho)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 371 L15 371 L30 371 L45 371 L60 371 L75 371 L90 371 L105 371 L120 371 L135 371 L150 371 L165 371 L180 371 L195 371 L210 371 L225 371 L240 371 L255 371 L270 371 L285 371 L300 371 L315 369 L330 366 L345 361 L360 351 L375 333 L390 307 L405 272 L420 229 L435 183 L450 141 L465 112 L480 101 L495 116 L510 130 L525 143 L540 156 L555 167 L570 179 L585 189 L600 199 L615 208 L630 217 L645 226 L660 234 L675 241 L690 248 L705 255 L720 261 L735 267 L750 273 L765 279 L780 284 L795 288 L810 293 L825 297 L840 301 L855 305 L870 309 L885 312 L900 315 L915 318 L930 321 L945 324 L960 327 L975 329 L990 331 L1005 334 L1020 336 L1035 338 L1050 339 L1065 341 L1080 343 L1095 344 L1110 346 L1125 347 L1140 349 L1155 350 L1170 351 L1185 352 L1200 353" fill="none" stroke="var(--rep)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 377 L15 377 L30 377 L45 377 L60 377 L75 377 L90 377 L105 377 L120 377 L135 377 L150 377 L165 377 L180 377 L195 377 L210 377 L225 377 L240 377 L255 377 L270 377 L285 377 L300 377 L315 376 L330 374 L345 370 L360 362 L375 350 L390 331 L405 305 L420 274 L435 240 L450 210 L465 189 L480 181 L495 204 L510 224 L525 242 L540 258 L555 272 L570 284 L585 295 L600 305 L615 313 L630 321 L645 327 L660 333 L675 338 L690 343 L705 347 L720 350 L735 354 L750 356 L765 359 L780 361 L795 363 L810 365 L825 366 L840 367 L855 369 L870 370 L885 371 L900 371 L915 372 L930 373 L945 373 L960 374 L975 374 L990 375 L1005 375 L1020 375 L1035 375 L1050 376 L1065 376 L1080 376 L1095 376 L1110 376 L1125 377 L1140 377 L1155 377 L1170 377 L1185 377 L1200 377" fill="none" stroke="var(--cho)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 333 L15 333 L30 333 L45 333 L60 333 L75 333 L90 333 L105 333 L120 333 L135 333 L150 333 L165 333 L180 333 L195 333 L210 333 L225 333 L240 333 L255 333 L270 333 L285 332 L300 332 L315 331 L330 329 L345 326 L360 319 L375 307 L390 290 L405 266 L420 237 L435 206 L450 178 L465 159 L480 152 L495 162 L510 172 L525 182 L540 190 L555 199 L570 207 L585 214 L600 221 L615 227 L630 234 L645 239 L660 245 L675 250 L690 255 L705 259 L720 264 L735 268 L750 272 L765 275 L780 279 L795 282 L810 285 L825 287 L840 290 L855 293 L870 295 L885 297 L900 299 L915 301 L930 303 L945 305 L960 306 L975 308 L990 309 L1005 311 L1020 312 L1035 313 L1050 314 L1065 315 L1080 316 L1095 317 L1110 318 L1125 319 L1140 320 L1155 321 L1170 321 L1185 322 L1200 323" fill="none" stroke="var(--rep)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 379 L15 379 L30 379 L45 379 L60 379 L75 379 L90 379 L105 379 L120 379 L135 379 L150 379 L165 379 L180 379 L195 379 L210 379 L225 379 L240 379 L255 379 L270 379 L285 379 L300 379 L315 377 L330 375 L345 369 L360 359 L375 343 L390 318 L405 284 L420 243 L435 199 L450 159 L465 130 L480 120 L495 137 L510 154 L525 169 L540 183 L555 196 L570 208 L585 219 L600 230 L615 240 L630 249 L645 258 L660 266 L675 273 L690 280 L705 287 L720 293 L735 299 L750 304 L765 309 L780 314 L795 318 L810 322 L825 326 L840 330 L855 333 L870 336 L885 339 L900 342 L915 344 L930 346 L945 349 L960 351 L975 353 L990 354 L1005 356 L1020 358 L1035 359 L1050 360 L1065 362 L1080 363 L1095 364 L1110 365 L1125 366 L1140 367 L1155 368 L1170 368 L1185 369 L1200 370" fill="none" stroke="var(--cho)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 361 L15 361 L30 361 L45 361 L60 361 L75 361 L90 361 L105 361 L120 361 L135 361 L150 361 L165 361 L180 361 L195 361 L210 361 L225 361 L240 361 L255 361 L270 360 L285 360 L300 360 L315 359 L330 357 L345 353 L360 346 L375 334 L390 316 L405 292 L420 262 L435 230 L450 201 L465 180 L480 173 L495 182 L510 191 L525 199 L540 207 L555 214 L570 221 L585 228 L600 234 L615 240 L630 246 L645 252 L660 257 L675 262 L690 267 L705 271 L720 275 L735 280 L750 283 L765 287 L780 291 L795 294 L810 297 L825 300 L840 303 L855 306 L870 309 L885 311 L900 314 L915 316 L930 318 L945 320 L960 322 L975 324 L990 326 L1005 327 L1020 329 L1035 330 L1050 332 L1065 333 L1080 335 L1095 336 L1110 337 L1125 338 L1140 339 L1155 340 L1170 341 L1185 342 L1200 343" fill="none" stroke="var(--rep)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 362 L15 362 L30 362 L45 362 L60 362 L75 362 L90 362 L105 362 L120 362 L135 362 L150 362 L165 362 L180 362 L195 362 L210 362 L225 362 L240 362 L255 362 L270 362 L285 362 L300 361 L315 360 L330 356 L345 350 L360 337 L375 317 L390 286 L405 243 L420 191 L435 136 L450 86 L465 51 L480 38 L495 61 L510 83 L525 103 L540 121 L555 138 L570 154 L585 169 L600 182 L615 195 L630 207 L645 218 L660 228 L675 238 L690 247 L705 255 L720 262 L735 270 L750 276 L765 282 L780 288 L795 293 L810 298 L825 303 L840 307 L855 311 L870 314 L885 318 L900 321 L915 324 L930 327 L945 329 L960 332 L975 334 L990 336 L1005 338 L1020 339 L1035 341 L1050 343 L1065 344 L1080 345 L1095 346 L1110 348 L1125 349 L1140 350 L1155 350 L1170 351 L1185 352 L1200 353" fill="none" stroke="var(--cho)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 373 L15 373 L30 373 L45 373 L60 373 L75 373 L90 373 L105 373 L120 373 L135 373 L150 373 L165 373 L180 373 L195 373 L210 373 L225 373 L240 373 L255 373 L270 373 L285 373 L300 372 L315 371 L330 369 L345 363 L360 354 L375 338 L390 314 L405 281 L420 241 L435 198 L450 159 L465 132 L480 122 L495 130 L510 139 L525 146 L540 154 L555 161 L570 168 L585 175 L600 182 L615 188 L630 194 L645 200 L660 206 L675 212 L690 217 L705 222 L720 227 L735 232 L750 237 L765 242 L780 246 L795 250 L810 254 L825 258 L840 262 L855 266 L870 269 L885 273 L900 276 L915 280 L930 283 L945 286 L960 289 L975 291 L990 294 L1005 297 L1020 299 L1035 302 L1050 304 L1065 307 L1080 309 L1095 311 L1110 313 L1125 315 L1140 317 L1155 319 L1170 321 L1185 322 L1200 324" fill="none" stroke="var(--rep)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M0 345 L15 345 L30 345 L45 345 L60 345 L75 345 L90 345 L105 345 L120 345 L135 345 L150 345 L165 345 L180 345 L195 345 L210 345 L225 345 L240 345 L255 345 L270 345 L285 345 L300 344 L315 343 L330 341 L345 335 L360 326 L375 310 L390 286 L405 253 L420 213 L435 171 L450 132 L465 105 L480 95 L495 112 L510 127 L525 142 L540 155 L555 168 L570 180 L585 191 L600 201 L615 211 L630 220 L645 228 L660 236 L675 243 L690 250 L705 256 L720 262 L735 268 L750 273 L765 278 L780 282 L795 287 L810 290 L825 294 L840 298 L855 301 L870 304 L885 306 L900 309 L915 311 L930 314 L945 316 L960 318 L975 320 L990 321 L1005 323 L1020 324 L1035 326 L1050 327 L1065 328 L1080 329 L1095 330 L1110 331 L1125 332 L1140 333 L1155 334 L1170 335 L1185 335 L1200 336" fill="none" stroke="var(--cho)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="hero-text"><p class="hero-kicker">Meeting 2</p><p class="hero-title">All rows at once</p><p class="hero-lead">From one person to 120 people, with the same few lines.</p><ul class="hero-meta"><li>For meeting 2</li><li>Work with the data</li><li>Needs: Chapter 3</li></ul><a class="hero-button" href="work02_all-rows.ipynb" download>Download as Jupyter notebook</a></div></header><p>Yesterday you took one value at a time. Today you let a loop do the work, and you look at everybody.</p>
+<div class="box box-note docutils container">
+<p class="box-title">Before the meeting</p><p>Read <a class="reference internal" href="ch03_program-flow.html"><span class="std std-doc">Chapter 3</span></a>, and do some of the exercises.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Level</p></th>
+<th class="head"><p>Should (about 30 minutes)</p></th>
+<th class="head"><p>Could</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="badge badge-core" title="Everyone">Core</span></p></td>
+<td><p><a href="ch03_program-flow.html#ex-thank">3.1 Thank everyone</a>, <a href="ch03_program-flow.html#ex-sleep">3.3 A week of sleep</a>, <a href="ch03_program-flow.html#ex-pss">3.4 Low, moderate or high</a></p></td>
+<td><p><a href="ch03_program-flow.html#ex-countdown">3.2 Countdown</a>, <a href="ch03_program-flow.html#ex-repair">3.6 Repair it</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="badge badge-star" title="Intermediate and Advanced">★</span></p></td>
+<td><p><a href="ch03_program-flow.html#ex-pss">3.4 Low, moderate or high</a>, <a href="ch03_program-flow.html#ex-valid">3.7 Only the valid trials</a>, <a href="ch03_program-flow.html#ex-slowest">3.8 Who needs help?</a></p></td>
+<td><p><a href="ch03_program-flow.html#ex-stroop">3.9 Incongruent only</a>, <a href="ch03_program-flow.html#ex-firstslow">3.11 The first slow trial</a></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="badge badge-star2" title="Advanced">★★</span></p></td>
+<td><p><a href="ch03_program-flow.html#ex-valid">3.7 Only the valid trials</a>, <a href="ch03_program-flow.html#ex-streak">3.12 The longest streak</a>, <a href="ch03_program-flow.html#ex-staircase">3.13 A staircase</a></p></td>
+<td><p><a href="ch03_program-flow.html#ex-caution">3.14 How careful should you be?</a>, <a href="ch03_program-flow.html#ex-collatz">3.15 A puzzle that nobody has solved</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="all-the-data">
+<h2>All the data<a class="headerlink" href="#all-the-data" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">load_rows()</span></code> gives you all the data as a list. Every item of the list is one line of the file: one person at one moment.</p>
+<script type="application/json" class="file" data-name="stress_raw.py">"\"\"\"The data of the stress study, exactly as they are in the files: everything is text.\n\n    get_value(code, timepoint, measure)   one value, or None if there is no such line\n    load_rows()                           all lines of measurements.csv, as a list of dictionaries\n    load_participants()                   all lines of participants.csv, as a list of dictionaries\n\nYou do not have to understand this yet. In meeting 7 you write it yourself.\n\"\"\"\nimport csv\n\n\ndef load_rows():\n    \"\"\"Return the measurements: one dictionary per participant and timepoint.\"\"\"\n    with open(\"measurements.csv\", encoding=\"utf-8\", newline=\"\") as file:\n        return list(csv.DictReader(file))\n\n\ndef load_participants():\n    \"\"\"Return the participants: one dictionary per person.\"\"\"\n    with open(\"participants.csv\", encoding=\"utf-8\", newline=\"\") as file:\n        return list(csv.DictReader(file))\n\n\ndef get_value(code, timepoint, measure):\n    \"\"\"Return one value as text, or None if there is no line for this person at this moment.\"\"\"\n    for row in load_rows():\n        if row[\"participant_id\"] == code and row[\"timepoint\"] == timepoint:\n            return row[measure]\n    return None\n"</script><script type="application/json" class="file" data-name="measurements.csv">"participant_id,timepoint,time_min,cortisol,stress_vas,rmssd\nP001,baseline,-15,3.1,35,24.7\nP001,stress,0,6.8,32,\nP001,rec20,20,4.1,16,\nP001,rec40,40,3.3,22,34.5\nP002,baseline,-15,9.6,1,47.9\nP002,stress,0,15.6,33,\nP002,rec20,20,12.5,26,\nP002,rec40,40,12.5,0,50.8\nP003,baseline,-15,5.5,22,60.2\nP003,stress,0,12.3,62,\nP003,rec20,20,6.6,18,\nP003,rec40,40,5.9,0,59.9\nP004,baseline,-15,6.5,17,29.9\nP004,stress,0,18.9,71,\nP004,rec20,20,9.7,38,\nP004,rec40,40,7.5,37,29.3\nP005,baseline,-15,7.2,9,24.0\nP005,stress,0,15.9,40,\nP005,rec20,20,10.5,24,\nP005,rec40,40,7.9,6,26.8\nP006,baseline,-15,7.0,16,42.1\nP006,stress,0,18.4,62,\nP006,rec20,20,11.7,35,\nP006,rec40,40,7.7,11,42.1\nP007,baseline,-15,6.5,39,37.7\nP007,stress,0,14.0,48,\nP007,rec20,20,10.0,39,\nP007,rec40,40,8.1,26,36.5\nP008,baseline,-15,9.9,20,36.7\nP008,stress,0,16.2,44,\nP008,rec20,20,13.5,21,\nP008,rec40,40,10.8,22,40.9\nP009,baseline,-15,10.9,20,56.5\nP009,stress,0,18.4,53,\nP009,rec20,20,13.3,22,\nP009,rec40,40,10.7,20,59.7\nP010,baseline,-15,5.8,7,49.9\nP010,stress,0,14.1,50,\nP010,rec20,20,10.4,51,\nP010,rec40,40,6.9,39,45.1\nP011,baseline,-15,3.5,18,30.1\nP011,stress,0,8.9,40,\nP011,rec20,20,5.3,15,\nP011,rec40,40,3.8,14,35.2\nP012,baseline,-15,6.3,27,44.2\nP012,stress,0,32.7,100,\nP012,rec20,20,,46,\nP012,rec40,40,9.2,26,50.8\nP013,baseline,-15,14.5,39,33.5\nP013,stress,0,20.1,70,\nP013,rec20,20,15.0,40,\nP013,rec40,40,13.4,20,41.5\nP014,baseline,-15,6.3,14,59.4\nP014,stress,0,16.6,54,\nP014,rec20,20,12.7,39,\nP014,rec40,40,8.6,25,63.0\nP015,baseline,-15,7.3,28,45.5\nP015,stress,0,,61,\nP015,rec20,20,10.2,35,\nP015,rec40,40,9.2,33,44.2\nP016,baseline,-15,5.8,9,43.9\nP016,stress,0,15.0,53,\nP016,rec20,20,10.3,40,\nP016,rec40,40,8.6,32,44.4\nP017,baseline,-15,5.1,28,52.5\nP017,stress,0,15.1,57,\nP017,rec20,20,10.8,60,\nP017,rec40,40,8.6,41,58.6\nP018,baseline,-15,8.2,28,104.0\nP018,stress,0,,82,\nP018,rec20,20,12.0,19,\nP018,rec40,40,9.5,16,134.8\nP019,baseline,-15,10.1,11,70.5\nP019,stress,0,22.3,64,\nP019,rec20,20,,35,\nP019 ,rec40,40,10.0,28,60.7\nP020,baseline,-15,3.4,23,28.0\nP020,stress,0,9.1,40,\nP020,rec20,20,6.8,18,\nP020,rec40,40,5.6,37,32.3\nP021,baseline,-15,7.2,11,24.4\nP021,stress,0,12.7,37,\nP021,rec20,20,8.3,30,\nP021,rec40,40,7.5,20,32.6\nP022,baseline,-15,12.0,28,65.2\nP022,stress,0,27.8,73,\nP022,rec20,20,16.2,51,\nP022,rec40,40,13.2,11,79.7\nP023,baseline,-15,5.3,24,57.0\nP023,stress,0,15.2,62,\nP023,rec20,20,12.1,34,\nP023,rec40,40,8.1,22,71.0\nP023,rec40,40,8.1,22,71.0\nP024,baseline,-15,4.6,24,12.8\nP024,stress,0,13.3,58,\nP024,rec20,20,9.2,35,\nP024,rec40,40,7.4,36,12.8\nP025,baseline,-15,5.0,20,30.7\nP025,stress,0,,41,\nP025,rec20,20,6.1,21,\nP025,rec40,40,6.0,19,38.0\nP026,baseline,-15,6.8,7,80.1\nP026,stress,0,15.5,19,\nP026,rec20,20,11.1,5,\nP026,rec40,40,7.3,0,81.2\nP027,baseline,-15,13.0,7,43.4\nP027,stress,0,17.4,30,\nP027,rec20,20,13.5,37,\nP027,rec40,40,12.7,11,38.1\nP028,baseline,-15,13.0,13,30.2\nP028,stress,0,21.0,59,\nP028,rec20,20,12.8,35,\nP028,rec40,40,12.2,26,38.3\nP029,baseline,-15,5.9,27,43.5\nP029,stress,0,19.1,78,\nP029,rec20,20,8.6,34,\nP029,rec40,40,7.8,30,47.0\nP030,baseline,-15,5.1,4,82.8\nP030,stress,0,22.0,100,\nP030,rec20,20,13.8,42,\nP030,rec40,40,8.9,32,84.2\nP031,baseline,-15,7.2,5,39.8\nP031,stress,0,19.1,47,\nP031,rec20,20,9.0,26,\nP031,rec40,40,7.3,4,39.7\nP032,baseline,-15,5.2,16,87.8\nP032,stress,0,14.6,44,\nP032,rec20,20,8.9,33,\nP032,rec40,40,7.3,12,93.6\nP033,baseline,-15,9.9,27,25.9\nP033,stress,0,21.3,53,\nP033,rec20,20,,38,\nP033,rec40,40,12.8,40,26.2\nP034,baseline,-15,5.8,15,50.6\nP034,stress,0,,53,\nP034,rec20,20,8.5,24,\nP034,rec40,40,6.5,14,63.3\nP035,baseline,-15,5.6,12,88.6\nP035,stress,0,11.5,36,\nP035,rec20,20,6.6,38,\nP035,rec40,40,6.0,23,105.3\nP036,baseline,-15,4.8,43,21.1\nP036,stress,0,12.7,45,\nP036,rec20,20,9.2,43,\nP036,rec40,40,6.3,27,15.8\nP037,baseline,-15,9.5,0,60.1\nP037,stress,0,15.7,45,\nP037,rec20,20,13.8,18,\nP037,rec40,40,11.3,24,53.9\nP038,baseline,-15,9.9,7,49.9\nP038,stress,0,20.8,41,\nP038,rec20,20,11.6,19,\nP038,rec40,40,10.7,4,57.0\nP039,baseline,-15,6.1,14,74.8\nP039,stress,0,18.8,58,\nP039,rec20,20,10.4,49,\nP039,rec40,40,7.2,31,81.9\nP040,baseline,-15,6.9,11,42.0\nP040,stress,0,30.9,100,\nP040,rec20,20,20.3,56,\nP040,rec40,40,13.5,37,47.7\nP041,baseline,-15,9.0,30,29.6\nP041,stress,0,22.6,73,\nP041,rec20,20,13.8,36,\nP041,rec40,40,10.5,23,32.5\nP042,baseline,-15,7.9,30,37.8\nP042,stress,0,22.6,66,\nP042,rec20,20,15.0,45,\nP042,rec40,40,13.0,51,41.5\nP043,baseline,-15,5.8,0,26.3\nP043,stress,0,12.3,14,\nP043,rec20,20,7.9,25,\nP043,rec40,40,6.6,34,28.1\nP044,baseline,-15,5.4,17,39.9\nP044,stress,0,18.9,35,\nP044,rec20,20,8.7,23,\nP044,rec40,40,5.9,25,39.8\nP045,baseline,-15,5.1,27,51.2\nP045,stress,0,14.7,74,\nP045,rec20,20,7.8,41,\nP045,rec40,40,6.4,41,58.5\nP046,baseline,-15,9.6,14,44.7\nP046,stress,0,20.6,67,\nP046,rec20,20,15.1,36,\nP046,rec40,40,11.8,38,49.2\nP047,baseline,-15,1.9,24,45.6\nP047,stress,0,13.7,71,\nP047,rec20,20,7.3,45,\nP047,rec40,40,5.5,39,49.7\nP048,baseline,-15,5.2,3,34.6\nP048,stress,0,15.9,64,\nP048,rec20,20,8.9,30,\nP048,rec40,40,6.4,20,37.0\nP049,baseline,-15,9.4,43,59.0\nP049,stress,0,14.2,57,\nP049,rec20,20,10.1,20,\nP049,rec40,40,8.3,14,71.0\nP050,baseline,-15,4.3,24,38.1\nP050,stress,0,11.0,39,\nP050,rec20,20,7.7,33,\nP050,rec40,40,5.1,21,37.8\nP051,baseline,-15,5.5,15,59.2\nP051,stress,0,13.3,51,\nP051,rec20,20,7.3,34,\nP051,rec40,40,5.6,19,58.2\nP052,baseline,-15,8.3,14,70.9\nP052,stress,0,16.7,78,\nP052,rec20,20,12.5,26,\nP052,rec40,40,9.3,26,78.2\nP053,baseline,-15,6.8,23,27.9\nP053,stress,0,12.5,49,\nP053,rec20,20,7.8,29,\nP053,rec40,40,6.4,32,29.2\nP054,baseline,-15,8.8,4,61.8\nP054,stress,0,14.7,35,\nP054,rec20,20,9.1,17,\nP054,rec40,40,8.6,7,80.2\nP055,baseline,-15,5.7,15,77.5\nP055,stress,0,14.3,45,\nP055,rec20,20,7.8,19,\nP055,rec40,40,6.4,35,69.7\nP056,baseline,-15,11.3,35,75.8\nP056,stress,0,24.7,77,\nP056,rec20,20,16.9,39,\nP056,rec40,40,11.9,38,91.8\nP057,baseline,-15,10.5,9,65.8\nP057,stress,0,22.5,55,\nP057,rec20,20,18.8,41,\nP057,rec40,40,12.0,34,47.2\nP058,baseline,-15,11.5,14,42.2\nP058,stress,0,24.4,66,\nP058,rec20,20,16.9,33,\nP058,rec40,40,13.3,39,38.2\nP059,baseline,-15,6.5,27,38.9\nP059,stress,0,19.7,61,\nP059,rec20,20,12.2,37,\nP059,rec40,40,9.2,31,36.2\nP060,baseline,-15,18.7,33,43.5\nP060,stress,0,25.4,59,\nP060,rec20,20,22.2,57,\nP060,rec40,40,22.7,52,42.0\nP061,baseline,-15,5.0,10,52.8\nP061,stress,0,16.0,72,\nP061,rec20,20,10.8,58,\nP061,rec40,40,7.9,31,64.0\nP062,baseline,-15,7.5,25,14.1\nP062,stress,0,17.1,40,\nP062,rec20,20,9.2,29,\nP062 ,rec40,40,7.4,45,15.8\nP063,baseline,-15,4.4,24,44.4\nP063,stress,0,,61,\nP063,rec20,20,9.6,43,\nP063,rec40,40,7.2,21,49.4\nP064,baseline,-15,8.6,13,31.2\nP064,stress,0,14.0,23,\nP064,rec20,20,12.4,19,\nP064,rec40,40,10.6,30,40.0\nP065,baseline,-15,10.4,37,52.9\nP065,stress,0,18.6,62,\nP065,rec20,20,13.5,48,\nP065,rec40,40,12.1,40,53.8\nP066,baseline,-15,5.0,33,50.3\nP066,stress,0,18.2,76,\nP066,rec20,20,10.8,41,\nP066,rec40,40,8.5,51,51.7\nP067,baseline,-15,4.9,7,26.8\nP067,stress,0,11.5,40,\nP067,rec20,20,6.7,35,\nP067,rec40,40,5.7,4,27.9\nP068,baseline,-15,7.7,0,57.9\nP068,stress,0,21.5,65,\nP068,rec20,20,11.8,21,\nP068,rec40,40,9.5,5,73.9\nP069,baseline,-15,5.9,9,25.3\nP069,stress,0,16.2,51,\nP069,rec20,20,11.0,53,\nP069,rec40,40,9.2,28,25.6\nP070,baseline,-15,8.1,33,25.2\nP070,stress,0,11.2,39,\nP070,rec20,20,9.9,21,\nP070,rec40,40,8.6,17,28.4\nP071,baseline,-15,7.2,25,25.0\nP071,stress,0,19.9,67,\nP071,rec20,20,15.6,45,\nP071,rec40,40,10.1,42,21.5\nP072,baseline,-15,5.3,19,27.7\nP072,stress,0,21.5,55,\nP072,rec20,20,9.4,35,\nP072,rec40,40,6.0,5,25.8\nP073,baseline,-15,5.1,24,22.7\nP073,stress,0,12.9,69,\nP073,rec20,20,8.3,50,\nP073,rec40,40,6.3,55,22.3\nP074,baseline,-15,8.9,25,43.4\nP074,stress,0,17.7,65,\nP074,rec20,20,9.4,46,\nP074,rec40,40,8.9,42,59.1\nP075,baseline,-15,5.0,26,42.7\nP075,stress,0,15.6,78,\nP075,rec20,20,8.0,41,\nP075,rec40,40,6.0,28,52.9\nP076,baseline,-15,6.7,18,45.3\nP076,stress,0,18.0,76,\nP076,rec20,20,8.7,45,\nP076,rec40,40,8.4,24,55.8\nP077,baseline,-15,5.4,9,49.9\nP077,stress,0,18.7,53,\nP077,rec20,20,10.2,29,\nP077,rec40,40,7.4,5,53.0\nP078,baseline,-15,5.7,22,69.2\nP078,stress,0,14.4,51,\nP078,rec20,20,9.6,22,\nP078,rec40,40,7.0,17,76.5\nP079,baseline,-15,10.4,24,71.5\nP079,stress,0,17.3,20,\nP079,rec20,20,13.6,24,\nP079,rec40,40,NA,4,93.9\nP080,baseline,-15,9.5,25,119.8\nP080,stress,0,17.8,59,\nP080,rec20,20,14.5,48,\nP080,rec40,40,12.1,53,119.3\nP081,baseline,-15,7.5,10,49.6\nP081,stress,0,15.5,58,\nP081,rec20,20,8.8,29,\nP081,rec40,40,7.8,38,53.1\nP082,baseline,-15,5.1,33,35.2\nP082,stress,0,10.7,42,\nP082,rec20,20,6.5,29,\nP082,rec40,40,NA,46,38.6\nP083,baseline,-15,7.0,7,53.0\nP083,stress,0,15.1,52,\nP083,rec20,20,9.0,35,\nP083,rec40,40,7.0,24,57.8\nP084,baseline,-15,11.9,13,81.6\nP084,stress,0,19.4,53,\nP084,rec20,20,14.7,27,\nP084,rec40,40,13.6,31,98.8\nP085,baseline,-15,7.9,30,34.3\nP085,stress,0,17.8,77,\nP085,rec20,20,10.6,18,\nP085,rec40,40,9.6,22,46.8\nP086,baseline,-15,8.4,15,43.1\nP086,stress,0,21.4,73,\nP086,rec20,20,16.0,58,\nP086,rec40,40,11.2,51,43.8\nP087,baseline,-15,10.4,13,20.9\nP087,stress,0,15.1,42,\nP087,rec20,20,12.4,38,\nP087,rec40,40,12.0,41,21.0\nP088,baseline,-15,8.1,6,31.1\nP088,stress,0,21.3,73,\nP088,rec20,20,131.0,37,\nP088,rec40,40,10.2,37,35.3\nP089,baseline,-15,6.7,12,26.8\nP089,stress,0,16.6,42,\nP089,rec20,20,9.2,24,\nP089,rec40,40,7.2,16,32.7\nP090,baseline,-15,6.0,19,29.8\nP090,stress,0,,47,\nP090,rec20,20,6.5,25,\nP090,rec40,40,6.8,8,28.6\nP091,baseline,-15,6.9,36,51.9\nP091,stress,0,20.6,55,\nP091,rec20,20,12.0,28,\nP091,rec40,40,9.9,21,42.6\nP092,baseline,-15,11.7,14,28.6\nP092,stress,0,21.3,79,\nP092,rec20,20,15.9,55,\nP092,rec40,40,11.8,24,24.8\nP093,baseline,-15,18.2,23,29.5\nP093,stress,0,,48,\nP093,rec20,20,18.6,52,\nP093,rec40,40,17.5,30,34.6\nP094,baseline,-15,7.2,30,34.8\nP094,stress,0,13.4,67,\nP094,rec20,20,9.0,49,\nP094,rec40,40,7.3,40,46.6\nP095,baseline,-15,4.5,24,30.5\nP095,stress,0,12.0,59,\nP095,rec20,20,6.1,23,\nP095,rec40,40,4.6,31,33.3\nP096,baseline,-15,7.5,20,42.8\nP096,stress,0,13.8,32,\nP096,rec20,20,10.2,40,\nP096,rec40,40,8.9,17,60.9\nP097,baseline,-15,,30,37.5\nP097,stress,0,11.2,54,\nP097,rec20,20,10.0,52,\nP097,rec40,40,9.2,33,37.7\nP099,baseline,-15,6.9,12,43.8\nP099,stress,0,18.9,86,\nP099,rec20,20,13.6,27,\nP099,rec40,40,9.8,24,45.3\nP100,baseline,-15,8.0,28,34.1\nP100,stress,0,19.4,73,\nP100,rec20,20,11.3,59,\nP100,rec40,40,10.0,26,30.1\nP101,baseline,-15,10.4,26,66.2\nP101,stress,0,16.0,49,\nP101,rec20,20,11.9,40,\nP101,rec40,40,10.9,37,77.1\nP102,baseline,-15,5.5,20,27.9\nP102,stress,0,15.1,44,\nP102,rec20,20,9.0,29,\nP102,rec40,40,7.8,14,39.3\nP103,baseline,-15,4.5,14,50.5\nP103,stress,0,9.6,21,\nP103,rec20,20,6.2,16,\nP103,rec40,40,5.7,25,53.6\nP104,baseline,-15,5.0,23,48.0\nP104,stress,0,18.0,56,\nP104,rec20,20,12.7,67,\nP104,rec40,40,9.9,34,42.9\nP105,baseline,-15,3.3,33,103.5\nP105,stress,0,10.1,75,\nP105,rec20,20,8.2,61,\nP105,rec40,40,5.7,34,109.6\nP106,baseline,-15,6.0,15,94.9\nP106,stress,0,12.6,49,\nP106,rec20,20,9.1,49,\nP106,rec40,40,7.0,22,96.4\nP107,baseline,-15,4.5,31,20.3\nP107,stress,0,24.1,95,\nP107,rec20,20,10.0,51,\nP107,rec40,40,6.3,15,22.7\nP108,baseline,-15,5.1,0,19.8\nP108,stress,0,14.6,48,\nP108,rec20,20,7.6,25,\nP108,rec40,40,5.4,22,21.5\nP109,baseline,-15,5.0,33,36.7\nP109,stress,0,11.5,58,\nP109,rec20,20,7.6,33,\nP109,rec40,40,5.4,13,41.2\nP110,baseline,-15,8.5,5,50.1\nP110,stress,0,15.4,47,\nP110,rec20,20,9.8,12,\nP110,rec40,40,9.4,19,60.1\nP111,baseline,-15,6.0,38,46.6\nP111,stress,0,14.9,67,\nP111,rec20,20,10.3,56,\nP111,rec40,40,8.5,36,51.7\nP112,baseline,-15,5.1,34,35.6\nP112,stress,0,,53,\nP112,rec20,20,8.6,50,\nP112,rec40,40,7.1,36,29.8\nP113,baseline,-15,6.6,20,71.2\nP113,stress,0,22.4,81,\nP113,rec20,20,9.2,21,\nP113,rec40,40,6.5,12,85.9\nP114,baseline,-15,5.0,15,30.5\nP114,stress,0,22.7,78,\nP114,rec20,20,9.2,49,\nP114,rec40,40,,43,33.7\nP115,baseline,-15,6.6,4,28.6\nP115,stress,0,20.2,56,\nP115,rec20,20,11.4,56,\nP115,rec40,40,7.6,13,32.0\nP116,baseline,-15,8.3,23,26.6\nP116,stress,0,17.5,51,\nP116,rec20,20,11.1,44,\nP116,rec40,40,8.1,21,29.2\nP117,baseline,-15,3.7,30,26.5\nP117,stress,0,8.8,31,\nP117,rec20,20,,34,\nP117,rec40,40,4.8,29,30.6\nP118,baseline,-15,10.5,32,68.8\nP118,stress,0,19.3,62,\nP118,rec20,20,15.1,47,\nP118,rec40,40,13.5,34,64.4\nP119,baseline,-15,3.5,43,67.3\nP119,stress,0,15.6,62,\nP119,rec20,20,10.2,58,\nP119,rec40,40,8.0,42,63.7\nP120,baseline,-15,9.7,27,32.7\nP120,stress,0,21.9,69,\nP120,rec20,20,14.1,55,\nP120,rec40,40,11.5,30,32.3\n"</script><div class="cell" data-run data-files="stress_raw.py measurements.csv"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">from</span> stress_raw <span class="t-k">import</span> load_rows
+
+rows = load_rows()
+<span class="t-b">print</span>(<span class="t-b">len</span>(rows), <span class="t-s">"rows"</span>)
+
+<span class="t-rep">for</span> row <span class="t-rep">in</span> rows[:<span class="t-n">5</span>]:
+    <span class="t-b">print</span>(row[<span class="t-s">"participant_id"</span>], row[<span class="t-s">"timepoint"</span>], row[<span class="t-s">"cortisol"</span>])
+</code></pre></div><div class="out"><span class="out-label">Output</span><pre>477 rows
+P001 baseline 3.1
+P001 stress 6.8
+P001 rec20 4.1
+P001 rec40 3.3
+P002 baseline 9.6
+</pre></div></div><p><code class="docutils literal notranslate"><span class="pre">rows[:5]</span></code> gives only the first five, so that your screen does not fill up. Inside the loop, <code class="docutils literal notranslate"><span class="pre">row[&quot;cortisol&quot;]</span></code> gives the cortisol in that row. In the same way you use <code class="docutils literal notranslate"><span class="pre">&quot;participant_id&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;timepoint&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;stress_vas&quot;</span></code> (how stressed people felt, from 0 to 100) and <code class="docutils literal notranslate"><span class="pre">&quot;rmssd&quot;</span></code> (a measure of the heart rate). You learn in meeting 4 how this works. For now it is a recipe.</p>
+<div class="box box-watchout docutils container">
+<p class="box-title">Text, and gaps</p><p>Everything is <strong>text</strong>, so you still need <code class="docutils literal notranslate"><span class="pre">float(...)</span></code>. And some values are missing. They are written as an empty text <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>, or as <code class="docutils literal notranslate"><span class="pre">&quot;NA&quot;</span></code>.</p>
+</div>
+<div class="box box-stuck docutils container">
+<p class="box-title">Stuck?</p><ol class="arabic simple">
+<li><p>Read the <strong>last line</strong> of the error message.</p></li>
+<li><p>Print the variable that you do not trust, and its <code class="docutils literal notranslate"><span class="pre">type(...)</span></code>.</p></li>
+<li><p>Open a hint.</p></li>
+<li><p>Ask your neighbour, and then a teacher.</p></li>
+</ol>
+<p>Is your answer different from the number in the task? Then your program is not ready. Find the first step where the numbers look wrong.</p>
+</div>
+</section>
+<section id="tasks">
+<h2>Tasks<a class="headerlink" href="#tasks" title="Link to this heading">¶</a></h2>
+<div class="exercise lv-core docutils container" id="ex-meanbaseline">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Task 2.1</span> <strong>The mean baseline</strong></p><p>What is the mean cortisol at <code class="docutils literal notranslate"><span class="pre">baseline</span></code>?</p>
+<ol class="arabic simple">
+<li><p>Go through all rows. Keep a total and a counter.</p></li>
+<li><p>Skip the missing values.</p></li>
+<li><p>After the loop, store the mean in <code class="docutils literal notranslate"><span class="pre">mean</span></code>. Print it with 2 decimals, and print how many values it is based on (<code class="docutils literal notranslate"><span class="pre">count</span></code>).</p></li>
+</ol>
+<p>To compare: 7.27 nmol/L, from 118 values.</p>
+<div class="cell starter" data-run data-files="stress_raw.py measurements.csv"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">from</span> stress_raw <span class="t-k">import</span> load_rows
+
+rows = load_rows()
+total = <span class="t-n">0</span>
+count = <span class="t-n">0</span>
+<span class="t-rep">for</span> row <span class="t-rep">in</span> rows:
+    <span class="t-c"># is this a baseline row, and is there a value?</span>
+</code></pre></div></div><div class="check" hidden data-check="assert count == 118, &quot;There are 118 baseline values. Did you skip the missing ones, and only use the rows with `baseline`?&quot;
+assert abs(mean - 7.2703) &lt; 0.001, &quot;The mean should be 7.27.&quot;"></div><details class="hint"><summary>Hint 1</summary><p>You want rows in which <code class="docutils literal notranslate"><span class="pre">row[&quot;timepoint&quot;]</span> <span class="pre">==</span> <span class="pre">&quot;baseline&quot;</span></code>, <strong>and</strong> in which the cortisol is not missing: <code class="docutils literal notranslate"><span class="pre">row[&quot;cortisol&quot;]</span> <span class="pre">not</span> <span class="pre">in</span> <span class="pre">[&quot;&quot;,</span> <span class="pre">&quot;NA&quot;]</span></code>.</p>
+</details><details class="hint"><summary>Hint 2</summary><p>Inside the <code class="docutils literal notranslate"><span class="pre">if</span></code>: <code class="docutils literal notranslate"><span class="pre">total</span> <span class="pre">+=</span> <span class="pre">float(row[&quot;cortisol&quot;])</span></code> and <code class="docutils literal notranslate"><span class="pre">count</span> <span class="pre">+=</span> <span class="pre">1</span></code>. The mean comes after the loop, so it is not indented.</p>
+</details></div>
+<div class="exercise lv-core docutils container" id="ex-feltstress">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Task 2.2</span> <strong>How stressed did people feel?</strong></p><p>Look at <code class="docutils literal notranslate"><span class="pre">stress_vas</span></code> at the moment <code class="docutils literal notranslate"><span class="pre">stress</span></code>. Count how many people felt <em>low</em> stress (below 30), <em>medium</em> stress (30 up to 60) and <em>high</em> stress (60 and more). Use <code class="docutils literal notranslate"><span class="pre">low</span></code>, <code class="docutils literal notranslate"><span class="pre">medium</span></code> and <code class="docutils literal notranslate"><span class="pre">high</span></code>.</p>
+<p>To compare: 5, 66 and 48.</p>
+<div class="cell starter" data-run data-files="stress_raw.py measurements.csv"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">from</span> stress_raw <span class="t-k">import</span> load_rows
+
+rows = load_rows()
+low = <span class="t-n">0</span>
+medium = <span class="t-n">0</span>
+high = <span class="t-n">0</span>
+
+<span class="t-b">print</span>(low, medium, high)
+</code></pre></div></div><div class="check" hidden data-check="assert low + medium + high == 119, &quot;Together there should be 119 people. Use only the rows with timepoint `stress`.&quot;
+assert (low, medium, high) == (5, 66, 48), &quot;The numbers should be 5, 66 and 48. Is exactly 60 high, and exactly 30 medium?&quot;"></div><details class="hint"><summary>Hint 1</summary><p>First ask whether the row is from the moment <code class="docutils literal notranslate"><span class="pre">stress</span></code>. Only then make a number of <code class="docutils literal notranslate"><span class="pre">row[&quot;stress_vas&quot;]</span></code>.</p>
+</details><details class="hint"><summary>Hint 2</summary><p><code class="docutils literal notranslate"><span class="pre">if</span> <span class="pre">felt</span> <span class="pre">&lt;</span> <span class="pre">30:</span></code>, then <code class="docutils literal notranslate"><span class="pre">elif</span> <span class="pre">felt</span> <span class="pre">&lt;</span> <span class="pre">60:</span></code>, then <code class="docutils literal notranslate"><span class="pre">else:</span></code>. All three are inside the first <code class="docutils literal notranslate"><span class="pre">if</span></code>, so they are indented twice.</p>
+</details></div>
+<div class="exercise lv-star docutils container" id="ex-averagecurve">
+<p class="ex-head"><span class="badge badge-star" title="Intermediate and Advanced">★</span><span class="ex-no">Task 2.3</span> <strong>The average curve</strong></p><p>Calculate the mean cortisol at each of the four moments. Print one line for each: the name, the mean with 2 decimals, how many values there are, and how many are missing.</p>
+<p>Does this look like a stress response?</p>
+<div class="cell starter" data-run data-files="stress_raw.py measurements.csv"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">from</span> stress_raw <span class="t-k">import</span> load_rows
+
+rows = load_rows()
+<span class="t-rep">for</span> timepoint <span class="t-rep">in</span> [<span class="t-s">"baseline"</span>, <span class="t-s">"stress"</span>, <span class="t-s">"rec20"</span>, <span class="t-s">"rec40"</span>]:
+</code></pre></div></div><div class="expect" data-expect="baseline 7.27 118 1
+stress 16.99 111 8
+rec20 11.87 115 4
+rec40 8.75 117 3"><span class="out-label">Your output should be</span><pre>baseline 7.27 118 1
+stress 16.99 111 8
+rec20 11.87 115 4
+rec40 8.75 117 3</pre></div><details class="hint"><summary>Hint 1</summary><p>You need a loop inside a loop. Set the total and the counters to 0 <em>inside</em> the outer loop: every moment starts again.</p>
+</details><details class="hint"><summary>Hint 2</summary><p>Print after the inner loop, but still inside the outer one: <code class="docutils literal notranslate"><span class="pre">print(timepoint,</span> <span class="pre">f&quot;{total</span> <span class="pre">/</span> <span class="pre">count:.2f}&quot;,</span> <span class="pre">count,</span> <span class="pre">missing)</span></code>.</p>
+</details></div>
+<div class="exercise lv-star docutils container" id="ex-maximum">
+<p class="ex-head"><span class="badge badge-star" title="Intermediate and Advanced">★</span><span class="ex-no">Task 2.4</span> <strong>The highest value</strong></p><ol class="arabic simple">
+<li><p>Find the highest cortisol in the whole file. Store it in <code class="docutils literal notranslate"><span class="pre">highest</span></code>, and store who it was and when in <code class="docutils literal notranslate"><span class="pre">who</span></code> and <code class="docutils literal notranslate"><span class="pre">when</span></code>.</p></li>
+<li><p>More than 60 nmol/L is not possible in saliva. Calculate the mean at <code class="docutils literal notranslate"><span class="pre">rec20</span></code> again, and skip the impossible values with <code class="docutils literal notranslate"><span class="pre">continue</span></code>. Store it in <code class="docutils literal notranslate"><span class="pre">mean_rec20</span></code>.</p></li>
+<li><p>Compare it with the last task. How much did <em>one</em> wrong value change the mean of more than 100 people?</p></li>
+</ol>
+<p>To compare: the mean at <code class="docutils literal notranslate"><span class="pre">rec20</span></code> becomes 10.82.</p>
+<div class="cell starter" data-run data-files="stress_raw.py measurements.csv"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">from</span> stress_raw <span class="t-k">import</span> load_rows
+
+rows = load_rows()
+highest = <span class="t-n">0</span>
+</code></pre></div></div><div class="check" hidden data-check="assert highest == 131.0, &quot;The highest value in the file is 131.0.&quot;
+assert (who, when) == (&quot;P088&quot;, &quot;rec20&quot;), &quot;The highest value belongs to P088, at rec20.&quot;
+assert abs(mean_rec20 - 10.82) &lt; 0.005, &quot;The mean at rec20, without the impossible value, should be 10.82.&quot;"></div><details class="hint"><summary>Hint 1</summary><p>This is <em>Remember the best one so far</em> from Chapter 3. When you find a higher value, remember three things.</p>
+</details><details class="hint"><summary>Hint 2</summary><p>Check whether a value is missing <em>before</em> you use <code class="docutils literal notranslate"><span class="pre">float</span></code>.</p>
+</details></div>
+<div class="exercise lv-star2 docutils container" id="ex-strangecodes">
+<p class="ex-head"><span class="badge badge-star2" title="Advanced">★★</span><span class="ex-no">Task 2.5</span> <strong>Strange codes</strong></p><p>Every code should be a <code class="docutils literal notranslate"><span class="pre">P</span></code> with three digits.</p>
+<ol class="arabic simple">
+<li><p>Go through the rows, and print every row with a code that does not follow that rule. Count them in <code class="docutils literal notranslate"><span class="pre">bad</span></code>. Useful: <code class="docutils literal notranslate"><span class="pre">len(code)</span></code>, <code class="docutils literal notranslate"><span class="pre">code[0]</span></code>, <code class="docutils literal notranslate"><span class="pre">code[1:]</span></code> and <code class="docutils literal notranslate"><span class="pre">.isdigit()</span></code>.</p></li>
+<li><p>Which participants are it? Print the codes with <code class="docutils literal notranslate"><span class="pre">repr</span></code>.</p></li>
+<li><p>Can you now explain what happened with <code class="docutils literal notranslate"><span class="pre">P019</span></code> in meeting 1?</p></li>
+</ol>
+<p>To compare: 2 rows.</p>
+<div class="cell starter" data-run data-files="stress_raw.py measurements.csv"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">from</span> stress_raw <span class="t-k">import</span> load_rows
+
+rows = load_rows()
+bad = <span class="t-n">0</span>
+</code></pre></div></div><div class="check" hidden data-check="assert bad == 2, &quot;There should be 2 rows with a strange code. Is every character after the `P` a digit?&quot;"></div></div>
+<div class="exercise lv-star2 docutils container" id="ex-twins">
+<p class="ex-head"><span class="badge badge-star2" title="Advanced">★★</span><span class="ex-no">Task 2.6</span> <strong>Twins</strong></p><p>The rows are in the order of the participants. If a row was copied by accident, the copy is directly below the original.</p>
+<ol class="arabic simple">
+<li><p>Compare every row with the one before it. Use a <code class="docutils literal notranslate"><span class="pre">while</span></code> loop with a position <code class="docutils literal notranslate"><span class="pre">i</span></code>. Print every row that is the same as the one before it, and count them in <code class="docutils literal notranslate"><span class="pre">duplicates</span></code>.</p></li>
+<li><p>Do it again with <code class="docutils literal notranslate"><span class="pre">zip(rows,</span> <span class="pre">rows[1:])</span></code>, without a position. Which version do you like better?</p></li>
+<li><p>Why is a double row bad for a mean? And why does nobody see it in a file of 477 rows?</p></li>
+</ol>
+<p>To compare: 1 double row.</p>
+<div class="cell starter" data-run data-files="stress_raw.py measurements.csv"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">from</span> stress_raw <span class="t-k">import</span> load_rows
+
+rows = load_rows()
+duplicates = <span class="t-n">0</span>
+i = <span class="t-n">1</span>
+</code></pre></div></div><div class="check" hidden data-check="assert duplicates == 1, &quot;There should be one double row. Compare the complete rows: `rows[i] == rows[i - 1]`.&quot;"></div></div>
+<div class="box box-handin docutils container">
+<p class="box-title">Hand in</p><p>You hand in the Jupyter notebook of this page.</p>
+<ol class="arabic simple">
+<li><p>Write your name and your level at the top.</p></li>
+<li><p>Write two lines at the end: one thing that you can do now and could not do before, and one thing that is still unclear.</p></li>
+<li><p>Choose <em>Kernel</em>, then <em>Restart Kernel and Run All Cells</em>. Does everything still work?</p></li>
+<li><p>Hand in the notebook (<code class="docutils literal notranslate"><span class="pre">.ipynb</span></code>) on Brightspace.</p></li>
+</ol>
+<p>You answer a question in words in a text cell: make a new cell, and change <em>Code</em> to <em>Markdown</em> in the menu at the top.</p>
+</div>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="reference.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Quick reference</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="work01_first-numbers.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Meeting 1: first numbers</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; Peter Wentworth, Jeffrey Elkner, Allen B. Downey and Chris Meyers; edition 2026-2027: Mark Span
+            </div>
+            Made with 
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Meeting 2: all rows at once</a><ul>
+<li><a class="reference internal" href="#all-the-data">All the data</a></li>
+<li><a class="reference internal" href="#tasks">Tasks</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script>window.P4P = {"flow": {"for": "rep", "while": "rep", "in": "rep", "break": "rep", "continue": "rep", "if": "cho", "elif": "cho", "else": "cho"}, "key": ["False", "None", "True", "and", "as", "assert", "class", "def", "del", "except", "finally", "from", "global", "import", "is", "lambda", "nonlocal", "not", "or", "pass", "raise", "return", "try", "with", "yield"], "fn": ["abs", "all", "any", "bool", "dict", "enumerate", "float", "help", "input", "int", "isinstance", "len", "list", "max", "min", "open", "print", "range", "repr", "reversed", "round", "set", "sorted", "str", "sum", "tuple", "type", "zip"]};</script>
+    <script src="_static/documentation_options.js?v=7f41d439"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/book.js?v=785dfff1"></script>
+    </body>
+</html>

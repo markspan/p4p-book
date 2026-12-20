@@ -1,0 +1,1026 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="author" title="About these documents" href="about.html"><link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="8. NumPy: whole tables at once" href="ch08_numpy.html"><link rel="prev" title="6. Text, lists, dictionaries and sets" href="ch06_collections.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>7. Plotting with matplotlib - Programming for Psychologists</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/book.css?v=62bbe3ed" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --ink: #17202e;
+  --ink-2: #55617a;
+  --paper: #ffffff;
+  --panel: #f3f6fb;
+  --line: #dbe2ee;
+  --line-2: #b9c4d8;
+  --rep: #2a62c9;
+  --rep-text: #1f51b0;
+  --rep-solid: #2459bd;
+  --rep-soft: #e8f0fe;
+  --cho: #d9600f;
+  --cho-text: #a94400;
+  --cho-solid: #b84d06;
+  --cho-soft: #fdeee2;
+  --hero: #f3f6fb;
+  --lab: #eef3ee;
+  --now: #d9e6fd;
+  --select: #bcd2fb;
+  --focus: #7aa5f2;
+  --good: #1f7a45;
+  --good-text: #17613a;
+  --good-soft: #e4f4ea;
+  --bad: #c0303d;
+  --bad-text: #a8232f;
+  --bad-soft: #fdeaec;
+  --code-str: #17613a;
+  --code-num: #7a3aa0;
+  --code-fn: #3c4a63;
+  --ink-red: #cf2436;
+  --ink-green: #1a7f37;
+  --ink-blue: #1c5fd0;
+  --font-stack: "Atkinson Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-stack--monospace: "Atkinson Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --color-brand-primary: #1f51b0;
+  --color-brand-content: #1f51b0;
+  --color-brand-visited: #1f51b0;
+  --color-foreground-primary: #17202e;
+  --color-foreground-secondary: #55617a;
+  --color-foreground-muted: #55617a;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f3f6fb;
+  --color-background-border: #dbe2ee;
+  --color-sidebar-background: #f3f6fb;
+  --color-sidebar-background-border: #dbe2ee;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --ink: #e8ecf4;
+  --ink-2: #a4b0c6;
+  --paper: #10151f;
+  --panel: #171e2b;
+  --line: #283245;
+  --line-2: #42506a;
+  --rep: #4a86ec;
+  --rep-text: #8ab4ff;
+  --rep-solid: #2f66cc;
+  --rep-soft: #18263f;
+  --cho: #d9701f;
+  --cho-text: #ffa868;
+  --cho-solid: #b2530f;
+  --cho-soft: #33210f;
+  --hero: #131a27;
+  --lab: #16241d;
+  --now: #22365b;
+  --select: #34528a;
+  --focus: #6d9cf5;
+  --good: #46b877;
+  --good-text: #7ad7a0;
+  --good-soft: #12291d;
+  --bad: #ef6a76;
+  --bad-text: #ff9aa3;
+  --bad-soft: #331a1f;
+  --code-str: #8fd6a8;
+  --code-num: #d0a5ee;
+  --code-fn: #c3cde0;
+  --ink-red: #ff7b86;
+  --ink-green: #5fd08a;
+  --ink-blue: #7fb0ff;
+  --font-stack: "Atkinson Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-stack--monospace: "Atkinson Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --color-brand-primary: #8ab4ff;
+  --color-brand-content: #8ab4ff;
+  --color-brand-visited: #8ab4ff;
+  --color-foreground-primary: #e8ecf4;
+  --color-foreground-secondary: #a4b0c6;
+  --color-foreground-muted: #a4b0c6;
+  --color-background-primary: #10151f;
+  --color-background-secondary: #171e2b;
+  --color-background-border: #283245;
+  --color-sidebar-background: #171e2b;
+  --color-sidebar-background-border: #283245;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --ink: #e8ecf4;
+  --ink-2: #a4b0c6;
+  --paper: #10151f;
+  --panel: #171e2b;
+  --line: #283245;
+  --line-2: #42506a;
+  --rep: #4a86ec;
+  --rep-text: #8ab4ff;
+  --rep-solid: #2f66cc;
+  --rep-soft: #18263f;
+  --cho: #d9701f;
+  --cho-text: #ffa868;
+  --cho-solid: #b2530f;
+  --cho-soft: #33210f;
+  --hero: #131a27;
+  --lab: #16241d;
+  --now: #22365b;
+  --select: #34528a;
+  --focus: #6d9cf5;
+  --good: #46b877;
+  --good-text: #7ad7a0;
+  --good-soft: #12291d;
+  --bad: #ef6a76;
+  --bad-text: #ff9aa3;
+  --bad-soft: #331a1f;
+  --code-str: #8fd6a8;
+  --code-num: #d0a5ee;
+  --code-fn: #c3cde0;
+  --ink-red: #ff7b86;
+  --ink-green: #5fd08a;
+  --ink-blue: #7fb0ff;
+  --font-stack: "Atkinson Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-stack--monospace: "Atkinson Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --color-brand-primary: #8ab4ff;
+  --color-brand-content: #8ab4ff;
+  --color-brand-visited: #8ab4ff;
+  --color-foreground-primary: #e8ecf4;
+  --color-foreground-secondary: #a4b0c6;
+  --color-foreground-muted: #a4b0c6;
+  --color-background-primary: #10151f;
+  --color-background-secondary: #171e2b;
+  --color-background-border: #283245;
+  --color-sidebar-background: #171e2b;
+  --color-sidebar-background-border: #283245;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">Programming for Psychologists</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  
+  <span class="sidebar-brand-text">Programming for Psychologists</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Read</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_first-program.html">1. Your first program</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_values-and-variables.html">2. Values and variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_program-flow.html">3. Program flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_functions.html">4. Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_recursion.html">5. Recursion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_collections.html">6. Text, lists, dictionaries and sets</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">7. Plotting with matplotlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_numpy.html">8. NumPy: whole tables at once</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_fitting.html">9. Fitting a model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_files.html">10. Files</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Work with the data</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="work01_first-numbers.html">Meeting 1: first numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="work02_all-rows.html">Meeting 2: all rows at once</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Look up</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="reference.html">Quick reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="next.html">After this course</a></li>
+<li class="toctree-l1"><a class="reference internal" href="about.html">About this book</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contrib.html">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gfdl.html">GNU Free Documentation License</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="plotting-with-matplotlib">
+<span id="7-plotting-with-matplotlib"></span><h1>7. Plotting with matplotlib<a class="headerlink" href="#plotting-with-matplotlib" title="Link to this heading">¶</a></h1>
+<header class="hero"><div class="hero-art" aria-hidden="true"><svg preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420"><defs><marker id="hero_07-i" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--ink-2)"/></marker><marker id="hero_07-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--rep)"/></marker><marker id="hero_07-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--cho)"/></marker></defs><path d="M-9 123 L0 120 L15 120 L30 120 L45 120 L60 120 L75 120 L90 120 L105 120 L120 120 L135 120 L150 120 L165 120 L180 120 L195 120 L210 120 L225 120 L240 120 L255 120 L270 120 L285 120 L300 120 L315 119 L330 119 L345 119 L360 118 L375 116 L390 114 L405 112 L420 108 L435 103 L450 96 L465 89 L480 79 L495 68 L510 55 L525 42 L540 28 L555 14 L570 1 L585 -11 L600 -20 L615 -27 L630 -31 L645 -31 L660 -28 L675 -22 L690 -14 L705 -3 L720 9 L735 22 L750 36 L765 49 L780 61 L795 72 L810 82 L825 90 L840 97 L855 103 L870 108 L885 111 L900 114 L915 116 L930 117 L945 118 L960 119 L975 119 L990 120 L1005 120 L1020 120 L1035 120 L1050 120 L1065 120 L1080 120 L1095 120 L1110 120 L1125 120 L1140 120 L1155 120 L1170 120 L1185 120 L1200 120 L1209 123 z" fill="var(--rep-soft)"/><path d="M0 120 L15 120 L30 120 L45 120 L60 120 L75 120 L90 120 L105 120 L120 120 L135 120 L150 120 L165 120 L180 120 L195 120 L210 120 L225 120 L240 120 L255 120 L270 120 L285 120 L300 120 L315 119 L330 119 L345 119 L360 118 L375 116 L390 114 L405 112 L420 108 L435 103 L450 96 L465 89 L480 79 L495 68 L510 55 L525 42 L540 28 L555 14 L570 1 L585 -11 L600 -20 L615 -27 L630 -31 L645 -31 L660 -28 L675 -22 L690 -14 L705 -3 L720 9 L735 22 L750 36 L765 49 L780 61 L795 72 L810 82 L825 90 L840 97 L855 103 L870 108 L885 111 L900 114 L915 116 L930 117 L945 118 L960 119 L975 119 L990 120 L1005 120 L1020 120 L1035 120 L1050 120 L1065 120 L1080 120 L1095 120 L1110 120 L1125 120 L1140 120 L1155 120 L1170 120 L1185 120 L1200 120" fill="none" stroke="var(--rep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 152 L0 149 L15 149 L30 149 L45 149 L60 149 L75 149 L90 149 L105 149 L120 149 L135 149 L150 149 L165 149 L180 149 L195 149 L210 149 L225 149 L240 149 L255 149 L270 149 L285 149 L300 149 L315 149 L330 149 L345 149 L360 149 L375 149 L390 148 L405 148 L420 147 L435 145 L450 141 L465 136 L480 128 L495 117 L510 104 L525 88 L540 73 L555 59 L570 49 L585 44 L600 45 L615 51 L630 62 L645 75 L660 87 L675 98 L690 105 L705 109 L720 110 L735 110 L750 110 L765 110 L780 112 L795 116 L810 121 L825 126 L840 132 L855 137 L870 141 L885 144 L900 146 L915 147 L930 148 L945 149 L960 149 L975 149 L990 149 L1005 149 L1020 149 L1035 149 L1050 149 L1065 149 L1080 149 L1095 149 L1110 149 L1125 149 L1140 149 L1155 149 L1170 149 L1185 149 L1200 149 L1209 152 z" fill="var(--rep-soft)"/><path d="M0 149 L15 149 L30 149 L45 149 L60 149 L75 149 L90 149 L105 149 L120 149 L135 149 L150 149 L165 149 L180 149 L195 149 L210 149 L225 149 L240 149 L255 149 L270 149 L285 149 L300 149 L315 149 L330 149 L345 149 L360 149 L375 149 L390 148 L405 148 L420 147 L435 145 L450 141 L465 136 L480 128 L495 117 L510 104 L525 88 L540 73 L555 59 L570 49 L585 44 L600 45 L615 51 L630 62 L645 75 L660 87 L675 98 L690 105 L705 109 L720 110 L735 110 L750 110 L765 110 L780 112 L795 116 L810 121 L825 126 L840 132 L855 137 L870 141 L885 144 L900 146 L915 147 L930 148 L945 149 L960 149 L975 149 L990 149 L1005 149 L1020 149 L1035 149 L1050 149 L1065 149 L1080 149 L1095 149 L1110 149 L1125 149 L1140 149 L1155 149 L1170 149 L1185 149 L1200 149" fill="none" stroke="var(--rep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 181 L0 178 L15 178 L30 178 L45 178 L60 178 L75 178 L90 178 L105 178 L120 178 L135 178 L150 178 L165 178 L180 178 L195 178 L210 178 L225 178 L240 178 L255 178 L270 178 L285 178 L300 178 L315 178 L330 178 L345 178 L360 178 L375 178 L390 178 L405 178 L420 178 L435 178 L450 178 L465 178 L480 178 L495 178 L510 178 L525 178 L540 178 L555 178 L570 178 L585 178 L600 178 L615 178 L630 178 L645 178 L660 178 L675 178 L690 178 L705 177 L720 177 L735 176 L750 175 L765 173 L780 171 L795 168 L810 164 L825 159 L840 153 L855 146 L870 137 L885 128 L900 118 L915 107 L930 97 L945 88 L960 80 L975 74 L990 70 L1005 68 L1020 68 L1035 69 L1050 72 L1065 75 L1080 79 L1095 83 L1110 86 L1125 90 L1140 94 L1155 98 L1170 103 L1185 108 L1200 115 L1209 181 z" fill="var(--rep-soft)"/><path d="M0 178 L15 178 L30 178 L45 178 L60 178 L75 178 L90 178 L105 178 L120 178 L135 178 L150 178 L165 178 L180 178 L195 178 L210 178 L225 178 L240 178 L255 178 L270 178 L285 178 L300 178 L315 178 L330 178 L345 178 L360 178 L375 178 L390 178 L405 178 L420 178 L435 178 L450 178 L465 178 L480 178 L495 178 L510 178 L525 178 L540 178 L555 178 L570 178 L585 178 L600 178 L615 178 L630 178 L645 178 L660 178 L675 178 L690 178 L705 177 L720 177 L735 176 L750 175 L765 173 L780 171 L795 168 L810 164 L825 159 L840 153 L855 146 L870 137 L885 128 L900 118 L915 107 L930 97 L945 88 L960 80 L975 74 L990 70 L1005 68 L1020 68 L1035 69 L1050 72 L1065 75 L1080 79 L1095 83 L1110 86 L1125 90 L1140 94 L1155 98 L1170 103 L1185 108 L1200 115" fill="none" stroke="var(--rep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 210 L0 207 L15 207 L30 207 L45 207 L60 207 L75 207 L90 207 L105 207 L120 207 L135 207 L150 207 L165 207 L180 207 L195 207 L210 207 L225 207 L240 207 L255 207 L270 207 L285 206 L300 206 L315 206 L330 205 L345 204 L360 203 L375 201 L390 199 L405 196 L420 192 L435 187 L450 182 L465 175 L480 168 L495 159 L510 150 L525 141 L540 132 L555 123 L570 116 L585 109 L600 103 L615 100 L630 98 L645 97 L660 98 L675 99 L690 102 L705 104 L720 107 L735 109 L750 111 L765 114 L780 116 L795 120 L810 124 L825 129 L840 135 L855 142 L870 150 L885 158 L900 167 L915 174 L930 182 L945 188 L960 193 L975 197 L990 200 L1005 202 L1020 204 L1035 205 L1050 206 L1065 206 L1080 207 L1095 207 L1110 207 L1125 207 L1140 207 L1155 207 L1170 207 L1185 207 L1200 207 L1209 210 z" fill="var(--rep-soft)"/><path d="M0 207 L15 207 L30 207 L45 207 L60 207 L75 207 L90 207 L105 207 L120 207 L135 207 L150 207 L165 207 L180 207 L195 207 L210 207 L225 207 L240 207 L255 207 L270 207 L285 206 L300 206 L315 206 L330 205 L345 204 L360 203 L375 201 L390 199 L405 196 L420 192 L435 187 L450 182 L465 175 L480 168 L495 159 L510 150 L525 141 L540 132 L555 123 L570 116 L585 109 L600 103 L615 100 L630 98 L645 97 L660 98 L675 99 L690 102 L705 104 L720 107 L735 109 L750 111 L765 114 L780 116 L795 120 L810 124 L825 129 L840 135 L855 142 L870 150 L885 158 L900 167 L915 174 L930 182 L945 188 L960 193 L975 197 L990 200 L1005 202 L1020 204 L1035 205 L1050 206 L1065 206 L1080 207 L1095 207 L1110 207 L1125 207 L1140 207 L1155 207 L1170 207 L1185 207 L1200 207" fill="none" stroke="var(--rep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 239 L0 236 L15 236 L30 236 L45 236 L60 236 L75 236 L90 236 L105 236 L120 236 L135 236 L150 236 L165 236 L180 236 L195 236 L210 236 L225 236 L240 236 L255 236 L270 236 L285 236 L300 236 L315 236 L330 236 L345 236 L360 236 L375 236 L390 236 L405 236 L420 236 L435 236 L450 236 L465 236 L480 236 L495 236 L510 236 L525 236 L540 236 L555 236 L570 236 L585 236 L600 236 L615 236 L630 236 L645 235 L660 235 L675 234 L690 232 L705 229 L720 224 L735 217 L750 207 L765 195 L780 181 L795 165 L810 149 L825 135 L840 125 L855 119 L870 118 L885 122 L900 129 L915 139 L930 150 L945 160 L960 170 L975 177 L990 184 L1005 189 L1020 194 L1035 198 L1050 203 L1065 208 L1080 212 L1095 216 L1110 220 L1125 224 L1140 227 L1155 229 L1170 231 L1185 233 L1200 234 L1209 239 z" fill="var(--rep-soft)"/><path d="M0 236 L15 236 L30 236 L45 236 L60 236 L75 236 L90 236 L105 236 L120 236 L135 236 L150 236 L165 236 L180 236 L195 236 L210 236 L225 236 L240 236 L255 236 L270 236 L285 236 L300 236 L315 236 L330 236 L345 236 L360 236 L375 236 L390 236 L405 236 L420 236 L435 236 L450 236 L465 236 L480 236 L495 236 L510 236 L525 236 L540 236 L555 236 L570 236 L585 236 L600 236 L615 236 L630 236 L645 235 L660 235 L675 234 L690 232 L705 229 L720 224 L735 217 L750 207 L765 195 L780 181 L795 165 L810 149 L825 135 L840 125 L855 119 L870 118 L885 122 L900 129 L915 139 L930 150 L945 160 L960 170 L975 177 L990 184 L1005 189 L1020 194 L1035 198 L1050 203 L1065 208 L1080 212 L1095 216 L1110 220 L1125 224 L1140 227 L1155 229 L1170 231 L1185 233 L1200 234" fill="none" stroke="var(--rep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 268 L0 265 L15 265 L30 265 L45 265 L60 265 L75 265 L90 265 L105 265 L120 265 L135 265 L150 265 L165 265 L180 264 L195 264 L210 264 L225 263 L240 262 L255 261 L270 260 L285 258 L300 255 L315 252 L330 247 L345 242 L360 235 L375 227 L390 217 L405 206 L420 194 L435 181 L450 167 L465 153 L480 139 L495 126 L510 114 L525 105 L540 98 L555 94 L570 93 L585 95 L600 100 L615 108 L630 119 L645 131 L660 144 L675 158 L690 171 L705 185 L720 197 L735 209 L750 219 L765 228 L780 235 L795 242 L810 247 L825 251 L840 255 L855 257 L870 259 L885 261 L900 262 L915 263 L930 264 L945 264 L960 264 L975 265 L990 265 L1005 265 L1020 265 L1035 265 L1050 265 L1065 265 L1080 265 L1095 265 L1110 265 L1125 265 L1140 265 L1155 265 L1170 265 L1185 265 L1200 265 L1209 268 z" fill="var(--rep-soft)"/><path d="M0 265 L15 265 L30 265 L45 265 L60 265 L75 265 L90 265 L105 265 L120 265 L135 265 L150 265 L165 265 L180 264 L195 264 L210 264 L225 263 L240 262 L255 261 L270 260 L285 258 L300 255 L315 252 L330 247 L345 242 L360 235 L375 227 L390 217 L405 206 L420 194 L435 181 L450 167 L465 153 L480 139 L495 126 L510 114 L525 105 L540 98 L555 94 L570 93 L585 95 L600 100 L615 108 L630 119 L645 131 L660 144 L675 158 L690 171 L705 185 L720 197 L735 209 L750 219 L765 228 L780 235 L795 242 L810 247 L825 251 L840 255 L855 257 L870 259 L885 261 L900 262 L915 263 L930 264 L945 264 L960 264 L975 265 L990 265 L1005 265 L1020 265 L1035 265 L1050 265 L1065 265 L1080 265 L1095 265 L1110 265 L1125 265 L1140 265 L1155 265 L1170 265 L1185 265 L1200 265" fill="none" stroke="var(--rep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 297 L0 294 L15 294 L30 294 L45 294 L60 294 L75 294 L90 294 L105 294 L120 294 L135 294 L150 294 L165 294 L180 294 L195 294 L210 294 L225 294 L240 294 L255 294 L270 294 L285 294 L300 294 L315 294 L330 294 L345 294 L360 294 L375 294 L390 294 L405 294 L420 294 L435 294 L450 294 L465 293 L480 293 L495 293 L510 292 L525 291 L540 290 L555 288 L570 286 L585 283 L600 280 L615 275 L630 270 L645 263 L660 256 L675 247 L690 237 L705 227 L720 215 L735 204 L750 192 L765 181 L780 171 L795 162 L810 155 L825 150 L840 147 L855 146 L870 147 L885 151 L900 156 L915 163 L930 172 L945 182 L960 192 L975 203 L990 214 L1005 224 L1020 234 L1035 243 L1050 251 L1065 259 L1080 265 L1095 271 L1110 276 L1125 280 L1140 283 L1155 285 L1170 288 L1185 289 L1200 291 L1209 297 z" fill="var(--rep-soft)"/><path d="M0 294 L15 294 L30 294 L45 294 L60 294 L75 294 L90 294 L105 294 L120 294 L135 294 L150 294 L165 294 L180 294 L195 294 L210 294 L225 294 L240 294 L255 294 L270 294 L285 294 L300 294 L315 294 L330 294 L345 294 L360 294 L375 294 L390 294 L405 294 L420 294 L435 294 L450 294 L465 293 L480 293 L495 293 L510 292 L525 291 L540 290 L555 288 L570 286 L585 283 L600 280 L615 275 L630 270 L645 263 L660 256 L675 247 L690 237 L705 227 L720 215 L735 204 L750 192 L765 181 L780 171 L795 162 L810 155 L825 150 L840 147 L855 146 L870 147 L885 151 L900 156 L915 163 L930 172 L945 182 L960 192 L975 203 L990 214 L1005 224 L1020 234 L1035 243 L1050 251 L1065 259 L1080 265 L1095 271 L1110 276 L1125 280 L1140 283 L1155 285 L1170 288 L1185 289 L1200 291" fill="none" stroke="var(--rep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 326 L0 323 L15 323 L30 323 L45 323 L60 323 L75 323 L90 323 L105 323 L120 323 L135 323 L150 323 L165 323 L180 323 L195 323 L210 323 L225 323 L240 323 L255 323 L270 323 L285 323 L300 323 L315 323 L330 323 L345 323 L360 323 L375 323 L390 323 L405 323 L420 323 L435 323 L450 323 L465 323 L480 323 L495 323 L510 323 L525 323 L540 323 L555 323 L570 323 L585 322 L600 322 L615 321 L630 320 L645 318 L660 314 L675 309 L690 303 L705 294 L720 285 L735 276 L750 268 L765 262 L780 258 L795 257 L810 256 L825 255 L840 253 L855 250 L870 245 L885 240 L900 234 L915 228 L930 224 L945 220 L960 218 L975 218 L990 219 L1005 222 L1020 226 L1035 231 L1050 238 L1065 245 L1080 252 L1095 260 L1110 268 L1125 276 L1140 283 L1155 289 L1170 295 L1185 301 L1200 305 L1209 326 z" fill="var(--cho-soft)"/><path d="M0 323 L15 323 L30 323 L45 323 L60 323 L75 323 L90 323 L105 323 L120 323 L135 323 L150 323 L165 323 L180 323 L195 323 L210 323 L225 323 L240 323 L255 323 L270 323 L285 323 L300 323 L315 323 L330 323 L345 323 L360 323 L375 323 L390 323 L405 323 L420 323 L435 323 L450 323 L465 323 L480 323 L495 323 L510 323 L525 323 L540 323 L555 323 L570 323 L585 322 L600 322 L615 321 L630 320 L645 318 L660 314 L675 309 L690 303 L705 294 L720 285 L735 276 L750 268 L765 262 L780 258 L795 257 L810 256 L825 255 L840 253 L855 250 L870 245 L885 240 L900 234 L915 228 L930 224 L945 220 L960 218 L975 218 L990 219 L1005 222 L1020 226 L1035 231 L1050 238 L1065 245 L1080 252 L1095 260 L1110 268 L1125 276 L1140 283 L1155 289 L1170 295 L1185 301 L1200 305" fill="none" stroke="var(--cho)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 355 L0 352 L15 352 L30 352 L45 352 L60 352 L75 352 L90 352 L105 352 L120 352 L135 352 L150 352 L165 352 L180 352 L195 352 L210 352 L225 352 L240 352 L255 352 L270 352 L285 352 L300 352 L315 352 L330 352 L345 352 L360 352 L375 352 L390 352 L405 352 L420 352 L435 352 L450 352 L465 352 L480 352 L495 352 L510 352 L525 352 L540 352 L555 352 L570 352 L585 352 L600 352 L615 352 L630 352 L645 352 L660 352 L675 352 L690 351 L705 351 L720 351 L735 350 L750 348 L765 346 L780 344 L795 340 L810 336 L825 330 L840 323 L855 314 L870 304 L885 293 L900 281 L915 269 L930 256 L945 244 L960 232 L975 223 L990 215 L1005 211 L1020 210 L1035 213 L1050 221 L1065 232 L1080 246 L1095 262 L1110 279 L1125 295 L1140 309 L1155 321 L1170 330 L1185 337 L1200 342 L1209 355 z" fill="var(--rep-soft)"/><path d="M0 352 L15 352 L30 352 L45 352 L60 352 L75 352 L90 352 L105 352 L120 352 L135 352 L150 352 L165 352 L180 352 L195 352 L210 352 L225 352 L240 352 L255 352 L270 352 L285 352 L300 352 L315 352 L330 352 L345 352 L360 352 L375 352 L390 352 L405 352 L420 352 L435 352 L450 352 L465 352 L480 352 L495 352 L510 352 L525 352 L540 352 L555 352 L570 352 L585 352 L600 352 L615 352 L630 352 L645 352 L660 352 L675 352 L690 351 L705 351 L720 351 L735 350 L750 348 L765 346 L780 344 L795 340 L810 336 L825 330 L840 323 L855 314 L870 304 L885 293 L900 281 L915 269 L930 256 L945 244 L960 232 L975 223 L990 215 L1005 211 L1020 210 L1035 213 L1050 221 L1065 232 L1080 246 L1095 262 L1110 279 L1125 295 L1140 309 L1155 321 L1170 330 L1185 337 L1200 342" fill="none" stroke="var(--rep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 384 L0 381 L15 381 L30 381 L45 381 L60 381 L75 381 L90 381 L105 381 L120 381 L135 381 L150 381 L165 381 L180 381 L195 381 L210 381 L225 381 L240 381 L255 381 L270 381 L285 381 L300 381 L315 381 L330 381 L345 381 L360 381 L375 381 L390 381 L405 381 L420 381 L435 381 L450 380 L465 380 L480 379 L495 378 L510 377 L525 374 L540 371 L555 366 L570 359 L585 350 L600 339 L615 326 L630 311 L645 295 L660 277 L675 260 L690 244 L705 230 L720 220 L735 214 L750 213 L765 216 L780 224 L795 236 L810 251 L825 267 L840 284 L855 301 L870 317 L885 331 L900 343 L915 353 L930 361 L945 367 L960 371 L975 375 L990 377 L1005 378 L1020 379 L1035 380 L1050 380 L1065 381 L1080 381 L1095 381 L1110 381 L1125 381 L1140 381 L1155 381 L1170 381 L1185 381 L1200 381 L1209 384 z" fill="var(--rep-soft)"/><path d="M0 381 L15 381 L30 381 L45 381 L60 381 L75 381 L90 381 L105 381 L120 381 L135 381 L150 381 L165 381 L180 381 L195 381 L210 381 L225 381 L240 381 L255 381 L270 381 L285 381 L300 381 L315 381 L330 381 L345 381 L360 381 L375 381 L390 381 L405 381 L420 381 L435 381 L450 380 L465 380 L480 379 L495 378 L510 377 L525 374 L540 371 L555 366 L570 359 L585 350 L600 339 L615 326 L630 311 L645 295 L660 277 L675 260 L690 244 L705 230 L720 220 L735 214 L750 213 L765 216 L780 224 L795 236 L810 251 L825 267 L840 284 L855 301 L870 317 L885 331 L900 343 L915 353 L930 361 L945 367 L960 371 L975 375 L990 377 L1005 378 L1020 379 L1035 380 L1050 380 L1065 381 L1080 381 L1095 381 L1110 381 L1125 381 L1140 381 L1155 381 L1170 381 L1185 381 L1200 381" fill="none" stroke="var(--rep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 413 L0 410 L15 410 L30 410 L45 410 L60 410 L75 410 L90 410 L105 410 L120 410 L135 410 L150 410 L165 410 L180 410 L195 410 L210 410 L225 410 L240 410 L255 410 L270 410 L285 410 L300 410 L315 410 L330 410 L345 410 L360 410 L375 410 L390 410 L405 410 L420 410 L435 410 L450 410 L465 409 L480 409 L495 409 L510 408 L525 407 L540 406 L555 405 L570 403 L585 401 L600 398 L615 395 L630 391 L645 386 L660 381 L675 374 L690 368 L705 360 L720 353 L735 344 L750 336 L765 328 L780 320 L795 312 L810 305 L825 299 L840 293 L855 289 L870 286 L885 284 L900 283 L915 283 L930 284 L945 286 L960 289 L975 292 L990 297 L1005 302 L1020 307 L1035 313 L1050 319 L1065 325 L1080 332 L1095 339 L1110 346 L1125 352 L1140 359 L1155 365 L1170 372 L1185 377 L1200 382 L1209 413 z" fill="var(--rep-soft)"/><path d="M0 410 L15 410 L30 410 L45 410 L60 410 L75 410 L90 410 L105 410 L120 410 L135 410 L150 410 L165 410 L180 410 L195 410 L210 410 L225 410 L240 410 L255 410 L270 410 L285 410 L300 410 L315 410 L330 410 L345 410 L360 410 L375 410 L390 410 L405 410 L420 410 L435 410 L450 410 L465 409 L480 409 L495 409 L510 408 L525 407 L540 406 L555 405 L570 403 L585 401 L600 398 L615 395 L630 391 L645 386 L660 381 L675 374 L690 368 L705 360 L720 353 L735 344 L750 336 L765 328 L780 320 L795 312 L810 305 L825 299 L840 293 L855 289 L870 286 L885 284 L900 283 L915 283 L930 284 L945 286 L960 289 L975 292 L990 297 L1005 302 L1020 307 L1035 313 L1050 319 L1065 325 L1080 332 L1095 339 L1110 346 L1125 352 L1140 359 L1155 365 L1170 372 L1185 377 L1200 382" fill="none" stroke="var(--rep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="hero-text"><p class="hero-kicker">Chapter 7</p><p class="hero-title">Plotting with matplotlib</p><p class="hero-lead">Look at your data before you trust your numbers.</p><ul class="hero-meta"><li>For meeting 5</li><li>Reading and trying: about 1 hour and 30 minutes</li><li>Needs: Chapters 1 to 4, and lists from Chapter 6</li></ul><a class="hero-button" href="ch07_plotting.ipynb" download>Download as Jupyter notebook</a></div></header><p>In 1973 the statistician Frank Anscombe made four small data sets. They have the same mean, the same spread, the same correlation and the same regression line. Look only at the numbers, and they are identical. Now look at the figure:</p>
+<figure class="shown"><div class="plots"><img src="_images/plot-ec87125e126f0348.png" alt="Four scatter plots with the same grey regression line. The first is an ordinary cloud, the second a curve, the third a perfect line with one outlier, the fourth a vertical column of points with one point far away" loading="lazy"></div><details><summary>Show the program</summary><pre class="hl"><code><span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt
+
+x = [<span class="t-n">10</span>, <span class="t-n">8</span>, <span class="t-n">13</span>, <span class="t-n">9</span>, <span class="t-n">11</span>, <span class="t-n">14</span>, <span class="t-n">6</span>, <span class="t-n">4</span>, <span class="t-n">12</span>, <span class="t-n">7</span>, <span class="t-n">5</span>]
+x4 = [<span class="t-n">8</span>, <span class="t-n">8</span>, <span class="t-n">8</span>, <span class="t-n">8</span>, <span class="t-n">8</span>, <span class="t-n">8</span>, <span class="t-n">8</span>, <span class="t-n">19</span>, <span class="t-n">8</span>, <span class="t-n">8</span>, <span class="t-n">8</span>]
+ys = [[<span class="t-n">8.04</span>, <span class="t-n">6.95</span>, <span class="t-n">7.58</span>, <span class="t-n">8.81</span>, <span class="t-n">8.33</span>, <span class="t-n">9.96</span>, <span class="t-n">7.24</span>, <span class="t-n">4.26</span>, <span class="t-n">10.84</span>, <span class="t-n">4.82</span>, <span class="t-n">5.68</span>],
+      [<span class="t-n">9.14</span>, <span class="t-n">8.14</span>, <span class="t-n">8.74</span>, <span class="t-n">8.77</span>, <span class="t-n">9.26</span>, <span class="t-n">8.10</span>, <span class="t-n">6.13</span>, <span class="t-n">3.10</span>, <span class="t-n">9.13</span>, <span class="t-n">7.26</span>, <span class="t-n">4.74</span>],
+      [<span class="t-n">7.46</span>, <span class="t-n">6.77</span>, <span class="t-n">12.74</span>, <span class="t-n">7.11</span>, <span class="t-n">7.81</span>, <span class="t-n">8.84</span>, <span class="t-n">6.08</span>, <span class="t-n">5.39</span>, <span class="t-n">8.15</span>, <span class="t-n">6.42</span>, <span class="t-n">5.73</span>],
+      [<span class="t-n">6.58</span>, <span class="t-n">5.76</span>, <span class="t-n">7.71</span>, <span class="t-n">8.84</span>, <span class="t-n">8.47</span>, <span class="t-n">7.04</span>, <span class="t-n">5.25</span>, <span class="t-n">12.50</span>, <span class="t-n">5.56</span>, <span class="t-n">7.91</span>, <span class="t-n">6.89</span>]]
+
+fig, axes = plt.subplots(<span class="t-n">1</span>, <span class="t-n">4</span>, figsize=(<span class="t-n">10</span>, <span class="t-n">2.9</span>), sharex=<span class="t-k">True</span>, sharey=<span class="t-k">True</span>, layout=<span class="t-s">"constrained"</span>)
+<span class="t-rep">for</span> i, ax <span class="t-rep">in</span> <span class="t-b">enumerate</span>(axes):
+    ax.plot([<span class="t-n">3</span>, <span class="t-n">20</span>], [<span class="t-n">4.5</span>, <span class="t-n">13</span>], color=<span class="t-s">"0.7"</span>)
+    ax.scatter(x4 <span class="t-cho">if</span> i == <span class="t-n">3</span> <span class="t-cho">else</span> x, ys[i], color=<span class="t-s">"tab:orange"</span> <span class="t-cho">if</span> i == <span class="t-n">3</span> <span class="t-cho">else</span> <span class="t-s">"tab:blue"</span>)
+    ax.set_title(<span class="t-s">f"Set {i + 1}: mean 7.5, r = 0.82"</span>, fontsize=<span class="t-n">10</span>)
+plt.show()</code></pre></details></figure><p>Only the first set is an ordinary relation. A curve, an outlier, a single point that decides everything: no table would have told you [1].</p>
+<p>So plot first, and calculate later. In this chapter you learn to do that with <strong>matplotlib</strong>, the most used plotting library of Python [2].</p>
+<div class="box box-goals docutils container">
+<p class="box-title">After this chapter you can</p><ul class="simple">
+<li><p>make a figure with lines, points or a histogram</p></li>
+<li><p>choose the plot that fits your question</p></li>
+<li><p>give a figure labels, units and a legend</p></li>
+<li><p>show groups without hiding the individual people</p></li>
+<li><p>save a figure for your report</p></li>
+</ul>
+</div>
+<section id="your-first-figure">
+<span id="71-your-first-figure"></span><h2>7.1 Your first figure<a class="headerlink" href="#your-first-figure" title="Link to this heading">¶</a></h2>
+<p>Five blocks of practice. Do people get faster?</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt
+
+blocks = [<span class="t-n">1</span>, <span class="t-n">2</span>, <span class="t-n">3</span>, <span class="t-n">4</span>, <span class="t-n">5</span>]
+rts = [<span class="t-n">780</span>, <span class="t-n">610</span>, <span class="t-n">540</span>, <span class="t-n">505</span>, <span class="t-n">490</span>]
+
+fig, ax = plt.subplots()
+ax.plot(blocks, rts, marker=<span class="t-s">"o"</span>)
+ax.set_xlabel(<span class="t-s">"block"</span>)
+ax.set_ylabel(<span class="t-s">"mean reaction time (ms)"</span>)
+ax.set_title(<span class="t-s">"Practice makes faster"</span>)
+plt.show()
+</code></pre></div><div class="plots"><img src="_images/plot-07d2aa32665525c1.png" alt="A line with five points. The reaction time falls from 780 ms in block 1 to 490 ms in block 5" loading="lazy"></div></div><p>Line by line:</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">matplotlib.pyplot</span> <span class="pre">as</span> <span class="pre">plt</span></code> opens the library and gives it a short name. Everybody uses <code class="docutils literal notranslate"><span class="pre">plt</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">plt.subplots()</span></code> makes an empty figure. It gives back two things: <code class="docutils literal notranslate"><span class="pre">fig</span></code>, the whole sheet, and <code class="docutils literal notranslate"><span class="pre">ax</span></code>, the plot on it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ax.plot(x,</span> <span class="pre">y)</span></code> draws a line through the points. First all x values, then all y values. Two lists of the same length.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ax.set_...</span></code> adds text.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">plt.show()</span></code> says: ready, show it.</p></li>
+</ol>
+<figure class="drawing"><div class="drawing-in"><svg role="img" aria-label="A figure with its parts. fig is the whole sheet, ax is one plot. Arrows point to the title, the y label, the x label, the ticks, the lines made by ax.plot and the legend." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 354" width="830" height="354"><defs><marker id="figure_parts-i" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--ink-2)"/></marker><marker id="figure_parts-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--rep)"/></marker><marker id="figure_parts-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--cho)"/></marker></defs><g transform="translate(36 0)"><rect x="120" y="14" width="484" height="328" rx="4" fill="var(--paper)" stroke="var(--ink-2)" stroke-width="2" stroke-dasharray="7 6"/><rect x="190" y="62" width="380" height="214" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><path d="M220 110 L300 184 L380 220 L460 238 L540 250" fill="none" stroke="var(--rep)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="220" cy="110" r="5.5" fill="var(--rep)"/><circle cx="300" cy="184" r="5.5" fill="var(--rep)"/><circle cx="380" cy="220" r="5.5" fill="var(--rep)"/><circle cx="460" cy="238" r="5.5" fill="var(--rep)"/><circle cx="540" cy="250" r="5.5" fill="var(--rep)"/><path d="M220 93 L300 139 L380 161 L460 173 L540 180" fill="none" stroke="var(--cho)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="220" cy="93" r="5.5" fill="var(--cho)"/><circle cx="300" cy="139" r="5.5" fill="var(--cho)"/><circle cx="380" cy="161" r="5.5" fill="var(--cho)"/><circle cx="460" cy="173" r="5.5" fill="var(--cho)"/><circle cx="540" cy="180" r="5.5" fill="var(--cho)"/><path d="M220 276 v7" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="220" y="300" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >1</text><path d="M300 276 v7" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="300" y="300" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >2</text><path d="M380 276 v7" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="380" y="300" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >3</text><path d="M460 276 v7" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="460" y="300" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >4</text><path d="M540 276 v7" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="540" y="300" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >5</text><path d="M190 246 h-7" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="178" y="251" font-size="14" fill="var(--ink)" text-anchor="end" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >400</text><path d="M190 170 h-7" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="178" y="175" font-size="14" fill="var(--ink)" text-anchor="end" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >600</text><path d="M190 94 h-7" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="178" y="99" font-size="14" fill="var(--ink)" text-anchor="end" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >800</text><text x="380.0" y="46" font-size="17" fill="var(--ink)" text-anchor="middle" font-weight="650" font-family="var(--font-stack)" xml:space="preserve" >Practice makes faster</text><text x="380.0" y="326" font-size="15.5" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >block</text><text x="0" y="0" font-size="15.5" fill="var(--ink)" text-anchor="middle" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" transform="translate(143 169.0) rotate(-90)">reaction time (ms)</text><rect x="448" y="72" width="112" height="50" rx="5" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/><path d="M458 87 h26" fill="none" stroke="var(--rep)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="494" y="92" font-size="14.5" fill="var(--ink)" text-anchor="start" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >easy</text><path d="M458 108 h26" fill="none" stroke="var(--cho)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="494" y="113" font-size="14.5" fill="var(--ink)" text-anchor="start" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >hard</text><text x="630" y="40" font-size="15" fill="var(--ink-2)" text-anchor="start" font-weight="600" font-family="var(--font-stack)" xml:space="preserve" >fig: the whole sheet</text><path d="M624 35 L608 40" fill="none" stroke="var(--ink-2)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#figure_parts-i)"/><text x="630" y="104" font-size="15" fill="var(--ink-2)" text-anchor="start" font-weight="600" font-family="var(--font-stack)" xml:space="preserve" >ax: one plot</text><path d="M624 99 L574 104" fill="none" stroke="var(--ink-2)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#figure_parts-i)"/><text x="630" y="156" font-size="15" fill="var(--ink-2)" text-anchor="start" font-weight="600" font-family="var(--font-stack--monospace)" xml:space="preserve" >ax.legend()</text><path d="M624 151 L562 106" fill="none" stroke="var(--ink-2)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#figure_parts-i)"/><text x="630" y="330" font-size="15" fill="var(--ink-2)" text-anchor="start" font-weight="600" font-family="var(--font-stack--monospace)" xml:space="preserve" >ax.set_xlabel()</text><path d="M624 325 L420 322" fill="none" stroke="var(--ink-2)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#figure_parts-i)"/><text x="630" y="224" font-size="15" fill="var(--ink-2)" text-anchor="start" font-weight="600" font-family="var(--font-stack--monospace)" xml:space="preserve" >ax.plot()</text><path d="M624 219 L516 250" fill="none" stroke="var(--ink-2)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#figure_parts-i)"/><text x="108" y="34" font-size="15" fill="var(--ink-2)" text-anchor="end" font-weight="600" font-family="var(--font-stack--monospace)" xml:space="preserve" >ax.set_title()</text><path d="M114 29 L278 42" fill="none" stroke="var(--ink-2)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#figure_parts-i)"/><text x="108" y="120" font-size="15" fill="var(--ink-2)" text-anchor="end" font-weight="600" font-family="var(--font-stack--monospace)" xml:space="preserve" >ax.set_ylabel()</text><path d="M114 115 L130 146" fill="none" stroke="var(--ink-2)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#figure_parts-i)"/><text x="108" y="300" font-size="15" fill="var(--ink-2)" text-anchor="end" font-weight="600" font-family="var(--font-stack)" xml:space="preserve" >ticks</text><path d="M114 295 L152 252" fill="none" stroke="var(--ink-2)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#figure_parts-i)"/></g></svg></div><figcaption>Every part of a figure has a name, and a line of code.</figcaption></figure><p>You use these five lines every time. Only the third one changes: that is where you choose the kind of plot.</p>
+<div class="box box-watchout docutils container">
+<p class="box-title">A figure without labels is not finished</p><p>A reader must be able to understand your figure without asking you. So always say what is on the axes, <strong>with the unit</strong>: ms, years, score from 0 to 40.</p>
+</div>
+<div class="quiz"><span class="kicker">Check yourself</span><p>What is <code class="literal">ax</code>?</p><ul><li><button type="button" data-right="0"><span class="mark" aria-hidden="true"></span><span>The x axis</span></button><p class="why" hidden>That is what the name suggests. But <code class="literal">ax</code> is short for <em>axes</em>: the whole plot, with both axes and everything in it.</p></li><li><button type="button" data-right="1"><span class="mark" aria-hidden="true"></span><span>One plot, with everything in it</span></button><p class="why" hidden>Right. You draw on <code class="literal">ax</code>, and <code class="literal">fig</code> is the sheet around it.</p></li><li><button type="button" data-right="0"><span class="mark" aria-hidden="true"></span><span>The list with data</span></button><p class="why" hidden>The data are in your own lists. You give them to <code class="literal">ax.plot</code>.</p></li></ul><p class="sr" role="status"></p></div></section>
+<section id="more-lines-and-a-legend">
+<span id="72-more-lines-and-a-legend"></span><h2>7.2 More lines, and a legend<a class="headerlink" href="#more-lines-and-a-legend" title="Link to this heading">¶</a></h2>
+<p>Call <code class="docutils literal notranslate"><span class="pre">ax.plot</span></code> twice, and you get two lines in one plot. Give each a <code class="docutils literal notranslate"><span class="pre">label</span></code>, and let <code class="docutils literal notranslate"><span class="pre">ax.legend()</span></code> make the legend.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt
+
+blocks = [<span class="t-n">1</span>, <span class="t-n">2</span>, <span class="t-n">3</span>, <span class="t-n">4</span>, <span class="t-n">5</span>]
+easy = [<span class="t-n">780</span>, <span class="t-n">610</span>, <span class="t-n">540</span>, <span class="t-n">505</span>, <span class="t-n">490</span>]
+hard = [<span class="t-n">860</span>, <span class="t-n">750</span>, <span class="t-n">690</span>, <span class="t-n">655</span>, <span class="t-n">640</span>]
+
+fig, ax = plt.subplots()
+ax.plot(blocks, easy, marker=<span class="t-s">"o"</span>, label=<span class="t-s">"easy"</span>)
+ax.plot(blocks, hard, marker=<span class="t-s">"s"</span>, linestyle=<span class="t-s">"--"</span>, label=<span class="t-s">"hard"</span>)
+ax.set_xlabel(<span class="t-s">"block"</span>)
+ax.set_ylabel(<span class="t-s">"mean reaction time (ms)"</span>)
+ax.set_xticks(blocks)
+ax.legend()
+plt.show()
+</code></pre></div><div class="plots"><img src="_images/plot-3fff51fb1377f5bd.png" alt="Two falling lines. The hard task stays about 150 ms slower than the easy task" loading="lazy"></div></div><p><code class="docutils literal notranslate"><span class="pre">set_xticks</span></code> puts numbers only at 1, 2, 3, 4 and 5. Half a block does not exist.</p>
+<p>You can change how a line looks with keyword arguments:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Examples</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">color</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;tab:blue&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;tab:orange&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;black&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;0.7&quot;</span></code> (a light grey)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">marker</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;o&quot;</span></code> circle, <code class="docutils literal notranslate"><span class="pre">&quot;s&quot;</span></code> square, <code class="docutils literal notranslate"><span class="pre">&quot;^&quot;</span></code> triangle</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">linestyle</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;-&quot;</span></code> line, <code class="docutils literal notranslate"><span class="pre">&quot;--&quot;</span></code> dashes, <code class="docutils literal notranslate"><span class="pre">&quot;:&quot;</span></code> dots, <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> no line</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">linewidth</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code>, <code class="docutils literal notranslate"><span class="pre">2.5</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">alpha</span></code></p></td>
+<td><p>from <code class="docutils literal notranslate"><span class="pre">0</span></code> (invisible) to <code class="docutils literal notranslate"><span class="pre">1</span></code> (solid)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Do you see that the two lines also have different markers, and that one is dashed? About 8% of men of European descent cannot see all differences between red and green [3]. And many people print in black and white. So never use <em>only</em> colour to show a difference.</p>
+</section>
+<section id="which-plot">
+<span id="73-which-plot"></span><h2>7.3 Which plot?<a class="headerlink" href="#which-plot" title="Link to this heading">¶</a></h2>
+<p>Do not start with a kind of plot. Start with your question.</p>
+<figure class="drawing wide"><div class="drawing-in"><svg role="img" aria-label="Six small plots. Line for change over time, ax.plot. Points for two measures per person, ax.scatter. Histogram for how values are spread, ax.hist. Box plot for the spread per group, ax.boxplot. Strip plot for every value per group, ax.plot with &quot;o&quot;. Heat map for a table of numbers, ax.imshow." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400"><defs><marker id="choose_plot-i" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--ink-2)"/></marker><marker id="choose_plot-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--rep)"/></marker><marker id="choose_plot-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L9.2 5 L0 9.2 z" fill="var(--cho)"/></marker></defs><rect x="14" y="12" width="240" height="112" rx="10" fill="var(--panel)" stroke="var(--line)" stroke-width="1.5"/><path d="M38 100 L86 52 L134 46 L182 70 L230 84" fill="none" stroke="var(--rep)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><text x="18" y="146" font-size="16.5" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--font-stack)" xml:space="preserve" >line</text><text x="18" y="166" font-size="14.5" fill="var(--ink-2)" text-anchor="start" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >change over time</text><text x="18" y="186" font-size="14" fill="var(--rep)" text-anchor="start" font-weight="600" font-family="var(--font-stack--monospace)" xml:space="preserve" >ax.plot</text><rect x="270" y="12" width="240" height="112" rx="10" fill="var(--panel)" stroke="var(--line)" stroke-width="1.5"/><circle cx="345" cy="101" r="4.4" fill="var(--rep)" opacity=".7"/><circle cx="415" cy="88" r="4.4" fill="var(--rep)" opacity=".7"/><circle cx="385" cy="100" r="4.4" fill="var(--rep)" opacity=".7"/><circle cx="432" cy="48" r="4.4" fill="var(--rep)" opacity=".7"/><circle cx="442" cy="54" r="4.4" fill="var(--rep)" opacity=".7"/><circle cx="405" cy="66" r="4.4" fill="var(--rep)" opacity=".7"/><circle cx="362" cy="77" r="4.4" fill="var(--rep)" opacity=".7"/><circle cx="342" cy="92" r="4.4" fill="var(--rep)" opacity=".7"/><circle cx="416" cy="57" r="4.4" fill="var(--rep)" opacity=".7"/><circle cx="374" cy="45" r="4.4" fill="var(--rep)" opacity=".7"/><circle cx="392" cy="75" r="4.4" fill="var(--rep)" opacity=".7"/><circle cx="396" cy="72" r="4.4" fill="var(--rep)" opacity=".7"/><circle cx="375" cy="79" r="4.4" fill="var(--rep)" opacity=".7"/><circle cx="467" cy="37" r="4.4" fill="var(--rep)" opacity=".7"/><circle cx="397" cy="56" r="4.4" fill="var(--rep)" opacity=".7"/><circle cx="467" cy="40" r="4.4" fill="var(--rep)" opacity=".7"/><circle cx="366" cy="45" r="4.4" fill="var(--rep)" opacity=".7"/><circle cx="335" cy="95" r="4.4" fill="var(--rep)" opacity=".7"/><circle cx="415" cy="28" r="4.4" fill="var(--rep)" opacity=".7"/><circle cx="354" cy="115" r="4.4" fill="var(--rep)" opacity=".7"/><circle cx="415" cy="65" r="4.4" fill="var(--rep)" opacity=".7"/><circle cx="375" cy="68" r="4.4" fill="var(--rep)" opacity=".7"/><circle cx="398" cy="61" r="4.4" fill="var(--rep)" opacity=".7"/><circle cx="374" cy="58" r="4.4" fill="var(--rep)" opacity=".7"/><circle cx="447" cy="44" r="4.4" fill="var(--rep)" opacity=".7"/><circle cx="373" cy="65" r="4.4" fill="var(--rep)" opacity=".7"/><circle cx="408" cy="74" r="4.4" fill="var(--rep)" opacity=".7"/><circle cx="373" cy="61" r="4.4" fill="var(--rep)" opacity=".7"/><circle cx="386" cy="74" r="4.4" fill="var(--rep)" opacity=".7"/><circle cx="398" cy="65" r="4.4" fill="var(--rep)" opacity=".7"/><circle cx="390" cy="94" r="4.4" fill="var(--rep)" opacity=".7"/><circle cx="456" cy="38" r="4.4" fill="var(--rep)" opacity=".7"/><circle cx="357" cy="69" r="4.4" fill="var(--rep)" opacity=".7"/><circle cx="402" cy="63" r="4.4" fill="var(--rep)" opacity=".7"/><text x="274" y="146" font-size="16.5" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--font-stack)" xml:space="preserve" >points</text><text x="274" y="166" font-size="14.5" fill="var(--ink-2)" text-anchor="start" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >two measures per person</text><text x="274" y="186" font-size="14" fill="var(--rep)" text-anchor="start" font-weight="600" font-family="var(--font-stack--monospace)" xml:space="preserve" >ax.scatter</text><rect x="526" y="12" width="240" height="112" rx="10" fill="var(--panel)" stroke="var(--line)" stroke-width="1.5"/><rect x="551" y="102" width="19" height="8" fill="var(--rep)" opacity=".85"/><rect x="572" y="88" width="19" height="22" fill="var(--rep)" opacity=".85"/><rect x="593" y="60" width="19" height="50" fill="var(--rep)" opacity=".85"/><rect x="614" y="32" width="19" height="78" fill="var(--rep)" opacity=".85"/><rect x="635" y="48" width="19" height="62" fill="var(--rep)" opacity=".85"/><rect x="656" y="72" width="19" height="38" fill="var(--rep)" opacity=".85"/><rect x="677" y="90" width="19" height="20" fill="var(--rep)" opacity=".85"/><rect x="698" y="99" width="19" height="11" fill="var(--rep)" opacity=".85"/><rect x="719" y="105" width="19" height="5" fill="var(--rep)" opacity=".85"/><text x="530" y="146" font-size="16.5" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--font-stack)" xml:space="preserve" >histogram</text><text x="530" y="166" font-size="14.5" fill="var(--ink-2)" text-anchor="start" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >how values are spread</text><text x="530" y="186" font-size="14" fill="var(--rep)" text-anchor="start" font-weight="600" font-family="var(--font-stack--monospace)" xml:space="preserve" >ax.hist</text><rect x="14" y="216" width="240" height="112" rx="10" fill="var(--panel)" stroke="var(--line)" stroke-width="1.5"/><path d="M92 314 V242" fill="none" stroke="var(--ink-2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="68" y="264" width="48" height="32" fill="var(--rep-soft)" stroke="var(--rep)" stroke-width="2.2"/><path d="M68 282 h48" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M176 306 V230" fill="none" stroke="var(--ink-2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="152" y="250" width="48" height="30" fill="var(--cho-soft)" stroke="var(--cho)" stroke-width="2.2"/><path d="M152 264 h48" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="18" y="350" font-size="16.5" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--font-stack)" xml:space="preserve" >box plot</text><text x="18" y="370" font-size="14.5" fill="var(--ink-2)" text-anchor="start" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >spread per group</text><text x="18" y="390" font-size="14" fill="var(--rep)" text-anchor="start" font-weight="600" font-family="var(--font-stack--monospace)" xml:space="preserve" >ax.boxplot</text><rect x="270" y="216" width="240" height="112" rx="10" fill="var(--panel)" stroke="var(--line)" stroke-width="1.5"/><circle cx="337" cy="289" r="4.6" fill="var(--rep)" opacity=".75"/><circle cx="357" cy="275" r="4.6" fill="var(--rep)" opacity=".75"/><circle cx="363" cy="293" r="4.6" fill="var(--rep)" opacity=".75"/><circle cx="343" cy="272" r="4.6" fill="var(--rep)" opacity=".75"/><circle cx="349" cy="279" r="4.6" fill="var(--rep)" opacity=".75"/><circle cx="356" cy="270" r="4.6" fill="var(--rep)" opacity=".75"/><circle cx="358" cy="281" r="4.6" fill="var(--rep)" opacity=".75"/><circle cx="363" cy="274" r="4.6" fill="var(--rep)" opacity=".75"/><circle cx="334" cy="265" r="4.6" fill="var(--rep)" opacity=".75"/><circle cx="362" cy="299" r="4.6" fill="var(--rep)" opacity=".75"/><circle cx="343" cy="298" r="4.6" fill="var(--rep)" opacity=".75"/><circle cx="342" cy="268" r="4.6" fill="var(--rep)" opacity=".75"/><circle cx="342" cy="281" r="4.6" fill="var(--rep)" opacity=".75"/><circle cx="336" cy="285" r="4.6" fill="var(--rep)" opacity=".75"/><circle cx="354" cy="289" r="4.6" fill="var(--rep)" opacity=".75"/><circle cx="333" cy="278" r="4.6" fill="var(--rep)" opacity=".75"/><circle cx="365" cy="260" r="4.6" fill="var(--rep)" opacity=".75"/><circle cx="423" cy="260" r="4.6" fill="var(--cho)" opacity=".75"/><circle cx="435" cy="273" r="4.6" fill="var(--cho)" opacity=".75"/><circle cx="429" cy="246" r="4.6" fill="var(--cho)" opacity=".75"/><circle cx="417" cy="268" r="4.6" fill="var(--cho)" opacity=".75"/><circle cx="432" cy="262" r="4.6" fill="var(--cho)" opacity=".75"/><circle cx="444" cy="284" r="4.6" fill="var(--cho)" opacity=".75"/><circle cx="447" cy="285" r="4.6" fill="var(--cho)" opacity=".75"/><circle cx="436" cy="266" r="4.6" fill="var(--cho)" opacity=".75"/><circle cx="430" cy="256" r="4.6" fill="var(--cho)" opacity=".75"/><circle cx="420" cy="272" r="4.6" fill="var(--cho)" opacity=".75"/><circle cx="430" cy="252" r="4.6" fill="var(--cho)" opacity=".75"/><circle cx="449" cy="293" r="4.6" fill="var(--cho)" opacity=".75"/><circle cx="430" cy="226" r="4.6" fill="var(--cho)" opacity=".75"/><circle cx="432" cy="261" r="4.6" fill="var(--cho)" opacity=".75"/><circle cx="425" cy="244" r="4.6" fill="var(--cho)" opacity=".75"/><circle cx="429" cy="275" r="4.6" fill="var(--cho)" opacity=".75"/><circle cx="449" cy="278" r="4.6" fill="var(--cho)" opacity=".75"/><text x="274" y="350" font-size="16.5" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--font-stack)" xml:space="preserve" >strip plot</text><text x="274" y="370" font-size="14.5" fill="var(--ink-2)" text-anchor="start" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >every value per group</text><text x="274" y="390" font-size="14" fill="var(--rep)" text-anchor="start" font-weight="600" font-family="var(--font-stack--monospace)" xml:space="preserve" >ax.plot(…, "o")</text><rect x="526" y="216" width="240" height="112" rx="10" fill="var(--panel)" stroke="var(--line)" stroke-width="1.5"/><rect x="550" y="228" width="24" height="22" fill="var(--rep)" opacity="0.50"/><rect x="574" y="228" width="24" height="22" fill="var(--rep)" opacity="0.82"/><rect x="598" y="228" width="24" height="22" fill="var(--rep)" opacity="0.97"/><rect x="622" y="228" width="24" height="22" fill="var(--rep)" opacity="0.82"/><rect x="646" y="228" width="24" height="22" fill="var(--rep)" opacity="0.50"/><rect x="670" y="228" width="24" height="22" fill="var(--rep)" opacity="0.26"/><rect x="694" y="228" width="24" height="22" fill="var(--rep)" opacity="0.15"/><rect x="718" y="228" width="24" height="22" fill="var(--rep)" opacity="0.13"/><rect x="550" y="250" width="24" height="22" fill="var(--rep)" opacity="0.26"/><rect x="574" y="250" width="24" height="22" fill="var(--rep)" opacity="0.50"/><rect x="598" y="250" width="24" height="22" fill="var(--rep)" opacity="0.82"/><rect x="622" y="250" width="24" height="22" fill="var(--rep)" opacity="0.97"/><rect x="646" y="250" width="24" height="22" fill="var(--rep)" opacity="0.82"/><rect x="670" y="250" width="24" height="22" fill="var(--rep)" opacity="0.50"/><rect x="694" y="250" width="24" height="22" fill="var(--rep)" opacity="0.26"/><rect x="718" y="250" width="24" height="22" fill="var(--rep)" opacity="0.15"/><rect x="550" y="272" width="24" height="22" fill="var(--rep)" opacity="0.15"/><rect x="574" y="272" width="24" height="22" fill="var(--rep)" opacity="0.26"/><rect x="598" y="272" width="24" height="22" fill="var(--rep)" opacity="0.50"/><rect x="622" y="272" width="24" height="22" fill="var(--rep)" opacity="0.82"/><rect x="646" y="272" width="24" height="22" fill="var(--rep)" opacity="0.97"/><rect x="670" y="272" width="24" height="22" fill="var(--rep)" opacity="0.82"/><rect x="694" y="272" width="24" height="22" fill="var(--rep)" opacity="0.50"/><rect x="718" y="272" width="24" height="22" fill="var(--rep)" opacity="0.26"/><rect x="550" y="294" width="24" height="22" fill="var(--rep)" opacity="0.13"/><rect x="574" y="294" width="24" height="22" fill="var(--rep)" opacity="0.15"/><rect x="598" y="294" width="24" height="22" fill="var(--rep)" opacity="0.26"/><rect x="622" y="294" width="24" height="22" fill="var(--rep)" opacity="0.50"/><rect x="646" y="294" width="24" height="22" fill="var(--rep)" opacity="0.82"/><rect x="670" y="294" width="24" height="22" fill="var(--rep)" opacity="0.97"/><rect x="694" y="294" width="24" height="22" fill="var(--rep)" opacity="0.82"/><rect x="718" y="294" width="24" height="22" fill="var(--rep)" opacity="0.50"/><text x="530" y="350" font-size="16.5" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--font-stack)" xml:space="preserve" >heat map</text><text x="530" y="370" font-size="14.5" fill="var(--ink-2)" text-anchor="start" font-weight="450" font-family="var(--font-stack)" xml:space="preserve" >a table of numbers</text><text x="530" y="390" font-size="14" fill="var(--rep)" text-anchor="start" font-weight="600" font-family="var(--font-stack--monospace)" xml:space="preserve" >ax.imshow</text></svg></div></figure><div class="quiz"><span class="kicker">Check yourself</span><p>You want to know whether people who sleep less feel more stress. Every participant gave two numbers. Which plot do you make?</p><ul><li><button type="button" data-right="0"><span class="mark" aria-hidden="true"></span><span>A line with <code class="literal">ax.plot</code></span></button><p class="why" hidden>A line connects neighbours, such as moments in time. Participant 4 and participant 5 have nothing to do with each other.</p></li><li><button type="button" data-right="1"><span class="mark" aria-hidden="true"></span><span>Points with <code class="literal">ax.scatter</code></span></button><p class="why" hidden>Right. One point per person, hours of sleep on one axis, stress on the other.</p></li><li><button type="button" data-right="0"><span class="mark" aria-hidden="true"></span><span>A histogram with <code class="literal">ax.hist</code></span></button><p class="why" hidden>A histogram shows one measure. It cannot show how two measures go together.</p></li></ul><p class="sr" role="status"></p></div></section>
+<section id="how-are-the-values-spread-hist">
+<span id="74-how-are-the-values-spread-hist"></span><h2>7.4 How are the values spread? <code class="docutils literal notranslate"><span class="pre">hist</span></code><a class="headerlink" href="#how-are-the-values-spread-hist" title="Link to this heading">¶</a></h2>
+<p>A histogram cuts the axis into <strong>bins</strong> and counts how many values fall into each.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> random
+<span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt
+
+random.seed(<span class="t-n">1</span>)
+rts = [<span class="t-n">300</span> + random.gammavariate(<span class="t-n">4</span>, <span class="t-n">70</span>) <span class="t-rep">for</span> i <span class="t-rep">in</span> <span class="t-b">range</span>(<span class="t-n">300</span>)]
+
+fig, ax = plt.subplots()
+ax.hist(rts, bins=<span class="t-n">25</span>, edgecolor=<span class="t-s">"white"</span>)
+ax.set_xlabel(<span class="t-s">"reaction time (ms)"</span>)
+ax.set_ylabel(<span class="t-s">"number of trials"</span>)
+plt.show()
+</code></pre></div><div class="plots"><img src="_images/plot-666e6ea501e2b101.png" alt="A histogram of 300 reaction times. Most are between 400 and 700 ms, with a long tail to the right" loading="lazy"></div></div><p>The second line of the program makes invented reaction times. They have the typical shape of real ones: many fast answers, and a long tail of slow ones. That tail pulls the mean up. This is why researchers often use the median for reaction times.</p>
+<p>Change the number of bins to 5, and then to 100. With too few bins you see nothing, with too many you see only noise. There is no perfect number, so always try a few.</p>
+<div class="box box-note docutils container">
+<p class="box-title">Random, but the same every time</p><p><code class="docutils literal notranslate"><span class="pre">random.seed(1)</span></code> makes the random numbers repeatable. Run the program again and you get the same figure. Without that line you get new numbers every time.</p>
+</div>
+</section>
+<section id="do-two-things-go-together-scatter">
+<span id="75-do-two-things-go-together-scatter"></span><h2>7.5 Do two things go together? <code class="docutils literal notranslate"><span class="pre">scatter</span></code><a class="headerlink" href="#do-two-things-go-together-scatter" title="Link to this heading">¶</a></h2>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> random
+<span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt
+
+random.seed(<span class="t-n">4</span>)
+sleep = [random.gauss(<span class="t-n">7</span>, <span class="t-n">1</span>) <span class="t-rep">for</span> i <span class="t-rep">in</span> <span class="t-b">range</span>(<span class="t-n">80</span>)]
+stress = [<span class="t-n">75</span> - <span class="t-n">6</span> * hours + random.gauss(<span class="t-n">0</span>, <span class="t-n">7</span>) <span class="t-rep">for</span> hours <span class="t-rep">in</span> sleep]
+
+fig, ax = plt.subplots()
+ax.scatter(sleep, stress, alpha=<span class="t-n">0.6</span>)
+ax.set_xlabel(<span class="t-s">"sleep (hours per night)"</span>)
+ax.set_ylabel(<span class="t-s">"stress (0 to 100)"</span>)
+plt.show()
+</code></pre></div><div class="plots"><img src="_images/plot-2f728cca6a3ed0f0.png" alt="A cloud of 80 points. Who sleeps longer, tends to report less stress" loading="lazy"></div></div><p><code class="docutils literal notranslate"><span class="pre">alpha=0.6</span></code> makes the points a little transparent. Where points lie on top of each other, the colour becomes darker. So you see where most people are.</p>
+</section>
+<section id="compare-groups-and-show-the-people">
+<span id="76-compare-groups-and-show-the-people"></span><h2>7.6 Compare groups, and show the people<a class="headerlink" href="#compare-groups-and-show-the-people" title="Link to this heading">¶</a></h2>
+<p>The classic figure for two groups has two bars with the means. It is also the figure that hides the most. Very different data give exactly the same bars [4]. If you have the individual values, show them:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> random
+<span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt
+
+random.seed(<span class="t-n">7</span>)
+control = [random.gauss(<span class="t-n">58</span>, <span class="t-n">11</span>) <span class="t-rep">for</span> i <span class="t-rep">in</span> <span class="t-b">range</span>(<span class="t-n">30</span>)]
+breathing = [random.gauss(<span class="t-n">47</span>, <span class="t-n">11</span>) <span class="t-rep">for</span> i <span class="t-rep">in</span> <span class="t-b">range</span>(<span class="t-n">30</span>)]
+
+fig, ax = plt.subplots(figsize=(<span class="t-n">5</span>, <span class="t-n">4</span>))
+<span class="t-rep">for</span> x, values <span class="t-rep">in</span> <span class="t-b">enumerate</span>([control, breathing]):
+    places = [x + random.uniform(-<span class="t-n">0.12</span>, <span class="t-n">0.12</span>) <span class="t-rep">for</span> value <span class="t-rep">in</span> values]
+    ax.plot(places, values, marker=<span class="t-s">"o"</span>, linestyle=<span class="t-s">""</span>, alpha=<span class="t-n">0.5</span>)
+    mean = <span class="t-b">sum</span>(values) / <span class="t-b">len</span>(values)
+    ax.plot([x - <span class="t-n">0.25</span>, x + <span class="t-n">0.25</span>], [mean, mean], color=<span class="t-s">"black"</span>)
+
+ax.set_xticks([<span class="t-n">0</span>, <span class="t-n">1</span>], [<span class="t-s">"control"</span>, <span class="t-s">"breathing"</span>])
+ax.set_xlim(-<span class="t-n">0.6</span>, <span class="t-n">1.6</span>)
+ax.set_ylabel(<span class="t-s">"stress after the task (0 to 100)"</span>)
+plt.show()
+</code></pre></div><div class="plots"><img src="_images/plot-a5b71011f93d44d1.png" alt="Two groups of points with a black line at the mean. The breathing group lies lower than the control group, but the groups overlap" loading="lazy"></div></div><p>Every point is a person. The points move a little to the left or the right (<em>jitter</em>), so that they do not hide each other. The black line is the mean. Now you see that the groups differ, <em>and</em> that they overlap a lot.</p>
+<p>With many people per group, a <strong>box plot</strong> is a good summary. The box contains the middle half of the values. The line in the box is the median.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> random
+<span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt
+
+random.seed(<span class="t-n">7</span>)
+control = [random.gauss(<span class="t-n">58</span>, <span class="t-n">11</span>) <span class="t-rep">for</span> i <span class="t-rep">in</span> <span class="t-b">range</span>(<span class="t-n">200</span>)]
+breathing = [random.gauss(<span class="t-n">47</span>, <span class="t-n">11</span>) <span class="t-rep">for</span> i <span class="t-rep">in</span> <span class="t-b">range</span>(<span class="t-n">200</span>)]
+
+fig, ax = plt.subplots(figsize=(<span class="t-n">5</span>, <span class="t-n">4</span>))
+ax.boxplot([control, breathing], widths=<span class="t-n">0.5</span>)
+ax.set_xticks([<span class="t-n">1</span>, <span class="t-n">2</span>], [<span class="t-s">"control"</span>, <span class="t-s">"breathing"</span>])
+ax.set_ylabel(<span class="t-s">"stress after the task (0 to 100)"</span>)
+plt.show()
+</code></pre></div><div class="plots"><img src="_images/plot-aa86405b721d36bf.png" alt="Two box plots. The median of the breathing group is lower" loading="lazy"></div></div><p>A box plot counts its groups from 1, not from 0. So here the ticks are at 1 and 2.</p>
+</section>
+<section id="save-it">
+<span id="77-save-it"></span><h2>7.7 Save it<a class="headerlink" href="#save-it" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">fig.savefig</span></code> writes your figure to a file. The end of the name decides the format.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt
+
+fig, ax = plt.subplots()
+ax.plot([<span class="t-n">1</span>, <span class="t-n">2</span>, <span class="t-n">3</span>, <span class="t-n">4</span>, <span class="t-n">5</span>], [<span class="t-n">780</span>, <span class="t-n">610</span>, <span class="t-n">540</span>, <span class="t-n">505</span>, <span class="t-n">490</span>], marker=<span class="t-s">"o"</span>)
+ax.set_xlabel(<span class="t-s">"block"</span>)
+ax.set_ylabel(<span class="t-s">"mean reaction time (ms)"</span>)
+
+fig.savefig(<span class="t-s">"practice.pdf"</span>, bbox_inches=<span class="t-s">"tight"</span>)
+fig.savefig(<span class="t-s">"practice.png"</span>, dpi=<span class="t-n">300</span>, bbox_inches=<span class="t-s">"tight"</span>)
+plt.show()
+</code></pre></div><div class="plots"><img src="_images/plot-df88b12b56b54482.png" alt="A line with five points" loading="lazy"></div></div><ul class="simple">
+<li><p><strong>PDF</strong> or <strong>SVG</strong> for a report or a paper. These formats store lines, not dots, so they stay sharp at every size.</p></li>
+<li><p><strong>PNG</strong> for a slide or a website. <code class="docutils literal notranslate"><span class="pre">dpi</span></code> is the number of dots per inch: use 300.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bbox_inches=&quot;tight&quot;</span></code> makes sure that no label is cut off.</p></li>
+</ul>
+<p>Save <em>before</em> <code class="docutils literal notranslate"><span class="pre">plt.show()</span></code>. In some programs the figure is empty after that line.</p>
+</section>
+<section id="clear-and-honest">
+<span id="78-clear-and-honest"></span><h2>7.8 Clear and honest<a class="headerlink" href="#clear-and-honest" title="Link to this heading">¶</a></h2>
+<p>People are good at some visual judgements and bad at others. We compare <em>positions</em> along one axis very precisely. We are much worse at comparing angles and areas [5]. That is why scientists use points and lines, and almost never a pie chart.</p>
+<p>Check your figure with this list:</p>
+<ol class="arabic simple">
+<li><p>Do both axes have a label and a unit?</p></li>
+<li><p>Can you understand it without colour?</p></li>
+<li><p>Do bars start at zero? A bar shows its value by its length. If you cut off the bottom, a small difference looks huge. Points and lines may start higher.</p></li>
+<li><p>Do you show the spread, not only the mean?</p></li>
+<li><p>What can you leave out? Every line and colour without a meaning makes the rest harder to see.</p></li>
+</ol>
+</section>
+<section id="the-other-way-you-will-see-online">
+<span id="79-the-other-way-you-will-see-online"></span><h2>7.9 The other way you will see online<a class="headerlink" href="#the-other-way-you-will-see-online" title="Link to this heading">¶</a></h2>
+<p>Search the internet, and you will often find this:</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt
+
+plt.plot([<span class="t-n">1</span>, <span class="t-n">2</span>, <span class="t-n">3</span>, <span class="t-n">4</span>, <span class="t-n">5</span>], [<span class="t-n">780</span>, <span class="t-n">610</span>, <span class="t-n">540</span>, <span class="t-n">505</span>, <span class="t-n">490</span>], marker=<span class="t-s">"o"</span>)
+plt.xlabel(<span class="t-s">"block"</span>)
+plt.ylabel(<span class="t-s">"mean reaction time (ms)"</span>)
+plt.show()
+</code></pre></div><div class="plots"><img src="_images/plot-df88b12b56b54482.png" alt="The same line with five points" loading="lazy"></div></div><p>This is the short style. It draws on “the current plot”, whatever that is. It is fine for a quick look. As soon as you have more than one plot, you lose control. So in this book we always use <code class="docutils literal notranslate"><span class="pre">fig,</span> <span class="pre">ax</span></code>.</p>
+<p>The translation is easy: <code class="docutils literal notranslate"><span class="pre">plt.plot</span></code> becomes <code class="docutils literal notranslate"><span class="pre">ax.plot</span></code>, and for text you add <code class="docutils literal notranslate"><span class="pre">set_</span></code>: <code class="docutils literal notranslate"><span class="pre">plt.xlabel</span></code> becomes <code class="docutils literal notranslate"><span class="pre">ax.set_xlabel</span></code>. Do not mix the two styles in one figure.</p>
+</section>
+<section id="when-it-goes-wrong">
+<span id="710-when-it-goes-wrong"></span><h2>7.10 When it goes wrong<a class="headerlink" href="#when-it-goes-wrong" title="Link to this heading">¶</a></h2>
+<div class="errors"><div class="err"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt
+fig, ax = plt.subplots()
+ax.plot([<span class="t-n">1</span>, <span class="t-n">2</span>, <span class="t-n">3</span>], [<span class="t-n">780</span>, <span class="t-n">610</span>])
+</code></pre></div><p class="err-msg">ValueError: x and y must have same first dimension, but have shapes (3,) and (2,)</p><p><strong>What it means.</strong> The x list and the y list do not have the same length: 3 and 2.</p><p><strong>What to do.</strong> Print <code class="literal">len(...)</code> of both. Is a value missing?</p></div><div class="err"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt
+fig, ax = plt.subplots()
+ax.xlabel(<span class="t-s">"block"</span>)
+</code></pre></div><p class="err-msg">AttributeError: 'Axes' object has no attribute 'xlabel'</p><p><strong>What it means.</strong> <code class="literal">ax</code> has no <code class="literal">xlabel</code>. That is the name in the short style.</p><p><strong>What to do.</strong> Write <code class="literal">ax.set_xlabel("block")</code>.</p></div><div class="err"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt
+ax = plt.subplots()
+ax.plot([<span class="t-n">1</span>, <span class="t-n">2</span>, <span class="t-n">3</span>])
+</code></pre></div><p class="err-msg">AttributeError: 'tuple' object has no attribute 'plot'</p><p><strong>What it means.</strong> <code class="literal">plt.subplots()</code> gives back two things. Now <code class="literal">ax</code> is a package with both.</p><p><strong>What to do.</strong> Write <code class="literal">fig, ax = plt.subplots()</code>.</p></div></div><p>No message, but a strange figure?</p>
+<ul class="simple">
+<li><p><strong>The points are in a wild zigzag.</strong> Your x values are not in order. Sort the data, or use <code class="docutils literal notranslate"><span class="pre">scatter</span></code>.</p></li>
+<li><p><strong>The axis shows every number as a separate label.</strong> Your values are text, not numbers. Use <code class="docutils literal notranslate"><span class="pre">float</span></code>.</p></li>
+<li><p><strong>The legend is empty.</strong> You forgot <code class="docutils literal notranslate"><span class="pre">label=</span></code>.</p></li>
+</ul>
+<div class="parsons" data-answer="{&quot;indent&quot;: [0, 0, 0, 0, 0, 0], &quot;free&quot;: [3, 4], &quot;out&quot;: &quot;&quot;, &quot;done&quot;: &quot;Right. First the empty figure, then the data, then the text, then show.&quot;}"><span class="kicker">Put the lines in order</span><p>Drag the lines, or use the arrows. Indent a line with <span class="key">⇥</span>.</p><ol><li data-i="4" draggable="true"><code>ax.set_ylabel(<span class="t-s">"number of people"</span>)</code></li><li data-i="0" draggable="true"><code><span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt</code></li><li data-i="5" draggable="true"><code>plt.show()</code></li><li data-i="3" draggable="true"><code>ax.set_xlabel(<span class="t-s">"mood (1 to 10)"</span>)</code></li><li data-i="1" draggable="true"><code>fig, ax = plt.subplots()</code></li><li data-i="2" draggable="true"><code>ax.hist([<span class="t-n">3</span>, <span class="t-n">5</span>, <span class="t-n">5</span>, <span class="t-n">6</span>, <span class="t-n">6</span>, <span class="t-n">6</span>, <span class="t-n">7</span>, <span class="t-n">8</span>], bins=<span class="t-n">6</span>)</code></li></ol><p class="sr result" role="status"></p></div></section>
+<section id="error-bars">
+<span id="711--error-bars"></span><h2>7.11 <span class="badge badge-star" title="Intermediate and Advanced">★</span> Error bars<a class="headerlink" href="#error-bars" title="Link to this heading">¶</a></h2>
+<p>How certain is a mean? The <strong>standard error</strong> (sem) tells how much the mean would vary if you did the study again and again: the standard deviation divided by the square root of the number of people. <code class="docutils literal notranslate"><span class="pre">ax.errorbar</span></code> draws it as a small vertical line.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt
+
+minutes = [-<span class="t-n">15</span>, <span class="t-n">0</span>, <span class="t-n">20</span>, <span class="t-n">40</span>]
+control = [<span class="t-n">8.1</span>, <span class="t-n">14.9</span>, <span class="t-n">12.2</span>, <span class="t-n">9.8</span>]
+control_sem = [<span class="t-n">0.4</span>, <span class="t-n">0.7</span>, <span class="t-n">0.6</span>, <span class="t-n">0.5</span>]
+breathing = [<span class="t-n">8.0</span>, <span class="t-n">15.1</span>, <span class="t-n">10.4</span>, <span class="t-n">8.6</span>]
+breathing_sem = [<span class="t-n">0.4</span>, <span class="t-n">0.7</span>, <span class="t-n">0.5</span>, <span class="t-n">0.4</span>]
+
+fig, ax = plt.subplots()
+ax.errorbar(minutes, control, yerr=control_sem,
+            marker=<span class="t-s">"o"</span>, capsize=<span class="t-n">3</span>, label=<span class="t-s">"control"</span>)
+ax.errorbar([m + <span class="t-n">1</span> <span class="t-rep">for</span> m <span class="t-rep">in</span> minutes], breathing, yerr=breathing_sem,
+            marker=<span class="t-s">"s"</span>, capsize=<span class="t-n">3</span>, label=<span class="t-s">"breathing"</span>)
+ax.set_xlabel(<span class="t-s">"time after the stress task (min)"</span>)
+ax.set_ylabel(<span class="t-s">"cortisol (nmol/L), mean ± sem"</span>)
+ax.legend()
+plt.show()
+</code></pre></div><div class="plots"><img src="_images/plot-0578ee0560857437.png" alt="Two lines with error bars over four moments. The groups differ most 20 minutes after the stress task" loading="lazy"></div></div><p>The second group is moved one minute to the right, so that the bars do not overlap. And the label says <em>what</em> the error bars are. That is necessary: some people draw the sem, others the standard deviation or a 95% interval. The figure looks the same, but it means something very different.</p>
+</section>
+<section id="more-plots-in-one-figure">
+<span id="712--more-plots-in-one-figure"></span><h2>7.12 <span class="badge badge-star" title="Intermediate and Advanced">★</span> More plots in one figure<a class="headerlink" href="#more-plots-in-one-figure" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">plt.subplots(1,</span> <span class="pre">2)</span></code> gives you one row with two plots. Now you get two <code class="docutils literal notranslate"><span class="pre">ax</span></code>es.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> random
+<span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt
+
+random.seed(<span class="t-n">3</span>)
+minutes = [<span class="t-n">0</span>, <span class="t-n">20</span>, <span class="t-n">40</span>]
+
+fig, axes = plt.subplots(<span class="t-n">1</span>, <span class="t-n">2</span>, figsize=(<span class="t-n">8</span>, <span class="t-n">3.5</span>), sharey=<span class="t-k">True</span>,
+                         layout=<span class="t-s">"constrained"</span>)
+<span class="t-rep">for</span> ax, group, drop <span class="t-rep">in</span> <span class="t-b">zip</span>(axes, [<span class="t-s">"control"</span>, <span class="t-s">"breathing"</span>], [<span class="t-n">2</span>, <span class="t-n">4</span>]):
+    people = []
+    <span class="t-rep">for</span> person <span class="t-rep">in</span> <span class="t-b">range</span>(<span class="t-n">12</span>):
+        start = random.gauss(<span class="t-n">15</span>, <span class="t-n">2.5</span>)
+        noise = [random.gauss(<span class="t-n">0</span>, <span class="t-n">0.8</span>) <span class="t-rep">for</span> m <span class="t-rep">in</span> minutes]
+        line = [start, start - drop + noise[<span class="t-n">1</span>],
+                start - drop * <span class="t-n">1.7</span> + noise[<span class="t-n">2</span>]]
+        people.append(line)
+        ax.plot(minutes, line, color=<span class="t-s">"0.7"</span>, linewidth=<span class="t-n">1</span>)
+    means = [<span class="t-b">sum</span>(column) / <span class="t-b">len</span>(column) <span class="t-rep">for</span> column <span class="t-rep">in</span> <span class="t-b">zip</span>(*people)]
+    ax.plot(minutes, means, color=<span class="t-s">"tab:blue"</span>, linewidth=<span class="t-n">3</span>)
+    ax.set_title(group)
+    ax.set_xlabel(<span class="t-s">"time (min)"</span>)
+axes[<span class="t-n">0</span>].set_ylabel(<span class="t-s">"cortisol (nmol/L)"</span>)
+plt.show()
+</code></pre></div><div class="plots"><img src="_images/plot-1387be1002a5a03d.png" alt="Two plots next to each other. Thin grey lines for twelve people per group, with a thick line for the mean. The mean of the breathing group falls faster" loading="lazy"></div></div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">sharey=True</span></code> gives both plots the same y axis. Without it, you cannot compare them.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">layout=&quot;constrained&quot;</span></code> makes room for all labels.</p></li>
+<li><p>The thin lines are people, the thick line is the mean. This is sometimes called a <em>spaghetti plot</em>. It shows at a glance whether the mean is typical for the people.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">zip(*people)</span></code> turns rows into columns: first all first values, then all second values. In Chapter 8 you do this with NumPy, and it becomes easier.</p>
+</section>
+<section id="functions-that-draw">
+<span id="713--functions-that-draw"></span><h2>7.13 <span class="badge badge-star2" title="Advanced">★★</span> Functions that draw<a class="headerlink" href="#functions-that-draw" title="Link to this heading">¶</a></h2>
+<p>Do you make the same kind of plot more than once? Write a function that gets an <code class="docutils literal notranslate"><span class="pre">ax</span></code>. It draws, and does not care where the plot is on the sheet. Keep <em>calculating</em> and <em>drawing</em> in different functions: then you can test the first one.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt
+
+<span class="t-k">def</span> draw_correlations(ax, names, table):
+    <span class="t-s">"""Draw a table of correlations as a heat map on ax."""</span>
+    image = ax.imshow(table, cmap=<span class="t-s">"RdBu_r"</span>, vmin=-<span class="t-n">1</span>, vmax=<span class="t-n">1</span>)
+    ax.set_xticks(<span class="t-b">range</span>(<span class="t-b">len</span>(names)), names)
+    ax.set_yticks(<span class="t-b">range</span>(<span class="t-b">len</span>(names)), names)
+    <span class="t-rep">for</span> row <span class="t-rep">in</span> <span class="t-b">range</span>(<span class="t-b">len</span>(names)):
+        <span class="t-rep">for</span> column <span class="t-rep">in</span> <span class="t-b">range</span>(<span class="t-b">len</span>(names)):
+            r = table[row][column]
+            ink = <span class="t-s">"white"</span> <span class="t-cho">if</span> <span class="t-b">abs</span>(r) &gt; <span class="t-n">0.6</span> <span class="t-cho">else</span> <span class="t-s">"black"</span>
+            ax.text(column, row, <span class="t-s">f"{r:.2f}"</span>, ha=<span class="t-s">"center"</span>,
+                    va=<span class="t-s">"center"</span>, color=ink)
+    <span class="t-k">return</span> image
+
+names = [<span class="t-s">"sleep"</span>, <span class="t-s">"stress"</span>, <span class="t-s">"mood"</span>, <span class="t-s">"coffee"</span>]
+table = [[<span class="t-n">1.00</span>, -<span class="t-n">0.62</span>, <span class="t-n">0.48</span>, -<span class="t-n">0.21</span>],
+         [-<span class="t-n">0.62</span>, <span class="t-n">1.00</span>, -<span class="t-n">0.55</span>, <span class="t-n">0.30</span>],
+         [<span class="t-n">0.48</span>, -<span class="t-n">0.55</span>, <span class="t-n">1.00</span>, -<span class="t-n">0.08</span>],
+         [-<span class="t-n">0.21</span>, <span class="t-n">0.30</span>, -<span class="t-n">0.08</span>, <span class="t-n">1.00</span>]]
+
+fig, ax = plt.subplots(figsize=(<span class="t-n">5</span>, <span class="t-n">4</span>), layout=<span class="t-s">"constrained"</span>)
+image = draw_correlations(ax, names, table)
+fig.colorbar(image, label=<span class="t-s">"correlation"</span>)
+plt.show()
+</code></pre></div><div class="plots"><img src="_images/plot-e03a2c2d72500610.png" alt="A heat map of the correlations between sleep, stress, mood and coffee. Sleep and stress are negatively related, sleep and mood positively" loading="lazy"></div></div><p><strong>Colour maps.</strong> <code class="docutils literal notranslate"><span class="pre">cmap</span></code> translates numbers into colours. For values with a natural middle, such as correlations, use two colours that meet in white at 0: <code class="docutils literal notranslate"><span class="pre">&quot;RdBu_r&quot;</span></code>, with <code class="docutils literal notranslate"><span class="pre">vmin=-1</span></code> and <code class="docutils literal notranslate"><span class="pre">vmax=1</span></code>. For values from low to high, use <code class="docutils literal notranslate"><span class="pre">&quot;viridis&quot;</span></code>: it goes evenly from dark to light, also in black and white. Avoid the rainbow (<code class="docutils literal notranslate"><span class="pre">&quot;jet&quot;</span></code>). It shows sharp borders that are not in your data.</p>
+</section>
+<section id="just-for-fun-art-from-code">
+<span id="714-just-for-fun-art-from-code"></span><h2>7.14 Just for fun: art from code<a class="headerlink" href="#just-for-fun-art-from-code" title="Link to this heading">¶</a></h2>
+<p>Matplotlib can draw anything, not only data. <em>Generative art</em> is art made by rules, with a bit of chance. You will make your own in Assignment 3.</p>
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> math
+<span class="t-k">import</span> random
+<span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt
+
+random.seed(<span class="t-n">12</span>)
+fig, ax = plt.subplots(figsize=(<span class="t-n">6</span>, <span class="t-n">6</span>))
+colours = plt.get_cmap(<span class="t-s">"viridis"</span>)
+
+<span class="t-rep">for</span> ring <span class="t-rep">in</span> <span class="t-b">range</span>(<span class="t-n">120</span>):
+    size = <span class="t-n">1</span> + ring / <span class="t-n">30</span>
+    turn = ring / <span class="t-n">25</span>
+    wobble = random.uniform(<span class="t-n">0.05</span>, <span class="t-n">0.2</span>)
+    xs, ys = [], []
+    <span class="t-rep">for</span> step <span class="t-rep">in</span> <span class="t-b">range</span>(<span class="t-n">101</span>):
+        angle = step / <span class="t-n">100</span> * <span class="t-n">2</span> * math.pi
+        radius = size * (<span class="t-n">1</span> + wobble * math.sin(<span class="t-n">3</span> * angle + turn))
+        xs.append(radius * math.cos(angle + turn))
+        ys.append(radius * math.sin(angle + turn) * <span class="t-n">0.8</span>)
+    ax.plot(xs, ys, color=colours(ring / <span class="t-n">120</span>), linewidth=<span class="t-n">0.8</span>)
+
+ax.set_aspect(<span class="t-s">"equal"</span>)
+ax.axis(<span class="t-s">"off"</span>)
+plt.show()
+</code></pre></div><div class="plots"><img src="_images/plot-e0604f50ed482681.png" alt="A hundred and twenty thin ellipse-like rings that slowly turn and change colour from dark purple to yellow" loading="lazy"></div></div><p>Change one number at a time, and see what happens. What does the <code class="docutils literal notranslate"><span class="pre">3</span></code> do? What if you remove <code class="docutils literal notranslate"><span class="pre">turn</span></code>? Combine it with the trees of Chapter 5, and you have a garden.</p>
+</section>
+<section id="in-short">
+<span id="715-in-short"></span><h2>7.15 In short<a class="headerlink" href="#in-short" title="Link to this heading">¶</a></h2>
+<div class="patterns wide"><div class="pattern p-any"><div><h4>Every figure</h4><p>Make it, draw, label, show.</p></div><pre class="hl"><code>fig, ax = plt.subplots()
+ax.plot(x, y, marker=<span class="t-s">"o"</span>)
+ax.set_xlabel(<span class="t-s">"block"</span>)
+ax.set_ylabel(<span class="t-s">"reaction time (ms)"</span>)
+plt.show()</code></pre></div><div class="pattern p-any"><div><h4>Two conditions</h4><p>A <code class="literal">label</code> for each, then the legend.</p></div><pre class="hl"><code>ax.plot(x, easy, marker=<span class="t-s">"o"</span>, label=<span class="t-s">"easy"</span>)
+ax.plot(x, hard, marker=<span class="t-s">"s"</span>, label=<span class="t-s">"hard"</span>)
+ax.legend()</code></pre></div><div class="pattern p-any"><div><h4>Spread of one measure</h4><p>Try different bins.</p></div><pre class="hl"><code>ax.hist(values, bins=<span class="t-n">20</span>, edgecolor=<span class="t-s">"white"</span>)</code></pre></div><div class="pattern p-any"><div><h4>Two measures per person</h4><p>One point for every person.</p></div><pre class="hl"><code>ax.scatter(sleep, stress, alpha=<span class="t-n">0.6</span>)</code></pre></div><div class="pattern p-any"><div><h4>Plots side by side</h4><p>With the same y axis.</p></div><pre class="hl"><code>fig, axes = plt.subplots(<span class="t-n">1</span>, <span class="t-n">2</span>, sharey=<span class="t-k">True</span>,
+                         layout=<span class="t-s">"constrained"</span>)
+axes[<span class="t-n">0</span>].set_title(<span class="t-s">"before"</span>)
+axes[<span class="t-n">1</span>].set_title(<span class="t-s">"after"</span>)</code></pre></div><div class="pattern p-any"><div><h4>Save</h4><p>Before <code class="literal">plt.show()</code>.</p></div><pre class="hl"><code>fig.savefig(<span class="t-s">"figure.pdf"</span>, bbox_inches=<span class="t-s">"tight"</span>)</code></pre></div></div><p><strong>Words to know</strong></p>
+<dl class="simple myst">
+<dt>Figure (<code class="docutils literal notranslate"><span class="pre">fig</span></code>)</dt><dd><p>The whole sheet. You save this.</p>
+</dd>
+<dt>Axes (<code class="docutils literal notranslate"><span class="pre">ax</span></code>)</dt><dd><p>One plot on the sheet. You draw on this.</p>
+</dd>
+<dt>Legend</dt><dd><p>The box that says which line is which.</p>
+</dd>
+<dt>Bin</dt><dd><p>One bar of a histogram: all values between two borders.</p>
+</dd>
+<dt>Jitter</dt><dd><p>Small random shifts, so that points do not hide each other.</p>
+</dd>
+<dt>Error bar</dt><dd><p>A line that shows how certain a value is. Always say what it stands for.</p>
+</dd>
+<dt>Colour map</dt><dd><p>A translation from numbers to colours.</p>
+</dd>
+</dl>
+</section>
+<section id="exercises">
+<span id="716-exercises"></span><h2>7.16 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">¶</a></h2>
+<p>Keep the names <code class="docutils literal notranslate"><span class="pre">fig</span></code> and <code class="docutils literal notranslate"><span class="pre">ax</span></code>: the check looks at them.</p>
+<div class="exercise lv-core docutils container" id="ex-forgetplot">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 7.1</span> <strong>Forgetting</strong></p><p>Plot how many words people still remember after 0, 1, 2, 5 and 7 days. Draw a line with markers. Label both axes.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt
+
+days = [<span class="t-n">0</span>, <span class="t-n">1</span>, <span class="t-n">2</span>, <span class="t-n">5</span>, <span class="t-n">7</span>]
+words = [<span class="t-n">20</span>, <span class="t-n">12</span>, <span class="t-n">9</span>, <span class="t-n">7</span>, <span class="t-n">6</span>]
+</code></pre></div></div><div class="check" hidden data-check="assert len(ax.lines) == 1, &quot;There should be one line. Did you use `ax.plot(days, words, ...)`?&quot;
+assert list(ax.lines[0].get_xdata()) == days, &quot;The days should be on the x axis. The x values come first.&quot;
+assert list(ax.lines[0].get_ydata()) == words, &quot;The words should be on the y axis.&quot;
+assert ax.lines[0].get_marker() not in (&quot;None&quot;, &quot;&quot;, None), &quot;Add markers with `marker=\&quot;o\&quot;`.&quot;
+assert ax.get_xlabel() and ax.get_ylabel(), &quot;Label both axes.&quot;"></div><details class="hint"><summary>Hint 1</summary><p>Start with <code class="docutils literal notranslate"><span class="pre">fig,</span> <span class="pre">ax</span> <span class="pre">=</span> <span class="pre">plt.subplots()</span></code>. Look at the first pattern of section 7.15.</p>
+</details></div>
+<div class="exercise lv-core docutils container" id="ex-twolines">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 7.2</span> <strong>Two conditions</strong></p><p>Draw both groups in one plot, with a legend. Give each line its own marker.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt
+
+weeks = [<span class="t-n">0</span>, <span class="t-n">4</span>, <span class="t-n">8</span>, <span class="t-n">12</span>]
+therapy = [<span class="t-n">27</span>, <span class="t-n">19</span>, <span class="t-n">13</span>, <span class="t-n">11</span>]
+waiting = [<span class="t-n">26</span>, <span class="t-n">25</span>, <span class="t-n">22</span>, <span class="t-n">23</span>]
+</code></pre></div></div><div class="check" hidden data-check="assert len(ax.lines) == 2, &quot;There should be two lines in one plot.&quot;
+assert ax.get_legend() is not None, &quot;The legend is missing. Give each line a `label`, and call `ax.legend()`.&quot;
+names = [t.get_text() for t in ax.get_legend().get_texts()]
+assert len(names) == 2 and all(names), &quot;Both lines need a name in the legend.&quot;
+assert ax.lines[0].get_marker() != ax.lines[1].get_marker(), &quot;Give each line its own marker. Then you can also read the figure without colour.&quot;
+assert ax.get_xlabel() and ax.get_ylabel(), &quot;Label both axes.&quot;"></div></div>
+<div class="exercise lv-core docutils container" id="ex-agehist">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 7.3</span> <strong>How old are they?</strong></p><p>Make a histogram of these ages, with one bin per year from 18 up to 26. Label the axes.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt
+
+ages = [<span class="t-n">19</span>, <span class="t-n">20</span>, <span class="t-n">18</span>, <span class="t-n">21</span>, <span class="t-n">20</span>, <span class="t-n">22</span>, <span class="t-n">19</span>, <span class="t-n">20</span>, <span class="t-n">25</span>, <span class="t-n">21</span>, <span class="t-n">20</span>, <span class="t-n">19</span>, <span class="t-n">23</span>, <span class="t-n">20</span>, <span class="t-n">18</span>]
+</code></pre></div></div><div class="check" hidden data-check="assert len(ax.patches) == 8, &quot;There should be 8 bars: from 18 up to 26.&quot;
+assert [int(p.get_height()) for p in ax.patches] == [2, 3, 5, 2, 1, 1, 0, 1], &quot;The bars have the wrong height. Let the bins start at 18, with a width of 1.&quot;
+assert ax.get_xlabel() and ax.get_ylabel(), &quot;Label both axes.&quot;"></div><details class="hint"><summary>Hint 1</summary><p>You can give <code class="docutils literal notranslate"><span class="pre">bins</span></code> a list with all borders: <code class="docutils literal notranslate"><span class="pre">bins=range(18,</span> <span class="pre">27)</span></code>.</p>
+</details></div>
+<div class="exercise lv-core docutils container" id="ex-sleepscatter">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 7.4</span> <strong>Sleep and mistakes</strong></p><p>Is there a relation between sleep and mistakes? Choose the right plot. Label both axes.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt
+
+sleep = [<span class="t-n">7.5</span>, <span class="t-n">6.0</span>, <span class="t-n">8.0</span>, <span class="t-n">5.5</span>, <span class="t-n">7.0</span>, <span class="t-n">9.0</span>, <span class="t-n">6.5</span>, <span class="t-n">4.5</span>]
+mistakes = [<span class="t-n">4</span>, <span class="t-n">7</span>, <span class="t-n">3</span>, <span class="t-n">9</span>, <span class="t-n">6</span>, <span class="t-n">3</span>, <span class="t-n">5</span>, <span class="t-n">12</span>]
+</code></pre></div></div><div class="check" hidden data-check="assert len(ax.collections) == 1 or (ax.lines and ax.lines[0].get_linestyle() == &quot;None&quot;), &quot;Use points, not a line: `ax.scatter`.&quot;
+points = ax.collections[0].get_offsets().tolist() if ax.collections else list(zip(ax.lines[0].get_xdata(), ax.lines[0].get_ydata()))
+assert [tuple(p) for p in points] in ([(a, b) for a, b in zip(sleep, mistakes)], [(b, a) for a, b in zip(sleep, mistakes)]), &quot;There should be one point for every person.&quot;
+assert ax.get_xlabel() and ax.get_ylabel(), &quot;Label both axes.&quot;"></div></div>
+<div class="exercise lv-core docutils container" id="ex-repair7">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 7.5</span> <strong>Repair it</strong></p><p>There are four mistakes in this program. One of them gives no message.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt
+
+blocks = [<span class="t-n">1</span>, <span class="t-n">2</span>, <span class="t-n">3</span>, <span class="t-n">4</span>]
+errors = [<span class="t-n">12</span>, <span class="t-n">8</span>, <span class="t-n">5</span>, <span class="t-n">5</span>, <span class="t-n">4</span>]
+
+ax = plt.subplots()
+ax.plot(errors, blocks, marker=<span class="t-s">"o"</span>)
+ax.xlabel(<span class="t-s">"block"</span>)
+ax.set_ylabel(<span class="t-s">"number of errors"</span>)
+plt.show()
+</code></pre></div></div><div class="check" hidden data-check="assert list(ax.lines[0].get_xdata()) == [1, 2, 3, 4, 5], &quot;There are five blocks, and they belong on the x axis.&quot;
+assert list(ax.lines[0].get_ydata()) == [12, 8, 5, 5, 4], &quot;The errors belong on the y axis.&quot;
+assert ax.get_xlabel() == &quot;block&quot; and ax.get_ylabel() == &quot;number of errors&quot;, &quot;Look at the labels.&quot;"></div><details class="hint"><summary>Hint 1</summary><p>Is the number of blocks right? What does <code class="docutils literal notranslate"><span class="pre">plt.subplots()</span></code> give back? Which list comes first in <code class="docutils literal notranslate"><span class="pre">ax.plot</span></code>?</p>
+</details></div>
+<div class="exercise lv-core docutils container" id="ex-savefig">
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 7.6</span> <strong>Save your work</strong></p><p>Save this figure as <code class="docutils literal notranslate"><span class="pre">mood.png</span></code> with 200 dots per inch, and as <code class="docutils literal notranslate"><span class="pre">mood.pdf</span></code>.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt
+
+fig, ax = plt.subplots()
+ax.plot([<span class="t-s">"Mon"</span>, <span class="t-s">"Tue"</span>, <span class="t-s">"Wed"</span>, <span class="t-s">"Thu"</span>, <span class="t-s">"Fri"</span>], [<span class="t-n">5</span>, <span class="t-n">6</span>, <span class="t-n">6</span>, <span class="t-n">8</span>, <span class="t-n">9</span>])
+ax.set_ylabel(<span class="t-s">"mood (1 to 10)"</span>)
+</code></pre></div></div><div class="check" hidden data-check="from pathlib import Path
+assert Path(&quot;mood.png&quot;).exists(), &quot;There is no file `mood.png`.&quot;
+assert Path(&quot;mood.pdf&quot;).exists(), &quot;There is no file `mood.pdf`.&quot;"></div></div>
+<div class="exercise lv-star docutils container" id="ex-strip">
+<p class="ex-head"><span class="badge badge-star" title="Intermediate and Advanced">★</span><span class="ex-no">Exercise 7.7</span> <strong>Show the people</strong></p><p>Show the scores of both groups as points with jitter: one group around 0, the other around 1. Add a black line at each mean. Write the names of the groups at the x axis.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> random
+<span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt
+
+random.seed(<span class="t-n">2</span>)
+groups = {
+    <span class="t-s">"music"</span>: [<span class="t-n">14</span>, <span class="t-n">18</span>, <span class="t-n">11</span>, <span class="t-n">16</span>, <span class="t-n">15</span>, <span class="t-n">19</span>, <span class="t-n">12</span>, <span class="t-n">17</span>],
+    <span class="t-s">"silence"</span>: [<span class="t-n">17</span>, <span class="t-n">21</span>, <span class="t-n">19</span>, <span class="t-n">16</span>, <span class="t-n">22</span>, <span class="t-n">20</span>, <span class="t-n">18</span>, <span class="t-n">23</span>],
+}
+
+fig, ax = plt.subplots()
+</code></pre></div></div><div class="check" hidden data-check="import matplotlib.colors as mc
+black = [line for line in ax.lines if mc.same_color(line.get_color(), &quot;black&quot;)]
+heights = sorted(round(float(line.get_ydata()[0]), 2) for line in black)
+assert heights == [15.25, 19.5], &quot;There should be a black line at each mean: 15.25 and 19.5.&quot;
+shown = sorted(float(y) for line in ax.lines if line not in black for y in line.get_ydata()) + sorted(float(y) for c in ax.collections for _, y in c.get_offsets())
+assert sorted(shown) == sorted(groups[&quot;music&quot;] + groups[&quot;silence&quot;]), &quot;Show all 16 scores as points.&quot;
+assert [t.get_text() for t in ax.get_xticklabels()] == [&quot;music&quot;, &quot;silence&quot;], &quot;Write the names with `ax.set_xticks([0, 1], [...])`.&quot;"></div><details class="hint"><summary>Hint 1</summary><p>Use <code class="docutils literal notranslate"><span class="pre">for</span> <span class="pre">x,</span> <span class="pre">(name,</span> <span class="pre">scores)</span> <span class="pre">in</span> <span class="pre">enumerate(groups.items()):</span></code>. The rest is in section 7.6.</p>
+</details></div>
+<div class="exercise lv-star docutils container" id="ex-sembars">
+<p class="ex-head"><span class="badge badge-star" title="Intermediate and Advanced">★</span><span class="ex-no">Exercise 7.8</span> <strong>Mean and sem</strong></p><p>Write <code class="docutils literal notranslate"><span class="pre">mean_sem(values)</span></code> that gives back the mean and the standard error. Use <code class="docutils literal notranslate"><span class="pre">statistics.stdev</span></code>. Then draw both conditions with <code class="docutils literal notranslate"><span class="pre">ax.errorbar</span></code>, without a line between them.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> statistics
+<span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt
+
+congruent = [<span class="t-n">498</span>, <span class="t-n">512</span>, <span class="t-n">470</span>, <span class="t-n">533</span>, <span class="t-n">505</span>, <span class="t-n">489</span>]
+incongruent = [<span class="t-n">601</span>, <span class="t-n">634</span>, <span class="t-n">575</span>, <span class="t-n">660</span>, <span class="t-n">612</span>, <span class="t-n">590</span>]
+
+<span class="t-k">def</span> mean_sem(values):
+</code></pre></div></div><div class="check" hidden data-check="m, s = mean_sem([2, 4, 6])
+assert m == 4 and abs(s - 1.1547) &lt; 0.001, &quot;The mean of 2, 4 and 6 is 4, and the standard error is 1.155.&quot;
+assert len(ax.containers) &gt;= 1, &quot;Use `ax.errorbar(..., yerr=...)`.&quot;
+drawn = sorted(round(float(y), 1) for c in ax.containers for y in c.lines[0].get_ydata())
+assert drawn == [501.2, 612.0], &quot;The points should be at the two means: 501.2 and 612.0.&quot;
+assert ax.get_ylabel(), &quot;Say on the y axis what it is, and what the error bars are.&quot;"></div><details class="hint"><summary>Hint 1</summary><p>The standard error is <code class="docutils literal notranslate"><span class="pre">statistics.stdev(values)</span> <span class="pre">/</span> <span class="pre">len(values)</span> <span class="pre">**</span> <span class="pre">0.5</span></code>.</p>
+</details></div>
+<div class="exercise lv-star docutils container" id="ex-panels">
+<p class="ex-head"><span class="badge badge-star" title="Intermediate and Advanced">★</span><span class="ex-no">Exercise 7.9</span> <strong>Before and after</strong></p><p>Make one figure with two plots side by side: a histogram of <code class="docutils literal notranslate"><span class="pre">before</span></code> and one of <code class="docutils literal notranslate"><span class="pre">after</span></code>. Use the same bins, and the same y axis for both. Give each a title.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> random
+<span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt
+
+random.seed(<span class="t-n">8</span>)
+before = [random.gauss(<span class="t-n">24</span>, <span class="t-n">5</span>) <span class="t-rep">for</span> i <span class="t-rep">in</span> <span class="t-b">range</span>(<span class="t-n">100</span>)]
+after = [random.gauss(<span class="t-n">17</span>, <span class="t-n">5</span>) <span class="t-rep">for</span> i <span class="t-rep">in</span> <span class="t-b">range</span>(<span class="t-n">100</span>)]
+</code></pre></div></div><div class="check" hidden data-check="plots = fig.axes
+assert len(plots) == 2, &quot;There should be two plots in one figure: `plt.subplots(1, 2)`.&quot;
+assert all(p.patches for p in plots), &quot;Both plots should have a histogram.&quot;
+borders = [[round(float(b.get_x()), 6) for b in p.patches] for p in plots]
+assert borders[0] == borders[1], &quot;Use the same bins in both, for example `bins=range(0, 42, 2)`.&quot;
+assert plots[0].get_ylim() == plots[1].get_ylim(), &quot;Use `sharey=True`.&quot;
+assert all(p.get_title() for p in plots), &quot;Give both plots a title.&quot;"></div></div>
+<div class="exercise lv-star2 docutils container" id="ex-anscombe">
+<p class="ex-head"><span class="badge badge-star2" title="Advanced">★★</span><span class="ex-no">Exercise 7.10</span> <strong>Draw Anscombe yourself</strong></p><p>Make the figure from the beginning of this chapter, but with two rows of two. Write a function <code class="docutils literal notranslate"><span class="pre">draw_set(ax,</span> <span class="pre">x,</span> <span class="pre">y)</span></code> that draws the points and the line <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">=</span> <span class="pre">3</span> <span class="pre">+</span> <span class="pre">0.5</span> <span class="pre">*</span> <span class="pre">x</span></code>. Use the same axes everywhere.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt
+
+x = [<span class="t-n">10</span>, <span class="t-n">8</span>, <span class="t-n">13</span>, <span class="t-n">9</span>, <span class="t-n">11</span>, <span class="t-n">14</span>, <span class="t-n">6</span>, <span class="t-n">4</span>, <span class="t-n">12</span>, <span class="t-n">7</span>, <span class="t-n">5</span>]
+x4 = [<span class="t-n">8</span>, <span class="t-n">8</span>, <span class="t-n">8</span>, <span class="t-n">8</span>, <span class="t-n">8</span>, <span class="t-n">8</span>, <span class="t-n">8</span>, <span class="t-n">19</span>, <span class="t-n">8</span>, <span class="t-n">8</span>, <span class="t-n">8</span>]
+y1 = [<span class="t-n">8.04</span>, <span class="t-n">6.95</span>, <span class="t-n">7.58</span>, <span class="t-n">8.81</span>, <span class="t-n">8.33</span>, <span class="t-n">9.96</span>, <span class="t-n">7.24</span>, <span class="t-n">4.26</span>, <span class="t-n">10.84</span>, <span class="t-n">4.82</span>,
+      <span class="t-n">5.68</span>]
+y2 = [<span class="t-n">9.14</span>, <span class="t-n">8.14</span>, <span class="t-n">8.74</span>, <span class="t-n">8.77</span>, <span class="t-n">9.26</span>, <span class="t-n">8.10</span>, <span class="t-n">6.13</span>, <span class="t-n">3.10</span>, <span class="t-n">9.13</span>, <span class="t-n">7.26</span>,
+      <span class="t-n">4.74</span>]
+y3 = [<span class="t-n">7.46</span>, <span class="t-n">6.77</span>, <span class="t-n">12.74</span>, <span class="t-n">7.11</span>, <span class="t-n">7.81</span>, <span class="t-n">8.84</span>, <span class="t-n">6.08</span>, <span class="t-n">5.39</span>, <span class="t-n">8.15</span>, <span class="t-n">6.42</span>,
+      <span class="t-n">5.73</span>]
+y4 = [<span class="t-n">6.58</span>, <span class="t-n">5.76</span>, <span class="t-n">7.71</span>, <span class="t-n">8.84</span>, <span class="t-n">8.47</span>, <span class="t-n">7.04</span>, <span class="t-n">5.25</span>, <span class="t-n">12.50</span>, <span class="t-n">5.56</span>, <span class="t-n">7.91</span>,
+      <span class="t-n">6.89</span>]
+</code></pre></div></div><div class="check" hidden data-check="assert len(fig.axes) == 4, &quot;There should be four plots: `plt.subplots(2, 2)`.&quot;
+assert all(p.collections or len(p.lines) &gt; 1 for p in fig.axes), &quot;Every plot needs points and a line.&quot;
+assert len({p.get_xlim() for p in fig.axes}) == 1 and len({p.get_ylim() for p in fig.axes}) == 1, &quot;Use `sharex=True` and `sharey=True`.&quot;
+test_fig, test_ax = plt.subplots()
+draw_set(test_ax, [4, 14], [5, 10])
+assert test_ax.lines, &quot;`draw_set` should draw on the `ax` that it gets.&quot;
+plt.close(test_fig)"></div><details class="hint"><summary>Hint 1</summary><p>With two rows, <code class="docutils literal notranslate"><span class="pre">axes</span></code> is a table. <code class="docutils literal notranslate"><span class="pre">axes.flat</span></code> goes through all four, one by one.</p>
+</details></div>
+<div class="exercise lv-star2 docutils container" id="ex-forest">
+<p class="ex-head"><span class="badge badge-star2" title="Advanced">★★</span><span class="ex-no">Exercise 7.11</span> <strong>Your own forest</strong></p><p>Make a piece of generative art with a rule of your own. Three demands: use <code class="docutils literal notranslate"><span class="pre">random.seed</span></code>, so that you can make it again. Write at least one function that gets <code class="docutils literal notranslate"><span class="pre">ax</span></code>. And use a colour map. Tip: start from the tree in Chapter 5 or the rings in section 7.14.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> random
+<span class="t-k">import</span> matplotlib.pyplot <span class="t-k">as</span> plt
+</code></pre></div></div><div class="check" hidden data-check="import inspect
+drawn = len(ax.lines) + len(ax.collections) + len(ax.patches)
+assert drawn &gt;= 10, &quot;Draw at least ten things on `ax`.&quot;
+own = [f for n, f in list(globals().items()) if inspect.isfunction(f) and f.__module__ == &quot;__main__&quot; and &quot;ax&quot; in inspect.signature(f).parameters]
+assert own, &quot;Write at least one function with `ax` as a parameter.&quot;"></div></div>
+</section>
+<section id="sources">
+<h2>Sources<a class="headerlink" href="#sources" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Anscombe, F. J. (1973). Graphs in statistical analysis. <em>The American Statistician, 27</em>(1), 17-21. <a class="reference external" href="https://doi.org/10.1080/00031305.1973.10478966">doi.org/10.1080/00031305.1973.10478966</a></p></li>
+<li><p>Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. <em>Computing in Science &amp; Engineering, 9</em>(3), 90-95. <a class="reference external" href="https://doi.org/10.1109/MCSE.2007.55">doi.org/10.1109/MCSE.2007.55</a></p></li>
+<li><p>Birch, J. (2012). Worldwide prevalence of red-green color deficiency. <em>Journal of the Optical Society of America A, 29</em>(3), 313-320. <a class="reference external" href="https://doi.org/10.1364/JOSAA.29.000313">doi.org/10.1364/JOSAA.29.000313</a></p></li>
+<li><p>Weissgerber, T. L., Milic, N. M., Winham, S. J., &amp; Garovic, V. D. (2015). Beyond bar and line graphs: Time for a new data presentation paradigm. <em>PLOS Biology, 13</em>(4), e1002128. <a class="reference external" href="https://doi.org/10.1371/journal.pbio.1002128">doi.org/10.1371/journal.pbio.1002128</a></p></li>
+<li><p>Cleveland, W. S., &amp; McGill, R. (1984). Graphical perception: Theory, experimentation, and application to the development of graphical methods. <em>Journal of the American Statistical Association, 79</em>(387), 531-554. <a class="reference external" href="https://doi.org/10.1080/01621459.1984.10478080">doi.org/10.1080/01621459.1984.10478080</a></p></li>
+</ol>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="ch08_numpy.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">8. NumPy: whole tables at once</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="ch06_collections.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">6. Text, lists, dictionaries and sets</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; Peter Wentworth, Jeffrey Elkner, Allen B. Downey and Chris Meyers; edition 2026-2027: Mark Span
+            </div>
+            Made with 
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">7. Plotting with matplotlib</a><ul>
+<li><a class="reference internal" href="#your-first-figure">7.1 Your first figure</a></li>
+<li><a class="reference internal" href="#more-lines-and-a-legend">7.2 More lines, and a legend</a></li>
+<li><a class="reference internal" href="#which-plot">7.3 Which plot?</a></li>
+<li><a class="reference internal" href="#how-are-the-values-spread-hist">7.4 How are the values spread? <code class="docutils literal notranslate"><span class="pre">hist</span></code></a></li>
+<li><a class="reference internal" href="#do-two-things-go-together-scatter">7.5 Do two things go together? <code class="docutils literal notranslate"><span class="pre">scatter</span></code></a></li>
+<li><a class="reference internal" href="#compare-groups-and-show-the-people">7.6 Compare groups, and show the people</a></li>
+<li><a class="reference internal" href="#save-it">7.7 Save it</a></li>
+<li><a class="reference internal" href="#clear-and-honest">7.8 Clear and honest</a></li>
+<li><a class="reference internal" href="#the-other-way-you-will-see-online">7.9 The other way you will see online</a></li>
+<li><a class="reference internal" href="#when-it-goes-wrong">7.10 When it goes wrong</a></li>
+<li><a class="reference internal" href="#error-bars">7.11 <span class="badge badge-star" title="Intermediate and Advanced">★</span> Error bars</a></li>
+<li><a class="reference internal" href="#more-plots-in-one-figure">7.12 <span class="badge badge-star" title="Intermediate and Advanced">★</span> More plots in one figure</a></li>
+<li><a class="reference internal" href="#functions-that-draw">7.13 <span class="badge badge-star2" title="Advanced">★★</span> Functions that draw</a></li>
+<li><a class="reference internal" href="#just-for-fun-art-from-code">7.14 Just for fun: art from code</a></li>
+<li><a class="reference internal" href="#in-short">7.15 In short</a></li>
+<li><a class="reference internal" href="#exercises">7.16 Exercises</a></li>
+<li><a class="reference internal" href="#sources">Sources</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script>window.P4P = {"flow": {"for": "rep", "while": "rep", "in": "rep", "break": "rep", "continue": "rep", "if": "cho", "elif": "cho", "else": "cho"}, "key": ["False", "None", "True", "and", "as", "assert", "class", "def", "del", "except", "finally", "from", "global", "import", "is", "lambda", "nonlocal", "not", "or", "pass", "raise", "return", "try", "with", "yield"], "fn": ["abs", "all", "any", "bool", "dict", "enumerate", "float", "help", "input", "int", "isinstance", "len", "list", "max", "min", "open", "print", "range", "repr", "reversed", "round", "set", "sorted", "str", "sum", "tuple", "type", "zip"]};</script>
+    <script src="_static/documentation_options.js?v=7f41d439"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/book.js?v=785dfff1"></script>
+    </body>
+</html>
