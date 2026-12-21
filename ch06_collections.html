@@ -467,10 +467,10 @@ dream
 <li><p>Leave out the start or the end, and Python takes everything from the beginning or to the end.</p></li>
 </ul>
 <p>It works in exactly the same way for text:</p>
-<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>code = <span class="t-s">"P017_session2"</span>
-<span class="t-b">print</span>(code[<span class="t-n">0</span>])
-<span class="t-b">print</span>(code[<span class="t-n">1</span>:<span class="t-n">4</span>])
-<span class="t-b">print</span>(code[-<span class="t-n">1</span>])
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>label = <span class="t-s">"P017_session2"</span>
+<span class="t-b">print</span>(label[<span class="t-n">0</span>])
+<span class="t-b">print</span>(label[<span class="t-n">1</span>:<span class="t-n">4</span>])
+<span class="t-b">print</span>(label[-<span class="t-n">1</span>])
 </code></pre></div><div class="out"><span class="out-label">Output</span><pre>P
 017
 2
@@ -677,7 +677,7 @@ count = <span class="t-n">0</span>
 </code></pre></div><div class="out"><span class="out-label">Output</span><pre>62
 Mean: 55.0 (n = 3)
 </pre></div></div><p>Read <code class="docutils literal notranslate"><span class="pre">rows[0][&quot;stress&quot;]</span></code> from left to right: the first row, and from that row the value of <code class="docutils literal notranslate"><span class="pre">stress</span></code>. Note that all values are text, and that one is empty. Real data are like that.</p>
-<p>Do you want to find participants by their code? Then make a <em>dictionary of dictionaries</em>:</p>
+<p>Do you want to find participants by their ID? Then make a <em>dictionary of dictionaries</em>:</p>
 <div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>people = {
     <span class="t-s">"P01"</span>: {<span class="t-s">"age"</span>: <span class="t-n">21</span>, <span class="t-s">"scores"</span>: [<span class="t-n">3</span>, <span class="t-n">5</span>, <span class="t-n">4</span>]},
     <span class="t-s">"P02"</span>: {<span class="t-s">"age"</span>: <span class="t-n">24</span>, <span class="t-s">"scores"</span>: [<span class="t-n">2</span>, <span class="t-n">2</span>, <span class="t-n">3</span>]},
@@ -870,10 +870,10 @@ assert task == &quot;stroop&quot;, &quot;`task` should be stroop.&quot;
 assert str(year) == &quot;2027&quot;, &quot;`year` should be 2027.&quot;"></div><details class="hint"><summary>Hint 1</summary><p><code class="docutils literal notranslate"><span class="pre">filename.split(&quot;_&quot;)</span></code> gives a list with three parts.</p>
 </details></div>
 <div class="exercise lv-core docutils container" id="ex-cleancodes">
-<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 6.2</span> <strong>Clean the codes</strong></p><p>Make a new list <code class="docutils literal notranslate"><span class="pre">clean</span></code> in which every code has capitals and no spaces at the ends.</p>
-<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code>codes = [<span class="t-s">"P01"</span>, <span class="t-s">"p02"</span>, <span class="t-s">" P03"</span>, <span class="t-s">"p04 "</span>]
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 6.2</span> <strong>Clean the IDs</strong></p><p>Make a new list <code class="docutils literal notranslate"><span class="pre">clean</span></code> in which every participant ID has capitals and no spaces at the ends.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code>participants = [<span class="t-s">"P01"</span>, <span class="t-s">"p02"</span>, <span class="t-s">" P03"</span>, <span class="t-s">"p04 "</span>]
 </code></pre></div></div><div class="check" hidden data-check="assert clean == [&quot;P01&quot;, &quot;P02&quot;, &quot;P03&quot;, &quot;P04&quot;], &quot;Use `.strip()` and `.upper()` for every code.&quot;
-assert codes == [&quot;P01&quot;, &quot;p02&quot;, &quot; P03&quot;, &quot;p04 &quot;], &quot;Do not change the original list. Make a new one.&quot;"></div><details class="hint"><summary>Hint 1</summary><p>Start with <code class="docutils literal notranslate"><span class="pre">clean</span> <span class="pre">=</span> <span class="pre">[]</span></code>. Then go through the codes, and <code class="docutils literal notranslate"><span class="pre">append</span></code> the clean version.</p>
+assert participants == [&quot;P01&quot;, &quot;p02&quot;, &quot; P03&quot;, &quot;p04 &quot;], &quot;Do not change the original list. Make a new one.&quot;"></div><details class="hint"><summary>Hint 1</summary><p>Start with <code class="docutils literal notranslate"><span class="pre">clean</span> <span class="pre">=</span> <span class="pre">[]</span></code>. Then go through the participants, and <code class="docutils literal notranslate"><span class="pre">append</span></code> the clean version.</p>
 </details></div>
 <div class="exercise lv-core docutils container" id="ex-rooms">
 <p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 6.3</span> <strong>Which rooms?</strong></p><p>Make a dictionary <code class="docutils literal notranslate"><span class="pre">rooms</span></code> in which Mila is in room 12, Noor in room 7 and Daan in room 9. Then Noor moves to room 12, and Sem arrives in room 3. Change the dictionary with two lines of code.</p>

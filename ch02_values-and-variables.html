@@ -832,10 +832,10 @@ first, second = second, first
 True
 False False
 </pre></div></div><p><strong><code class="docutils literal notranslate"><span class="pre">repr</span></code> shows what is really there.</strong> <code class="docutils literal notranslate"><span class="pre">print</span></code> shows text for people. <code class="docutils literal notranslate"><span class="pre">repr</span></code> shows it as you would type it in Python, with quotes and hidden characters. This is the best friend of everyone with messy data:</p>
-<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>code = <span class="t-s">"P019 "</span>
-<span class="t-b">print</span>(code)
-<span class="t-b">print</span>(<span class="t-b">repr</span>(code))
-<span class="t-b">print</span>(code == <span class="t-s">"P019"</span>)
+<div class="cell" data-run><div class="ed"><pre class="hl" tabindex="0"><code>participant = <span class="t-s">"P019 "</span>
+<span class="t-b">print</span>(participant)
+<span class="t-b">print</span>(<span class="t-b">repr</span>(participant))
+<span class="t-b">print</span>(participant == <span class="t-s">"P019"</span>)
 </code></pre></div><div class="out"><span class="out-label">Output</span><pre>P019 
 'P019 '
 False
@@ -961,12 +961,12 @@ hard     1023.9</pre></div><details class="hint"><summary>Hint 1</summary><p>For
 noticed = <span class="t-n">54</span>
 </code></pre></div></div><div class="check" hidden data-check="assert abs(just_noticeable - 216) &lt; 1e-9, &quot;The fraction is 4 / 50 = 0.08. From 200, the step is 0.08 * 200.&quot;"></div></div>
 <div class="exercise lv-star2 docutils container" id="ex-hidden">
-<p class="ex-head"><span class="badge badge-star2" title="Advanced">★★</span><span class="ex-no">Exercise 2.13</span> <strong>Hidden characters</strong></p><p>Two codes look the same, but Python says they are different. Find out why with <code class="docutils literal notranslate"><span class="pre">repr</span></code> and <code class="docutils literal notranslate"><span class="pre">len</span></code>. Then make <code class="docutils literal notranslate"><span class="pre">clean_code</span></code> from <code class="docutils literal notranslate"><span class="pre">code_b</span></code>, so that it is equal to <code class="docutils literal notranslate"><span class="pre">code_a</span></code>. Do not type the code again: let Python remove the problem. Look up the string method <code class="docutils literal notranslate"><span class="pre">strip</span></code>.</p>
-<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code>code_a = <span class="t-s">"P045"</span>
-code_b = <span class="t-s">" P045\n"</span>
-<span class="t-b">print</span>(code_a, code_b)
-<span class="t-b">print</span>(code_a == code_b)
-</code></pre></div></div><div class="check" hidden data-check="assert clean_code == code_a, &quot;`clean_code` is still different. Look at `repr(clean_code)`.&quot;"></div><details class="hint"><summary>Hint 1</summary><p>A method is a function that belongs to a value. You write it after a point: <code class="docutils literal notranslate"><span class="pre">code_b.strip()</span></code>.</p>
+<p class="ex-head"><span class="badge badge-star2" title="Advanced">★★</span><span class="ex-no">Exercise 2.13</span> <strong>Hidden characters</strong></p><p>Two participant IDs look the same, but Python says they are different. Find out why with <code class="docutils literal notranslate"><span class="pre">repr</span></code> and <code class="docutils literal notranslate"><span class="pre">len</span></code>. Then make <code class="docutils literal notranslate"><span class="pre">clean_participant</span></code> from <code class="docutils literal notranslate"><span class="pre">participant_b</span></code>, so that it is equal to <code class="docutils literal notranslate"><span class="pre">participant_a</span></code>. Do not type the ID again: let Python remove the problem. Look up the string method <code class="docutils literal notranslate"><span class="pre">strip</span></code>.</p>
+<div class="cell starter" data-run><div class="ed"><pre class="hl" tabindex="0"><code>participant_a = <span class="t-s">"P045"</span>
+participant_b = <span class="t-s">" P045\n"</span>
+<span class="t-b">print</span>(participant_a, participant_b)
+<span class="t-b">print</span>(participant_a == participant_b)
+</code></pre></div></div><div class="check" hidden data-check="assert clean_participant == participant_a, &quot;`clean_participant` is still different. Look at `repr(clean_participant)`.&quot;"></div><details class="hint"><summary>Hint 1</summary><p>A method is a function that belongs to a value. You write it after a point: <code class="docutils literal notranslate"><span class="pre">participant_b.strip()</span></code>.</p>
 </details></div>
 <div class="exercise lv-star2 docutils container" id="ex-forget">
 <p class="ex-head"><span class="badge badge-star2" title="Advanced">★★</span><span class="ex-no">Exercise 2.14</span> <strong>The speed of forgetting</strong></p><p>A simple model says that what you remember after <code class="docutils literal notranslate"><span class="pre">t</span></code> hours is <code class="docutils literal notranslate"><span class="pre">math.exp(-t</span> <span class="pre">/</span> <span class="pre">s)</span></code>. The number <code class="docutils literal notranslate"><span class="pre">s</span></code> is the strength of the memory, in hours. Someone remembers 40% after 24 hours. Calculate <code class="docutils literal notranslate"><span class="pre">s</span></code>, and then the percentage they remember after 48 hours. Store that in <code class="docutils literal notranslate"><span class="pre">after_48</span></code>, as a number between 0 and 100.</p>

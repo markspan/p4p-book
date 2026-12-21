@@ -643,7 +643,7 @@ P03: 457.8 ms
 <ul class="simple">
 <li><p><strong>Never change the raw data.</strong> Keep the original files as they are. Let your program read them and write a <em>new</em> file. If you made a mistake, you can always go back.</p></li>
 <li><p><strong>Be careful with Excel.</strong> It changes values without asking. <code class="docutils literal notranslate"><span class="pre">MARCH1</span></code> was the name of a gene, but Excel makes a date of it. In 2016 researchers checked thousands of published tables: about one in five papers with gene lists in Excel had such mistakes [1]. In the end the gene got a new name [2]. The same happens with your data: <code class="docutils literal notranslate"><span class="pre">3-4</span></code> becomes a date, and <code class="docutils literal notranslate"><span class="pre">007</span></code> becomes <code class="docutils literal notranslate"><span class="pre">7</span></code>.</p></li>
-<li><p><strong>Protect your participants.</strong> Use codes, not names. Keep the list that connects names and codes somewhere else, and never in the folder that you share.</p></li>
+<li><p><strong>Protect your participants.</strong> Use participant IDs, not names. Keep the list that connects names and IDs somewhere else, and never in the folder that you share.</p></li>
 <li><p><strong>Use clear names.</strong> <code class="docutils literal notranslate"><span class="pre">stroop_2027-02-12_P01.csv</span></code> sorts itself. <code class="docutils literal notranslate"><span class="pre">data_final_NEW(2).csv</span></code> does not.</p></li>
 </ul>
 </section>
@@ -668,8 +668,8 @@ P03: Too long!</pre></figure><div class="cell" data-run data-files="comments.txt
 <div class="cell" data-run data-files="comments.txt"><div class="ed"><pre class="hl" tabindex="0"><code>comments = {}
 <span class="t-k">with</span> <span class="t-b">open</span>(<span class="t-s">"comments.txt"</span>, encoding=<span class="t-s">"utf-8"</span>) <span class="t-k">as</span> file:
     <span class="t-rep">for</span> line <span class="t-rep">in</span> file:
-        code, text = line.strip().split(<span class="t-s">": "</span>)
-        comments[code] = text
+        participant, text = line.strip().split(<span class="t-s">": "</span>)
+        comments[participant] = text
 
 <span class="t-b">print</span>(comments[<span class="t-s">"P02"</span>])
 <span class="t-b">print</span>(<span class="t-b">len</span>(comments), <span class="t-s">"comments"</span>)
@@ -842,9 +842,9 @@ table.to_csv(<span class="t-s">"scores.csv"</span>, index=<span class="t-k">Fals
 assert abs(percentage - 87.5) &lt; 1e-9, &quot;21 of the 24 trials is 87.5%.&quot;"></div><details class="hint"><summary>Hint 1</summary><p><code class="docutils literal notranslate"><span class="pre">data[&quot;correct&quot;]</span> <span class="pre">==</span> <span class="pre">&quot;yes&quot;</span></code> is a mask. What is the sum of a mask? And the mean?</p>
 </details></div>
 <div class="exercise lv-core docutils container" id="ex-findgaps">
-<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 10.2</span> <strong>Where are the gaps?</strong></p><p>Which participants have a missing reaction time in <code class="docutils literal notranslate"><span class="pre">stroop.csv</span></code>? Make a list <code class="docutils literal notranslate"><span class="pre">codes</span></code>, in the order of the file.</p>
+<p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 10.2</span> <strong>Where are the gaps?</strong></p><p>Which participants have a missing reaction time in <code class="docutils literal notranslate"><span class="pre">stroop.csv</span></code>? Make a list <code class="docutils literal notranslate"><span class="pre">participants</span></code>, in the order of the file.</p>
 <div class="cell starter" data-run data-files="stroop.csv"><div class="ed"><pre class="hl" tabindex="0"><code><span class="t-k">import</span> pandas <span class="t-k">as</span> pd
-</code></pre></div></div><div class="check" hidden data-check="assert list(codes) == [&quot;P02&quot;, &quot;P03&quot;], &quot;Two participants have a missing value: P02 and P03.&quot;"></div><details class="hint"><summary>Hint 1</summary><p>First choose the rows with a mask, then the column. <code class="docutils literal notranslate"><span class="pre">list(...)</span></code> makes a list of a column.</p>
+</code></pre></div></div><div class="check" hidden data-check="assert list(participants) == [&quot;P02&quot;, &quot;P03&quot;], &quot;Two participants have a missing value: P02 and P03.&quot;"></div><details class="hint"><summary>Hint 1</summary><p>First choose the rows with a mask, then the column. <code class="docutils literal notranslate"><span class="pre">list(...)</span></code> makes a list of a column.</p>
 </details></div>
 <div class="exercise lv-core docutils container" id="ex-conditionmeans">
 <p class="ex-head"><span class="badge badge-core" title="Everyone">Core</span><span class="ex-no">Exercise 10.3</span> <strong>A mean per condition</strong></p><p>Calculate the mean RT per condition from <code class="docutils literal notranslate"><span class="pre">stroop.csv</span></code>. Leave out trials that are wrong, missing or above 2000 ms. Store the result in <code class="docutils literal notranslate"><span class="pre">means</span></code>, so that <code class="docutils literal notranslate"><span class="pre">means[&quot;congruent&quot;]</span></code> gives the mean.</p>
