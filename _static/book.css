@@ -35,9 +35,10 @@ h2 code.literal, h3 code.literal { font-size: .9em; }
 .hero .hero-title { font-size: clamp(2.2rem, 6.4vw, 3.5rem); line-height: 1.04; font-weight: 780; letter-spacing: -.025em; margin: .2rem 0 .7rem; max-width: 12ch; }
 .hero .hero-lead { font-size: 1.16rem; line-height: 1.5; max-width: 31ch; }
 .hero-meta { list-style: none; display: flex; flex-wrap: wrap; gap: .1rem 1.3rem; padding: 0; margin: 1.1rem 0 0; max-width: 25rem; color: var(--ink-2); font-size: .95rem; }
-.hero-button { display: inline-block; margin-top: 1.2rem; padding: .58rem 1rem; border-radius: 9px; background: var(--rep-solid); color: #fff !important; font-weight: 650; text-decoration: none !important; }
-.hero-button:hover { filter: brightness(1.1); }
-.hero-button:focus-visible, button:focus-visible, summary:focus-visible, .hl:focus-visible, input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.hero-button, .download-button { display: inline-block; margin-top: 1.2rem; padding: .58rem 1rem; border-radius: 9px; background: var(--rep-solid); color: #fff !important; font-weight: 650; text-decoration: none !important; }
+.hero-button:hover, .download-button:hover { filter: brightness(1.1); }
+.download-button { margin: .2rem 0 .4rem; }
+.hero-button:focus-visible, .download-button:focus-visible, button:focus-visible, summary:focus-visible, .hl:focus-visible, input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 /* ---------------------------------------------------------------- code */
 pre.hl, .ed textarea, .out pre, .expect pre, .trace-out pre { font-family: var(--font-stack--monospace); font-size: .94rem; line-height: 1.62; tab-size: 4; font-variant-ligatures: none; }
