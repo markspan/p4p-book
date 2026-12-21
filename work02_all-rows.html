@@ -413,6 +413,13 @@
 </table>
 </div>
 </div>
+<div class="box box-note docutils container">
+<p class="box-title">Today you use</p><ul class="simple">
+<li><p><span class="badge badge-core" title="Everyone">Core</span> the <code class="docutils literal notranslate"><span class="pre">for</span></code> loop (3.2), totals and counters (3.4), <code class="docutils literal notranslate"><span class="pre">if</span></code>, <code class="docutils literal notranslate"><span class="pre">elif</span></code> and <code class="docutils literal notranslate"><span class="pre">else</span></code> (3.6), and loops with choices (3.7)</p></li>
+<li><p><span class="badge badge-star" title="Intermediate and Advanced">★</span> also: remember the best one so far (3.11), loops inside loops (3.12) and <code class="docutils literal notranslate"><span class="pre">continue</span></code> (3.7)</p></li>
+<li><p><span class="badge badge-star2" title="Advanced">★★</span> also: the <code class="docutils literal notranslate"><span class="pre">while</span></code> loop (3.8), <code class="docutils literal notranslate"><span class="pre">zip</span></code> (3.13), and a first look at text tools such as <code class="docutils literal notranslate"><span class="pre">code[1:]</span></code> and <code class="docutils literal notranslate"><span class="pre">.isdigit()</span></code> (Chapter 6)</p></li>
+</ul>
+</div>
 <section id="all-the-data">
 <h2>All the data<a class="headerlink" href="#all-the-data" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">load_rows()</span></code> gives you all the data as a list. Every item of the list is one line of the file: one person at one moment.</p>
@@ -538,6 +545,11 @@ rows = load_rows()
 duplicates = <span class="t-n">0</span>
 i = <span class="t-n">1</span>
 </code></pre></div></div><div class="check" hidden data-check="assert duplicates == 1, &quot;There should be one double row. Compare the complete rows: `rows[i] == rows[i - 1]`.&quot;"></div></div>
+<div class="box box-lab docutils container">
+<p class="box-title">The story so far</p><p>Over everybody, the stress task worked: the mean cortisol went from 7.3 nmol/L at the baseline to 17.0 at the end of the task, and back to 8.8 after 40 minutes. People also <em>felt</em> it: 114 of the 119 scored 30 or more.</p>
+<p>One impossible value (131 at <code class="docutils literal notranslate"><span class="pre">rec20</span></code>) moved the mean of more than 100 people from 10.8 to 11.9. And the mystery of <code class="docutils literal notranslate"><span class="pre">P019</span></code> is solved: in one row its code is <code class="docutils literal notranslate"><span class="pre">&quot;P019</span> <span class="pre">&quot;</span></code>, with a space after it. <code class="docutils literal notranslate"><span class="pre">P062</span></code> has the same problem.</p>
+<p>Problems found so far: missing values, an impossible value, two codes with a space, and a double row.</p>
+</div>
 <div class="box box-handin docutils container">
 <p class="box-title">Hand in</p><p>You hand in the Jupyter notebook of this page.</p>
 <ol class="arabic simple">
@@ -624,6 +636,6 @@ i = <span class="t-n">1</span>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
-    <script src="_static/book.js?v=9b8439f1"></script>
+    <script src="_static/book.js?v=8c556ea5"></script>
     </body>
 </html>

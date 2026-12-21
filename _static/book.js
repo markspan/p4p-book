@@ -30,7 +30,7 @@
   const WORKER = `
     import { loadPyodide } from "${PYODIDE}";
     const ready = loadPyodide({ env: { MPLBACKEND: "agg", HOME: "/home/pyodide" } }).then(py => { py.runPython(\`
-import sys, io, os, base64, importlib, shutil, tempfile, traceback, warnings
+import sys, io, os, ast, base64, importlib, shutil, tempfile, traceback, warnings
 warnings.filterwarnings("ignore", message=".*non-interactive.*")
 class _Out(io.TextIOBase):
     def __init__(self): self.parts, self.size = [], 0
@@ -65,7 +65,12 @@ def _run(code, typed, check, expect, files):
     space = {"__name__": "__main__", "input": ask}
     old, sys.stdout, error, verdict = sys.stdout, out, "", ""
     try:
-        exec(compile(code, "<your code>", "exec"), space)
+        tree = ast.parse(code, "<your code>")
+        last = tree.body.pop() if tree.body and isinstance(tree.body[-1], ast.Expr) and not code.rstrip().endswith(";") else None
+        exec(compile(tree, "<your code>", "exec"), space)
+        if last is not None:
+            value = eval(compile(ast.Expression(last.value), "<your code>", "eval"), space)
+            if value is not None: print(repr(value))
     except BaseException as err:
         line = next((f.lineno for f in reversed(traceback.extract_tb(err.__traceback__)) if f.filename == "<your code>"), None)
         if isinstance(err, SyntaxError): line, text = err.lineno, err.msg
