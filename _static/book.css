@@ -278,3 +278,13 @@ article dl dd { margin: 0 0 .7rem; }
 
 .toc-tree code.literal { border: 0; padding: 0; background: none; }
 .toc-tree .badge { font-size: .7rem; padding: .18rem .3rem; }
+
+/* sidebar: the sections of a chapter or meeting, and its exercises, under the chapter (made by p4pbook.py) */
+.sidebar-tree .nav-sections { font-size: .93em; }
+.sidebar-tree .nav-sections .reference { display: grid; grid-template-columns: 2.7em minmax(0, 1fr); column-gap: .3em; line-height: 1.35; }
+.sidebar-tree .nav-wide { grid-column: 1 / -1; }
+.sidebar-tree .nav-no { color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sidebar-tree ol.nav-exercises { list-style: none; margin: 0 0 .4rem calc(var(--sidebar-item-spacing-horizontal) + .15em); padding: 0; border-left: 2px solid var(--line); }
+.sidebar-tree .nav-exercises .reference { grid-template-columns: 2.5em 2.5em minmax(0, 1fr); padding: calc(var(--sidebar-item-spacing-vertical) * .7) var(--sidebar-item-spacing-horizontal) calc(var(--sidebar-item-spacing-vertical) * .7) .6em; }
+.sidebar-tree code.literal { border: 0; padding: 0; background: none; font-size: .93em; }
+.sidebar-tree .badge { font-size: .66rem; padding: .08rem .28rem; vertical-align: .08em; }
