@@ -86,6 +86,10 @@ pre.hl code { font: inherit; padding: 0; background: none; border: 0; }
 details.reveal { border-top: 1px solid var(--line); background: var(--paper); }
 details.reveal > summary, .hint > summary, .trace-table > summary { cursor: pointer; padding: .7rem 1.1rem; font-weight: 650; color: var(--rep-text); font-size: .97rem; }
 details.reveal .out { border-top: 0; padding-top: 0; }
+details.fold { margin: 1.2rem 0; border: 1px solid var(--line); border-radius: 12px; }
+details.fold > summary { cursor: pointer; padding: .7rem 1.1rem; font-weight: 650; color: var(--rep-text); font-size: .97rem; }
+details.fold > .cell { margin: 0; border-width: 1px 0 0; border-radius: 0 0 12px 12px; }
+article img.art { display: block; max-width: 100%; margin: 1rem auto; border-radius: 8px; }
 
 /* ---------------------------------------------------------------- step by step */
 article figure { margin: 1.7rem 0; }
